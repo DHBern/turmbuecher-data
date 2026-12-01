@@ -75,7 +75,11 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
     15,0 %, Gemini Argon 16,2 %. Die beiden weichen in 14,6 % der Zeichen voneinander ab. Eine
     nach derselben Regel konsolidierte Lesung (Carbon als Rückgrat; Argon, HTR, TrOCR Kurrent und
     olmOCR stimmen ab) liegt bei 13,7 %; Argon und Carbon als zusätzliche Stimmen der gemeinsamen
-    Lesung senken diese von 13,9 % auf 13,0 %.
+    Lesung senken diese von 13,9 % auf 13,0 %. Claude Fable 5.2 (über Claude Code, das Bild mit
+    dessen Lesewerkzeug übergeben): 17,0 %, im Median pro Seite mit 11,8 % aber vor allen
+    anderen; auf 7 Seiten gibt es weniger als 70 % des Textes wieder, auf den übrigen 93 liegt es
+    bei 13,4 % (HTR 13,7 %, Carbon 14,7 %). Mit Argon, Carbon und Fable als zusätzlichen Stimmen
+    liegt die gemeinsame Lesung bei 12,4 %.
   - **TrOCR Turmbücher auf Ground-Truth-Seiten zurückgehalten** (19.11.2026): Weil das Modell auf
     der Ground Truth trainiert ist und sie fast wörtlich wiedergibt, ist seine Lesung auf den
     1 909 Seiten mit Ground Truth entfernt und zählt dort nicht für die gemeinsame Lesung
