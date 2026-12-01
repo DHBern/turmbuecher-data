@@ -69,8 +69,13 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
   - **Messung (17.11.2026)** auf 100 handkorrigierten Ground-Truth-Seiten, CER normalisiert:
     gemeinsame Lesung 12,6 %, HTR aus Transkribus 14,0 %, TrOCR Kurrent 15,0 %, Seitenmodelle
     62–82 % (Schleifen; Median ~32 %). TrOCR Turmbücher (5,0 %) ist auf diesen Seiten trainiert und
-    damit kein Mass; ohne diese Stimme liegt die gemeinsame Lesung bei 13,9 %. Zum Vergleich das
-    geschlossene Modell Gemini Argon: 16,8 % (nicht im Viewer, da kein offenes Modell).
+    damit kein Mass; ohne diese Stimme liegt die gemeinsame Lesung bei 13,9 %.
+  - **Vergleich mit geschlossenen Modellen (01.12.2026)**, nicht im Viewer, da keine offenen
+    Modelle; dieselben Seiten (99, auf einer las Argon nichts), CER normalisiert: Gemini Carbon
+    15,0 %, Gemini Argon 16,2 %. Die beiden weichen in 14,6 % der Zeichen voneinander ab. Eine
+    nach derselben Regel konsolidierte Lesung (Carbon als Rückgrat; Argon, HTR, TrOCR Kurrent und
+    olmOCR stimmen ab) liegt bei 13,7 %; Argon und Carbon als zusätzliche Stimmen der gemeinsamen
+    Lesung senken diese von 13,9 % auf 13,0 %.
   - **TrOCR Turmbücher auf Ground-Truth-Seiten zurückgehalten** (19.11.2026): Weil das Modell auf
     der Ground Truth trainiert ist und sie fast wörtlich wiedergibt, ist seine Lesung auf den
     1 909 Seiten mit Ground Truth entfernt und zählt dort nicht für die gemeinsame Lesung
