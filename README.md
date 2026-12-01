@@ -11,7 +11,7 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
 [St. Galler Missiven](https://github.com/DHBern/sg-missiven-data) und der
 [Thuner Missiven](https://github.com/DHBern/thun-missiven-data)).
 
-## Stand (19.11.2026)
+## Stand (01.12.2026)
 
 - **Alle 89 Bände** sind eingelesen (13 089 Seiten, 11 010 mit Text, 839 in Transkribus als Ground
   Truth markiert), darunter der Band «Henzi» (in Transkribus «Henzi_duplicated»).
@@ -84,6 +84,16 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
     der Ground Truth trainiert ist und sie fast wörtlich wiedergibt, ist seine Lesung auf den
     1 909 Seiten mit Ground Truth entfernt und zählt dort nicht für die gemeinsame Lesung
     (`scripts/vorbehalt_lesungen.py`, nach `collect_readings.py`, vor `joint_reading.py`).
+- **Beste Lesung mit Claude Fable** (seit 01.12.2026): Claude Fable 5.2 (geschlossenes Modell
+  von Anthropic, über Claude Code) liest jede Woche die nächsten 300 Seiten **ohne** Ground Truth,
+  Band für Band (`scripts/read_fable.py`, `readings/claude-fable-5-2.jsonl`; montags 07:00 per
+  launchd auf dem Mac von Tobias Hodel, `scripts/weekly_fable.sh`). Ist eine Lesung kürzer als
+  70 % des Transkribus-Texts, liest Fable die Seite aus zwei überlappenden Hälften noch einmal.
+  Daraus entsteht die beste Lesung (`readings/beste.jsonl`, `scripts/joint_reading.py --readers
+  +claude-fable-5-2 --out beste --require claude-fable-5-2`): die gemeinsame Lesung mit Fable als
+  zusätzlicher Stimme; Fable allein ändert kein Wort. Auf den 100 Testseiten 13,4 % statt 13,9 %.
+  Der Viewer zeigt sie zuerst, wo es sie gibt, und kennzeichnet Fable als geschlossenes Modell;
+  daneben bleiben alle offenen Lesungen sichtbar. Ground-Truth-Seiten werden Fable nicht gegeben.
 - **Text und Bild sind Zeile für Zeile verknüpft** (Zeilenumrisse aus Transkribus).
 - **Personen, Orte, Organisationen und Daten**, soweit in Transkribus ausgezeichnet, werden
   übernommen (`entities/`): ungeprüft, noch nicht mit Normdaten verknüpft.

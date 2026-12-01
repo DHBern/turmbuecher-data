@@ -1,6 +1,15 @@
 """The joint reading: the independent readings of a page combined into one.
 
-    python scripts/joint_reading.py [--readers a,b,c]
+    python scripts/joint_reading.py [--readers a,b,c] [--out joint] [--require reader]
+
+The **best reading** is the same rule with Claude Fable 5.2 as one more vote,
+written only for the pages Fable has read (scripts/read_fable.py):
+
+    python scripts/joint_reading.py --readers +claude-fable-5-2 \
+        --out beste --require claude-fable-5-2
+
+On the 100 Ground-Truth test pages Fable as a vote took the joint reading from
+13.9 % to 13.4 % CER (normalised, 01.12.2026); as backbone it gave 13.7 %.
 
 No reading is measured against ground truth here (that is not this project's
 aim), so no reader gets a learned weight. The rule is plain and can be checked
@@ -127,17 +136,24 @@ def combine(backbone: str, others: dict[str, str], need: int = 2) -> tuple[str, 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--readers", default=",".join(DEFAULT_READERS))
+    ap.add_argument("--out", default="joint", help="readings/<out>.jsonl")
+    ap.add_argument("--require", default="", help="only pages this reader has read")
     args = ap.parse_args()
     with (ROOT / "readings" / "pages.tsv").open(encoding="utf-8") as fh:
         pages = list(csv.DictReader(fh, delimiter="\t"))
     back = load(BACKBONE)
-    readers = {r: load(r) for r in args.readers.split(",") if r}
+    names = args.readers.split(",")
+    if args.readers.startswith("+"):          # "+x,y": the default readers and x, y
+        names = DEFAULT_READERS + [n.lstrip("+") for n in names]
+    readers = {r: load(r) for r in names if r}
     readers = {r: p for r, p in readers.items() if p}
     print(f"voting readers: {', '.join(f'{r} ({len(p)} pages)' for r, p in readers.items()) or 'none'}")
     out, stats = [], defaultdict(int)
     for p in pages:
         key = p["key"]
         have = {r: pg[key] for r, pg in readers.items() if key in pg}
+        if args.require and args.require not in have:
+            continue
         if key in back:
             bb, text = BACKBONE, back[key]
         elif have:
@@ -160,7 +176,7 @@ def main() -> None:
         if bb != BACKBONE:
             stats["without Transkribus text"] += 1
         out.append({"key": key, "text": joint, "backbone": bb, "readers": sorted(have), "changes": changes})
-    path = ROOT / "readings" / "joint.jsonl"
+    path = ROOT / "readings" / f"{args.out}.jsonl"
     tmp = path.with_suffix(".part")
     tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out), encoding="utf-8")
     tmp.replace(path)
