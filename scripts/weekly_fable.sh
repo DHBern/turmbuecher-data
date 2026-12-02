@@ -2,15 +2,42 @@
 # Weekly (launchd, Monday 07:00): Claude Fable reads the next 300 pages without
 # Ground Truth, the best reading is rebuilt, both are committed and pushed; the
 # Pages workflow builds the site. Log: ~/Library/Logs/turmbuecher-fable.log
+#
+# It leaves a one-line status for scripts/check_fable.sh (Monday 09:00):
+#   ~/Library/Logs/turmbuecher-fable.status   "<date> <ok|partial|failed> <text>"
+# and holds ~/Library/Logs/turmbuecher-fable.running (its PID) while it runs.
 set -u
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
-cd "$HOME/Repos/turmbuecher-data" || exit 1
+LOGS="$HOME/Library/Logs"
+STATUS="$LOGS/turmbuecher-fable.status"
+RUNNING="$LOGS/turmbuecher-fable.running"
+status() { echo "$(date '+%Y-%m-%d') $1 ${2:-}" > "$STATUS"; echo "status: $1 ${2:-}"; }
+
+if [[ -f "$RUNNING" ]] && kill -0 "$(cat "$RUNNING")" 2>/dev/null; then
+  echo "already running (PID $(cat "$RUNNING"))"; exit 0
+fi
+echo $$ > "$RUNNING"
+trap 'rm -f "$RUNNING"' EXIT
+
+cd "$HOME/Repos/turmbuecher-data" || { status failed "checkout ~/Repos/turmbuecher-data missing"; exit 1; }
 echo "=== $(date '+%Y-%m-%d %H:%M %Z') ==="
-claude auth status | grep -q '"loggedIn": true' || { echo "Claude Code is not logged in — run: claude auth login"; exit 1; }
-git pull --ff-only -q || { echo "git pull failed — checkout not on a clean main?"; exit 1; }
+claude auth status | grep -q '"loggedIn": true' || { status failed "Claude Code is not logged in (claude auth login)"; exit 1; }
+git pull --ff-only -q || { status failed "git pull failed (checkout not on a clean main?)"; exit 1; }
+before=$(wc -l < readings/claude-fable-5-2.jsonl | tr -d ' ')
 .venv/bin/python scripts/read_fable.py --limit 300
-.venv/bin/python scripts/joint_reading.py --readers +claude-fable-5-2 --out beste --require claude-fable-5-2 || exit 1
+read_rc=$?
+after=$(wc -l < readings/claude-fable-5-2.jsonl | tr -d ' ')
+.venv/bin/python scripts/joint_reading.py --readers +claude-fable-5-2 --out beste --require claude-fable-5-2 \
+  || { status failed "joint_reading.py failed after reading $((after - before)) pages"; exit 1; }
 git add readings/claude-fable-5-2.jsonl readings/beste.jsonl
-if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
-n=$(wc -l < readings/claude-fable-5-2.jsonl | tr -d ' ')
-git commit -q -m "Claude Fable: weekly reading (${n} pages without Ground Truth), best reading rebuilt" && git push -q && echo "pushed: ${n} pages read in all"
+if git diff --cached --quiet; then
+  if (( read_rc != 0 )); then status failed "no page read (usage limit or claude error)"; exit 1; fi
+  status ok "nothing left to read"; exit 0
+fi
+git commit -q -m "Claude Fable: weekly reading (${after} pages without Ground Truth), best reading rebuilt" \
+  && git push -q || { status failed "commit/push failed after reading $((after - before)) pages"; exit 1; }
+if (( read_rc != 0 )); then
+  status partial "$((after - before)) of 300 pages read (stopped early, usage limit?); ${after} in all; pushed"
+else
+  status ok "$((after - before)) pages read; ${after} in all; pushed"
+fi
