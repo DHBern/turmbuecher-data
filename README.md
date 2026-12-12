@@ -87,7 +87,8 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
 - **Beste Lesung mit Claude Fable** (seit 01.12.2026): Claude Fable 5.2 (geschlossenes Modell
   von Anthropic, über Claude Code) liest jede Woche die nächsten 300 Seiten **ohne** Ground Truth,
   Band für Band (`scripts/read_fable.py`, `readings/claude-fable-5-2.jsonl`; montags 07:00 per
-  launchd auf dem Mac von Tobias Hodel, `scripts/weekly_fable.sh`). Ist eine Lesung kürzer als
+  launchd auf dem Mac von Tobias Hodel, `scripts/weekly_fable.sh`). Sonntags ab 20:30 liest es
+  weiter, soweit vom Wochenkontingent noch etwas übrig ist (`scripts/sunday_fable.py`). Ist eine Lesung kürzer als
   70 % des Transkribus-Texts, liest Fable die Seite aus zwei überlappenden Hälften noch einmal.
   Daraus entsteht die beste Lesung (`readings/beste.jsonl`, `scripts/joint_reading.py --readers
   +claude-fable-5-2 --out beste --require claude-fable-5-2`): die gemeinsame Lesung mit Fable als
