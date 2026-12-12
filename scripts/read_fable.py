@@ -25,8 +25,9 @@ test pages that brought Fable from 17.0 % to 14.3 % CER (normalised).
 Appends to ``readings/claude-fable-5-2.jsonl``: ``key``, ``text``, ``model``,
 ``halves``, ``read_at``. A page is written only when the answer came from
 ``claude-fable-5-2`` itself (no other model under its name). Stops after
-``MAX_FAILS`` failures in a row — usually the plan's usage limit — and the
-next run continues where this one stopped.
+``MAX_FAILS`` failures in a row and the next run continues where this one
+stopped. The exit code names the cause of the last failure: 2 no network,
+3 usage limit, 1 any other error (scripts/weekly_fable.sh reports it).
 
 Fable is a closed model: its readings are shown with that label
 (readings/readers.json) and vote in the best reading (scripts/joint_reading.py
@@ -59,6 +60,21 @@ LOCAL = ROOT / "_ingest" / "pages"
 SIDE = 3000
 SHORT = 0.7
 MAX_FAILS = 3
+EXIT = {"network": 2, "usage limit": 3, "claude error": 1}
+NETWORK = ("can't reach", "enotfound", "econnrefused", "econnreset", "etimedout",
+           "network", "dns", "socket hang up", "fetch failed")
+USAGE = ("usage limit", "rate limit", "limit reached", "limit will reset", "429", "overloaded")
+last_cause = ["claude error"]
+
+
+def cause(message: str) -> str:
+    """Why a call failed: network, usage limit or claude error."""
+    m = message.lower()
+    if any(w in m for w in NETWORK):
+        return "network"
+    if any(w in m for w in USAGE):
+        return "usage limit"
+    return "claude error"
 TAIL = ("Read it with the Read tool, then answer with the transcription only, "
         "nothing before or after it.")
 TAIL_HALVES = ("Read both with the Read tool. Transcribe the whole page once, top to bottom; "
@@ -106,10 +122,12 @@ def ask(message: str, cwd: Path) -> str | None:
     try:
         d = json.loads(p.stdout)
     except ValueError:
-        print(f"    no JSON from claude: {(p.stderr or p.stdout)[:200]}", file=sys.stderr)
+        last_cause[0] = cause(p.stderr + p.stdout)
+        print(f"    no JSON from claude ({last_cause[0]}): {(p.stderr or p.stdout)[:200]}", file=sys.stderr)
         return None
     if d.get("is_error") or list(d.get("modelUsage", {})) != [MODEL]:
-        print(f"    failed: {d.get('terminal_reason')} {list(d.get('modelUsage', {}))} "
+        last_cause[0] = cause(str(d.get("result") or "") + str(d.get("terminal_reason") or ""))
+        print(f"    failed ({last_cause[0]}): {d.get('terminal_reason')} {list(d.get('modelUsage', {}))} "
               f"{(d.get('result') or '')[:160]}", file=sys.stderr)
         return None
     return (d.get("result") or "").strip()
@@ -184,9 +202,9 @@ def main() -> int:
     print(f"read {state['ok']} pages ({state['halves']} from halves); "
           f"{len(done) + state['ok']} of {total} done", flush=True)
     if state["fails"] >= MAX_FAILS:
-        print(f"stopped after {MAX_FAILS} failures in a row (usage limit?) — the next run continues",
+        print(f"stopped after {MAX_FAILS} failures in a row ({last_cause[0]}) — the next run continues",
               file=sys.stderr)
-        return 1
+        return EXIT[last_cause[0]]
     return 0
 
 
