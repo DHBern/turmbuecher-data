@@ -48,6 +48,7 @@ import itertools
 import json
 import shutil
 import sys
+from collections import defaultdict
 from pathlib import Path
 
 from rapidfuzz.distance import Levenshtein
@@ -255,16 +256,23 @@ def load_units(pages: dict[str, dict]) -> list[dict]:
 def write_analysis() -> None:
     """site/data/analysis.json for the charts: the vocabulary and, per described
     entry, [id, year, offences, sanctions, continuation, volume, title] with the
-    vocabulary as indexes. Nothing is written while there are no entries."""
+    vocabulary as indexes; and ``totals``, [year, volume, n] for every dated entry
+    of the books, described or not (no registers, blank or title pages), so that
+    the charts can show what is handed down at all. Nothing is written while
+    there are no entries."""
     path = ROOT / "entries" / "entries.jsonl"
     if not path.exists():
         return
     tax = json.loads((ROOT / "taxonomy" / "delikte.json").read_text(encoding="utf-8"))
     off = [d["id"] for d in tax["delikte"]]
     san = [d["id"] for d in tax["sanktionen"]]
-    rows, vols = [], []
+    rows, vols, totals = [], [], defaultdict(int)
     for line in path.read_text(encoding="utf-8").splitlines():
         e = json.loads(line)
+        if e.get("year") and e.get("kind") not in ("register", "leer", "titel"):
+            if e["volume"] not in vols:
+                vols.append(e["volume"])
+            totals[(e["year"], vols.index(e["volume"]))] += 1
         if not e.get("regest") or e.get("kind") == "register":
             continue
         if e["volume"] not in vols:
@@ -281,7 +289,7 @@ def write_analysis() -> None:
     out = {"version": tax.get("version", 1), "groups": groups,
            "offences": [{"id": d["id"], "label": d["label"], "group": d["gruppe"], "hint": d.get("hinweis", "")} for d in tax["delikte"]],
            "sanctions": [{"id": d["id"], "label": d["label"]} for d in tax["sanktionen"]],
-           "volumes": vols, "entries": rows,
+           "volumes": vols, "entries": rows, "totals": [[y, v, n] for (y, v), n in sorted(totals.items())],
            "model": sorted({json.loads(x)["model"] for x in path.read_text(encoding="utf-8").splitlines() if json.loads(x).get("model")})}
     (OUT / "analysis.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 

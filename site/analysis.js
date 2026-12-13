@@ -1,7 +1,7 @@
 /* Berner Turmbücher — Auswertung: which offences are recorded, when, and together.
    Loaded by app.js on #/auswertung. Data: data/analysis.json (scripts/build_site.py),
    one row per described entry: [id, year, [offences], [sanctions], continuation,
-   volume, title]. Charts with d3 and d3-sankey (loaded on demand).
+   volume, title]; totals: [year, volume, n] for all dated entries, described or not. Charts with d3 and d3-sankey (loaded on demand).
    Everything counted here was labelled by a language model on a machine reading. */
 window.TBAnalysis = (() => {
   "use strict";
@@ -63,6 +63,7 @@ window.TBAnalysis = (() => {
       <section class="an-card">
         <h2>${esc(t("an.time.h2"))}</h2>
         <p class="small muted">${esc(t("an.time.note"))}</p>
+        <div class="legend"><span><i class="allsw"></i>${esc(t("an.time.legend"))}</span></div>
         <div class="scroll"><div id="an-time" class="chart"></div></div>
         <details class="tableview"><summary>${esc(t("an.table"))}</summary><div class="scroll" id="an-time-table"></div></details>
       </section>
@@ -174,10 +175,22 @@ window.TBAnalysis = (() => {
         r.n += 1;
         for (const o of e[2]) { r.g[gi(D.offences[o].group)] += 1; r.tot += 1; }
       }
-      const W = Math.max(760, el.clientWidth || 900), H = 300, m = { l: 44, r: 12, t: 10, b: 40 };
+      /* all entries handed down (described or not), same years and volume: the background */
+      for (const r of table) r.all = 0;
+      for (const [yr, v, n] of D.totals || []) {
+        if (yr < ui.from || yr > ui.to || (ui.vol !== "" && v !== +ui.vol)) continue;
+        const r = at.get(binOf(yr, b));
+        if (r) r.all += n;
+      }
+      const W = Math.max(760, el.clientWidth || 900), H = 300, m = { l: 44, r: 52, t: 10, b: 40 };
       const x = d3.scaleBand().domain(bins).range([m.l, W - m.r]).paddingInner(0.25).paddingOuter(0.1);
       const y = d3.scaleLinear().domain([0, d3.max(table, (r) => r.tot) || 1]).nice().range([H - m.b, m.t]);
+      const yAll = d3.scaleLinear().domain([0, d3.max(table, (r) => r.all) || 1]).nice().range([H - m.b, m.t]);
       const svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", W).attr("height", H).attr("role", "img").attr("aria-label", t("an.time.h2"));
+      const step = x.step(), gap = step - x.bandwidth();
+      svg.append("g").attr("class", "allbars").selectAll("rect").data(table.filter((r) => r.all)).join("rect")
+        .attr("x", (r) => x(r.s) - gap / 2).attr("width", step).attr("y", (r) => yAll(r.all)).attr("height", (r) => yAll(0) - yAll(r.all));
+      svg.append("g").attr("class", "axis allaxis").selectAll("text").data(yAll.ticks(5)).join("text").attr("x", W - m.r + 6).attr("y", (d) => yAll(d)).attr("dy", "0.32em").attr("text-anchor", "start").text((d) => num(d));
       svg.append("g").attr("class", "grid").selectAll("line").data(y.ticks(5)).join("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", (d) => y(d)).attr("y2", (d) => y(d));
       svg.append("g").attr("class", "axis").selectAll("text").data(y.ticks(5)).join("text").attr("x", m.l - 6).attr("y", (d) => y(d)).attr("dy", "0.32em").attr("text-anchor", "end").text((d) => num(d));
       const every = Math.ceil(bins.length / Math.max(1, Math.floor((W - m.l - m.r) / (b === 1 ? 44 : 78))));
@@ -195,13 +208,13 @@ window.TBAnalysis = (() => {
           acc += v;
         });
         gsel.append("rect").attr("class", "hit").attr("x", x(r.s) - 2).attr("width", x.bandwidth() + 4).attr("y", m.t).attr("height", H - m.b - m.t)
-          .on("mousemove", (ev) => showTip(ev, `<b>${esc(binLabel(r.s, b))}</b><div>${nEntries(r.n)} · ${num(r.tot)} ${esc(t("an.mentions"))}</div>` +
+          .on("mousemove", (ev) => showTip(ev, `<b>${esc(binLabel(r.s, b))}</b><div>${nEntries(r.n)} · ${num(r.tot)} ${esc(t("an.mentions"))}</div><div class="muted">${esc(t("an.time.all", { n: num(r.all) }))}</div>` +
             r.g.map((v, i) => (v ? `<div><i class="sw" style="background:${HUES[i]}"></i>${esc(GROUPS[i])}: ${num(v)}</div>` : "")).join("")))
           .on("mouseleave", hideTip)
           .on("click", () => pick(binLabel(r.s, b), es.filter((e) => binOf(e[1], b) === r.s)));
       });
-      $("an-time-table").innerHTML = `<table class="scores"><thead><tr><th>${esc(t("an.col.time"))}</th><th>${esc(t("entry.other"))}</th>${GROUPS.map((g) => `<th>${esc(g)}</th>`).join("")}</tr></thead>
-        <tbody>${table.map((r) => `<tr><td>${esc(binLabel(r.s, b))}</td><td class="n">${num(r.n)}</td>${r.g.map((v) => `<td class="n">${num(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      $("an-time-table").innerHTML = `<table class="scores"><thead><tr><th>${esc(t("an.col.time"))}</th><th>${esc(t("an.col.all"))}</th><th>${esc(t("entry.other"))}</th>${GROUPS.map((g) => `<th>${esc(g)}</th>`).join("")}</tr></thead>
+        <tbody>${table.map((r) => `<tr><td>${esc(binLabel(r.s, b))}</td><td class="n">${num(r.all)}</td><td class="n">${num(r.n)}</td>${r.g.map((v) => `<td class="n">${num(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     }
 
     /* ---------- how often each offence is recorded ---------- */

@@ -454,6 +454,9 @@ details.about-reader p { margin: 6px 0; }
 .chart .blabel, .chart .snode text { fill: #0b0b0b; }
 .chart .bval { fill: #52514e; }
 .chart .grid line { stroke: #e1e0d9; }
+.chart .allbars rect { fill: #dedcd3; }
+.chart .allaxis text { fill: #8f8d86; }
+.legend i.allsw { background: #dedcd3; }
 .chart .base { stroke: #c3c2b7; }
 .chart .hit { fill: transparent; cursor: pointer; }
 .slink { stroke-opacity: .38; cursor: pointer; mix-blend-mode: multiply; }
