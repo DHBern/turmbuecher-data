@@ -68,7 +68,10 @@
   const unitWord = (n) => t("unit", null, n);
   const titleOf = (u) => `${u.shelf}, ${t(u.p ? "page.abbr" : "entry.abbr")} ${u.nr}`;
   const readerLabel = (id) => { const r = (state.readers || []).find((x) => x.id === id); return r ? loc(r, "label") : (id || t("draft.areading")); };
-  const thumb = (tk) => `${state.cfg.iiif}${encodeURIComponent(tk)}/full/120,/0/default.jpg`;
+  /* page images: static copies on tei (cfg.img, cfg.thumbs) since Transkribus refuses
+     anonymous IIIF requests (403, 14.12.2026); without them, IIIF as before */
+  const thumb = (tk) => (state.cfg.thumbs ? `${state.cfg.thumbs}${encodeURIComponent(tk)}.jpg`
+    : `${state.cfg.iiif}${encodeURIComponent(tk)}/full/120,/0/default.jpg`);
   const statusBadge = (st) => (st ? `<span class="badge st-${esc(st)}" title="${esc(t(`status.${st}.title`))}">${esc(t("status." + st))}</span>` : "");
 
   async function boot() {
@@ -840,7 +843,7 @@
     return out.replace(/ \n/g, "\n");
   }
 
-  /* ---------- image (IIIF on files.transkribus.eu) ---------- */
+  /* ---------- image (static copy on tei, or IIIF on files.transkribus.eu) ---------- */
   function destroyOsd() { if (state.osd) { state.osd.destroy(); state.osd = null; } delete app.dataset.tk; }
   function noImage(msg) {
     const el = document.getElementById("osd");
@@ -851,6 +854,7 @@
   async function openImage(page) {
     if (!page.tk) { noImage(t("img.none")); return; }
     if (!window.OpenSeadragon) { noImage(t("img.noviewer")); return; }
+    if (state.cfg.img) { openStatic(page); return; }
     const base = state.cfg.iiif + encodeURIComponent(page.tk);
     noImage(t("img.loading"));
     let info = null;
@@ -871,6 +875,25 @@
     trackImage(state.osd);
     const el = document.getElementById("imglink");
     if (el) el.innerHTML = `<a href="${esc(base)}/full/max/0/default.jpg" target="_blank" rel="noopener">${esc(t("img.full"))} ↗</a>`;
+  }
+  /* one JPEG per page (3000 px, the long side), zoomed by OpenSeadragon itself; the
+     line overlays are in units of the image width, so its pixel size does not matter */
+  function openStatic(page) {
+    const url = `${state.cfg.img}${encodeURIComponent(page.key)}.jpg`;
+    document.getElementById("osd").innerHTML = "";
+    const osd = OpenSeadragon({
+      id: "osd",
+      prefixUrl: "https://cdnjs.cloudflare.com/ajax/libs/openseadragon/4.1.0/images/",
+      tileSources: { type: "image", url, buildPyramid: false },
+      showNavigator: true, navigatorPosition: "BOTTOM_RIGHT",
+      gestureSettingsMouse: { clickToZoom: false },
+      crossOriginPolicy: "Anonymous",
+    });
+    osd.addOnceHandler("open-failed", () => { if (state.osd === osd) { destroyOsd(); app.dataset.tk = page.tk; noImage(t("img.failed")); } });
+    state.osd = osd;
+    trackImage(osd);
+    const el = document.getElementById("imglink");
+    if (el) el.innerHTML = `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(t("img.full"))} ↗</a>`;
   }
 
   /* ---------- tags (entities/<reader>.jsonl) ---------- */

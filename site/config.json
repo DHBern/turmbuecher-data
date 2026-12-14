@@ -1,5 +1,7 @@
 {
   "langs": ["de"],
   "images": true,
-  "iiif": "https://files.transkribus.eu/iiif/2/"
+  "iiif": "https://files.transkribus.eu/iiif/2/",
+  "img": "https://tei.dh.unibe.ch/turmbuecher/img/",
+  "thumbs": "https://tei.dh.unibe.ch/turmbuecher/thumbs/"
 }

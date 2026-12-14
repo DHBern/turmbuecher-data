@@ -98,7 +98,10 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
 - **Text und Bild sind Zeile für Zeile verknüpft** (Zeilenumrisse aus Transkribus).
 - **Personen, Orte, Organisationen und Daten**, soweit in Transkribus ausgezeichnet, werden
   übernommen (`entities/`): ungeprüft, noch nicht mit Normdaten verknüpft.
-- **Bilder:** Der Viewer lädt sie über IIIF von `files.transkribus.eu`. Die Bilder sind gemeinfrei;
+- **Bilder:** Der Viewer lädt sie seit dem 14.12.2026 von `tei.dh.unibe.ch/turmbuecher/` (JPEG mit
+  3000 Pixeln an der langen Seite und Vorschaubilder, ohne Metadaten; nginx-Eintrag in
+  `ops/nginx-turmbuecher-images.conf`), weil `files.transkribus.eu` anonyme IIIF-Abrufe seither mit
+  403 ablehnt. Ohne `img` in `site/config.json` lädt er wieder über IIIF. Die Bilder sind gemeinfrei;
   die Vorlagen liegen im Staatsarchiv des Kantons Bern (StABE), B IX 422–509. In diesem Repository
   liegen keine Bilder.
 
