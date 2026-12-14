@@ -58,8 +58,8 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
   Fortsetzung, oder derselbe Name mit derselben Herkunft höchstens 15 Jahre auseinander (372 Personen
   stehen in mehr als einem Eintrag). Abgeglichen wird mit SSRQ, Königsfelden, den St. Galler und
   Thuner Missiven und Bullinger nach den Regeln von
-  [Vernetzte Vormoderne](https://github.com/thodel/vernetzte-vormoderne) (`vv/link.py`): 489 Personen
-  haben Vorschläge, 78 davon «wahrscheinlich». Es sind Vorschläge, keine Identifizierungen. Neu bauen:
+  [Vernetzte Vormoderne](https://github.com/thodel/vernetzte-vormoderne) (`vv/link.py`): 644 Personen
+  haben Vorschläge, 87 davon «wahrscheinlich». Es sind Vorschläge, keine Identifizierungen. Neu bauen:
   `scripts/personen.py texts`, `extract` (GPUStack), `build --vv ../vernetzte-vormoderne`.
 - **TEI:** eine Datei pro Band (`scripts/tei_export.py`, beim Bau nach `site/data/tei/`), gültig
   gegen TEI-All: Einträge mit Text, Zeilenverweisen ins Bild, den Auszeichnungen aus Transkribus
