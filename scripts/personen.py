@@ -422,9 +422,11 @@ def build(args) -> None:
     grades, big, bare = collections.Counter(), 0, 0
     for p in persons.values():
         forms = [f for f in p["forms"] if not set(name_key(f)[0].split()) <= forenames]
+        p["match_forms"] = forms                 # the forms the joint index may match on (vernetzte-vormoderne)
         if not forms:
             bare += 1
             p["cands"] = []
+            p.pop("_ms", None)
             continue
         keys = {name_key(f) for f in forms} - {("", "")}
         seen, cands = set(), []
