@@ -409,8 +409,11 @@ def main() -> None:
     if check.exists():      # the sample for checking by hand (scripts/pruefung.py)
         shutil.copyfile(check, OUT / "pruefung.json")
     pers = ROOT / "register" / "personen.json"
-    if pers.exists():       # the register of persons (scripts/register.py)
+    if pers.exists():       # the register of name forms (scripts/register.py)
         shutil.copyfile(pers, OUT / "register_personen.json")
+    people = ROOT / "register" / "personen_register.json"
+    if people.exists():     # the register of persons from Ground Truth and Fable pages (scripts/personen.py)
+        shutil.copyfile(people, OUT / "personen_register.json")
     if reg.exists():        # the map's places (scripts/places.py); the viewer joins them to analysis.json by entry id
         shutil.copyfile(reg, OUT / "map.json")
     out = {"chunk": CHUNK, "analysis": (OUT / "analysis.json").exists(), "map": (OUT / "map.json").exists(), "pages": len(pages),

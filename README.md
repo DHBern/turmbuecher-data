@@ -46,6 +46,21 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
   drei davon sind über Lebensdaten in der Personendatei der Sammlung Schweizerischer Rechtsquellen
   bestätigt. 341 Gemeinden sind über ihre BFS-Nummer mit Wikidata, HLS, GND und GeoNames verbunden.
   Die Normdatentabellen liegen in `register/normdaten/`.
+- **Personen** (`scripts/personen.py`, `register/personen_register.json`, im Viewer Register →
+  Personen): aus den 2 927 Einträgen, die ganz oder teilweise auf Seiten mit Ground Truth oder mit
+  einer Lesung von Claude Fable stehen. Jeder Eintrag wird seitenweise aus dem besten Text
+  zusammengesetzt (Ground Truth, sonst Fable, sonst die veröffentlichte Lesung); qwen3.8 liest daraus
+  die Personen mit Herkunft, Amt, Rolle und Beziehungen (`entries/personen_extract.jsonl`; zehn sehr
+  lange Einträge, an denen qwen3.8 scheiterte, hat gpt-oss-120b gelesen). Die Namen aus
+  Ground-Truth-Seiten stehen in deren Schreibung im Register; der Seitentext selbst bleibt
+  zurückgehalten. 13 626 Nennungen mit Familien- oder Beinamen ergeben 12 956 Personen. Zusammengeführt
+  wird nur, was die Quelle selbst verbindet: derselbe Name im selben Eintrag oder in seiner
+  Fortsetzung, oder derselbe Name mit derselben Herkunft höchstens 15 Jahre auseinander (372 Personen
+  stehen in mehr als einem Eintrag). Abgeglichen wird mit SSRQ, Königsfelden, den St. Galler und
+  Thuner Missiven und Bullinger nach den Regeln von
+  [Vernetzte Vormoderne](https://github.com/thodel/vernetzte-vormoderne) (`vv/link.py`): 489 Personen
+  haben Vorschläge, 78 davon «wahrscheinlich». Es sind Vorschläge, keine Identifizierungen. Neu bauen:
+  `scripts/personen.py texts`, `extract` (GPUStack), `build --vv ../vernetzte-vormoderne`.
 - **TEI:** eine Datei pro Band (`scripts/tei_export.py`, beim Bau nach `site/data/tei/`), gültig
   gegen TEI-All: Einträge mit Text, Zeilenverweisen ins Bild, den Auszeichnungen aus Transkribus
   und der maschinellen Erschliessung (`@resp`, `@cert`); Herausgebende und Mitarbeitende aus

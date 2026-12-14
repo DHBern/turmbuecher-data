@@ -1,26 +1,31 @@
 /* Berner Turmbücher — Register: persons, places, offences, with links to authority files.
-   Loaded by app.js on #/register[/personen|orte|delikte]. Data:
+   Loaded by app.js on #/register[/personen|namen|orte|delikte]. Data:
+   data/personen_register.json (scripts/personen.py: persons from Ground Truth and
+   Fable pages, with candidates in SSRQ, Königsfelden, Missiven, Bullinger),
    data/register_personen.json (scripts/register.py: name forms, HLS proposals),
    data/map.json (places with their links), data/analysis.json (offences, entry titles).
    A person entry is a name form, not an identified person; every link is a proposal. */
 window.TBRegister = (() => {
   "use strict";
-  let persons = null, base = null;
+  let persons = null, base = null, people = null;
+  const SRC = { ssrq: "SSRQ", kf: "Königsfelden", sg: "St. Galler Missiven", thun: "Thuner Missiven", bullinger: "Bullinger" };
   const HLS = (id) => `https://hls-dhs-dss.ch/de/articles/${encodeURIComponent(id)}/`;
   const WD = (q) => `https://www.wikidata.org/wiki/${encodeURIComponent(q)}`;
   const GND = (id) => `https://d-nb.info/gnd/${encodeURIComponent(id)}`;
   const GEON = (id) => `https://www.geonames.org/${encodeURIComponent(id)}`;
   const ext = (href, label) => `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
 
-  async function show(app, ctx, tab) {
+  async function show(app, ctx, tab, pick) {
     const { t, esc, num, json, store } = ctx;
-    tab = ["personen", "orte", "delikte"].includes(tab) ? tab : "personen";
+    const TABS = ["personen", "namen", "orte", "delikte"];
+    tab = TABS.includes(tab) ? tab : "personen";
     app.innerHTML = `<p class="loading">${esc(t("loading"))}</p>`;
     let A, M, P;
     try {
       if (!base) base = Promise.all([json("data/analysis.json"), json("data/map.json")]);
       [A, M] = await base;
-      if (tab === "personen") { if (!persons) persons = json("data/register_personen.json"); P = (await persons).persons; }
+      if (tab === "namen") { if (!persons) persons = json("data/register_personen.json"); P = (await persons).persons; }
+      if (tab === "personen") { if (!people) people = json("data/personen_register.json"); P = await people; }
     } catch (e) { app.innerHTML = `<p>${esc(t("error.load"))}: ${esc(e.message)}</p>`; return; }
     const entry = new Map(A.entries.map((e) => [e[0], e]));
     const entryLink = (id) => { const e = entry.get(id); return `<li><a href="#/e/${encodeURIComponent(id)}/1">${esc((e && e[6]) || id)}</a>${e ? ` <span class="muted small">${e[1] || ""} · ${esc(A.volumes[e[5]])}</span>` : ""}</li>`; };
@@ -28,14 +33,16 @@ window.TBRegister = (() => {
     app.innerHTML = `
       <section class="intro">
         <h1>${esc(t("reg.h1"))} <span class="badge proto">${esc(t("proto"))}</span></h1>
-        <nav class="regtabs" aria-label="${esc(t("reg.h1"))}">${["personen", "orte", "delikte"].map((k) => `<a href="#/register/${k}" class="${k === tab ? "on" : ""}" ${k === tab ? 'aria-current="page"' : ""}>${esc(t("reg.tab." + k))}</a>`).join("")}</nav>
+        <nav class="regtabs" aria-label="${esc(t("reg.h1"))}">${TABS.map((k) => `<a href="#/register/${k}" class="${k === tab ? "on" : ""}" ${k === tab ? 'aria-current="page"' : ""}>${esc(t("reg.tab." + k))}</a>`).join("")}</nav>
         <p>${esc(t("reg.intro." + tab))}</p>
         <p class="caveat">${esc(t("reg.caveat." + tab))}</p>
       </section>
       <div id="rg"></div>`;
     const box = document.getElementById("rg");
 
-    if (tab === "personen") {
+    if (tab === "personen") { people_tab(box, P, ctx, entryLink, pick); return; }
+
+    if (tab === "namen") {
       const ui = { q: "", linked: store.get("reg.linked", false), multi: store.get("reg.multi", true), shown: 100 };
       const linkedN = P.filter((r) => r.hls).length;
       box.innerHTML = `
@@ -130,6 +137,88 @@ window.TBRegister = (() => {
       return `<section class="an-card"><h2><i class="sw" style="background:${colour[g.id]}"></i>${esc(g.id)} <span class="muted small">${num(os.reduce((a, x) => a + x.n, 0))} ${esc(t("an.mentions"))}</span></h2>
         <table class="scores"><tbody>${os.map(({ o, n }) => `<tr><td><a href="#/search?of=${encodeURIComponent(o.id)}"><b>${esc(o.label)}</b></a></td><td class="n">${num(n)}</td><td class="small muted">${esc(o.hint || "")}</td></tr>`).join("")}</tbody></table></section>`;
     }).join("");
+  }
+
+  /* ---------- persons (scripts/personen.py) ---------- */
+  /* #/register/personen/<id> opens one person (the address the joint index links to) */
+  function people_tab(box, R, ctx, entryLink, pick) {
+    const { t, esc, num, store } = ctx;
+    const list = Object.values(R.persons);
+    const byId = new Map(list.map((p) => [p.id, p]));
+    const only = pick && byId.get(decodeURIComponent(pick));
+    const ui = { q: "", cand: only ? false : store.get("reg.pp.cand", false), multi: only ? false : store.get("reg.pp.multi", false), shown: 100 };
+    const plain = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    const hay = new Map();
+    const yrs = (y) => (y ? (y[0] === y[1] ? String(y[0]) : `${y[0]}–${y[1]}`) : "");
+    const withCand = list.filter((p) => p.cands.length).length;
+    const z = R.zaehlung;
+    box.innerHTML = `
+      <p class="small muted">${esc(t("reg.pp.stats", { p: num(z.personen), m: num(z.erwaehnungen), e: num(z.eintraege), c: num(withCand) }))}</p>
+      <div class="anbar">
+        <input id="rg-q" type="search" placeholder="${esc(t("reg.pp.filter"))}" aria-label="${esc(t("reg.pp.filter"))}">
+        <label><input type="checkbox" id="rg-multi" ${ui.multi ? "checked" : ""}> ${esc(t("reg.pp.multi"))}</label>
+        <label><input type="checkbox" id="rg-cand" ${ui.cand ? "checked" : ""}> ${esc(t("reg.pp.cand", { n: num(withCand) }))}</label>
+        <span id="rg-n" class="muted small"></span>
+      </div>
+      <div id="rg-list" class="reglist"></div>`;
+    const badge = (b) => Object.keys(b).map((k) => `<span class="badge ${k === "gt" ? "st-GT" : "st-NEW"}" title="${esc(t("reg.pp.basis." + k))}">${esc(t("reg.pp.b." + k))}</span>`).join(" ");
+    const cand = (c) => `<div class="prop ${c.grade === "wahrscheinlich" ? "likely" : ""}">
+        <span class="badge ${c.grade === "wahrscheinlich" ? "st-GT" : "st-NEW"}">${esc(t("reg.grade." + (c.grade === "wahrscheinlich" ? "likely" : "possible")))}</span>
+        <b>${c.url ? ext(esc(c.url), esc(c.label)) : esc(c.label)}</b> <span class="muted small">${esc(SRC[c.source] || c.source)}${c.years ? " · " + yrs(c.years) : ""}</span>
+        <span class="small muted">${esc(t("reg.pp.rule." + c.rule.split("+").length, { r: c.rule }))}</span></div>`;
+    const row = (p, i) => `<details class="regrow" data-i="${i}">
+        <summary><span class="rn">${esc(p.name)}</span> <span class="muted small">${num(p.entries.length)} ${esc(t("entry", null, p.entries.length))}${p.years ? " · " + yrs(p.years) : ""}${p.places.length ? " · " + esc(p.places.join(", ")) : ""}${p.offices.length ? " · " + esc(p.offices.slice(0, 2).join(", ")) : ""}</span>
+          ${p.cands.length ? `<span class="badge ${p.cands.some((c) => c.grade === "wahrscheinlich") ? "st-GT" : "st-NEW"}">${esc(t("reg.pp.ncand", { n: num(p.cands.length) }))}</span>` : ""}</summary>
+        <div class="regbody"></div></details>`;
+    let rows = [];
+    const draw = () => {
+      const words = plain(ui.q).split(/\s+/).filter(Boolean);
+      rows = list.filter((p) => {
+        if (only && !ui.q) return p === only;
+        if (ui.cand && !p.cands.length) return false;
+        if (ui.multi && p.entries.length < 2) return false;
+        if (!words.length) return true;
+        if (!hay.has(p)) hay.set(p, plain([p.name, ...p.forms, ...p.places, ...p.offices].join(" ")));
+        return words.every((w) => hay.get(p).includes(w));
+      });
+      document.getElementById("rg-n").textContent = t("reg.pp.n", { n: num(rows.length), all: num(list.length) });
+      document.getElementById("rg-list").innerHTML = rows.slice(0, ui.shown).map(row).join("") +
+        (rows.length > ui.shown ? `<button type="button" class="linkish" id="rg-more">${esc(t("search.more", { n: Math.min(100, rows.length - ui.shown), rest: rows.length - ui.shown }))}</button>` : "") +
+        (!rows.length ? `<p class="empty">${esc(t("list.none"))}</p>` : "");
+      const more = document.getElementById("rg-more");
+      more && more.addEventListener("click", () => { ui.shown += 100; draw(); });
+    };
+    document.getElementById("rg-list").addEventListener("toggle", (ev) => {
+      const d = ev.target.closest("details.regrow");
+      if (!d || !d.open) return;
+      const body = d.querySelector(".regbody");
+      if (body.children.length) return;
+      const p = rows[+d.dataset.i];
+      body.innerHTML = person_body(p);
+    }, true);
+    const person_body = (p) => {
+      const roles = Object.entries(p.roles).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${esc(t("reg.role." + k))} ${num(v)}`).join(", ");
+      const rel = p.relations.map((x) => { const o = x.id && byId.get(x.id); return `${esc(t("reg.rel." + x.art))}: ${o ? `<a href="#" class="rg-go" data-q="${esc(o.name)}">${esc(o.name)}</a>` : esc(x.von)}`; });
+      return `
+        <p class="small">${badge(p.basis)} ${p.forms.length > 1 ? `${esc(t("reg.p.forms"))}: ${p.forms.map(esc).join(" · ")}` : ""}</p>
+        <p class="small">${esc(t("reg.p.roles"))}: ${roles}${p.offices.length ? ` · ${esc(t("reg.pp.office"))}: ${p.offices.map(esc).join(", ")}` : ""}${p.places.length ? ` · ${esc(t("reg.pp.origin"))}: ${p.places.map(esc).join(", ")}` : ""}</p>
+        ${rel.length ? `<p class="small">${[...new Set(rel)].join(" · ")}</p>` : ""}
+        ${p.cands.length ? `<div class="props"><p class="small muted">${esc(t("reg.pp.props"))}</p>${p.cands.slice(0, 12).map(cand).join("")}${p.cands.length > 12 ? `<p class="small muted">${esc(t("an.more", { n: num(p.cands.length - 12) }))}</p>` : ""}</div>` : ""}
+        <ul>${p.entries.slice(0, 60).map(entryLink).join("")}</ul>
+        <p class="small muted"><a href="#/register/personen/${encodeURIComponent(p.id)}">${esc(t("reg.pp.link"))}</a> · ${esc(p.id)}</p>`;
+    };
+    document.getElementById("rg-list").addEventListener("click", (ev) => {
+      const a = ev.target.closest("a.rg-go");
+      if (!a) return;
+      ev.preventDefault();
+      ui.q = a.dataset.q; document.getElementById("rg-q").value = ui.q; ui.shown = 100; draw();
+    });
+    let timer = null;
+    document.getElementById("rg-q").addEventListener("input", (ev) => { ui.q = ev.target.value; ui.shown = 100; clearTimeout(timer); timer = setTimeout(draw, 200); });
+    document.getElementById("rg-multi").addEventListener("change", (ev) => { ui.multi = ev.target.checked; store.set("reg.pp.multi", ui.multi); ui.shown = 100; draw(); });
+    document.getElementById("rg-cand").addEventListener("change", (ev) => { ui.cand = ev.target.checked; store.set("reg.pp.cand", ui.cand); ui.shown = 100; draw(); });
+    draw();
+    if (only) { const d = document.querySelector("details.regrow"); if (d) d.open = true; }
   }
 
   return { show };
