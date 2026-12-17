@@ -265,9 +265,13 @@ def main() -> None:
                 geo.append(g)
         else:
             missing += 1
+        # Transkribus' own GT mark counts only where the check confirmed it (scripts/gt_pruefung.py)
+        status = "GT" if v.get("ground_truth") else (r.get("status") or "")
+        if status in ("GT", "DONE", "FINAL") and not v.get("ground_truth"):
+            status = "IN_PROGRESS"
         table.append({"key": r["key"], "volume": volume(r["doc"]), "doc": r["doc"], "docId": r["docId"],
                       "pageNr": int(r["pageNr"]), "width": r.get("width") or "", "height": r.get("height") or "",
-                      "status": "GT" if v.get("ground_truth") else (r.get("status") or ""), "lines": r.get("lines") or 0, "text_lines": n_text,
+                      "status": status, "lines": r.get("lines") or 0, "text_lines": n_text,
                       "tk": r.get("tk") or ""})
         if text:
             readings.append({"key": r["key"], "text": text})

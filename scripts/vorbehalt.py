@@ -15,11 +15,17 @@ newer models there) is a machine reading as it stands.
 
 Per page of collection 187323 (by its image, ``tk``):
 
-* **ground truth** — the page is marked GT (or DONE/FINAL) in any of the four
-  collections, in any transcript version, or in a training/validation set
+* **marked** (column ``gt_in``) — the page is marked GT (or DONE/FINAL) in any of
+  the four collections, in any transcript version, or in a training/validation set
   (215878 «StABE_Turmbücher_DH_flow_GT», the TRAINING_VALIDATION_SET documents).
   Its Transkribus text is withheld; the newest HTR version is shown instead, if
   there is one.
+* **ground truth** (column ``ground_truth``) — marked, and the text was really
+  corrected by hand (``befund`` = ``echt`` in ``ground-truth/pruefung.tsv``, see
+  ``scripts/gt_pruefung.py``). More than half of the marked pages are plain model
+  output. Only this column counts as Ground Truth: list, page status, person
+  register, the choice of pages for Claude Fable. Which text is published still
+  follows the mark, so this distinction never releases a text.
 * **von Hand** — not marked GT, but the text differs from every HTR output (or
   none exists): corrected or typed by hand. Same treatment.
 * **andere Sammlung** — the page is empty in 187323 but has a machine reading
@@ -34,7 +40,8 @@ of pages empty in 187323).
 Writes ``readings/vorbehalt.tsv`` (key, ground_truth, text, quelle), the PAGE XML
 to publish instead in ``_ingest/pagexml_public/<key>.xml``, and the list
 ``ground-truth/baende.tsv`` + ``ground-truth/README.md``. Then rerun
-``scripts/import_transkribus.py``, which applies the decision.
+``scripts/import_transkribus.py``, which applies the decision. Order after a new
+survey: this script, ``scripts/gt_pruefung.py``, this script again.
 """
 
 from __future__ import annotations
@@ -93,6 +100,11 @@ def main() -> None:
     with (ROOT / "readings" / "pages.tsv").open(encoding="utf-8") as fh:
         pages = list(csv.DictReader(fh, delimiter="\t"))
 
+    checked = ROOT / "ground-truth" / "pruefung.tsv"
+    if not checked.exists():
+        sys.exit("ground-truth/pruefung.tsv is missing: run scripts/gt_pruefung.py (git has the last one)")
+    with checked.open(encoding="utf-8") as fh:
+        finding = {r["key"]: r["befund"] for r in csv.DictReader(fh, delimiter="\t")}
     gt_where: dict[str, set[str]] = collections.defaultdict(set)
     for r in survey:
         if r["status"] in GT or r.get("any_gt"):
@@ -124,10 +136,10 @@ def main() -> None:
     for p in pages:
         key, tk = p["key"], p["tk"]
         own = text_of(ROOT / "_ingest" / "pagexml" / f"{key}.xml")
-        is_gt = tk in gt_where
+        is_gt = tk in gt_where                      # marked: decides which text is published
         h = htr.get(tk)
         htext = text_of(h[1]) if h else ""
-        row = {"key": key, "ground_truth": "ja" if is_gt else "", "text": "transkribus", "quelle": ""}
+        row = {"key": key, "ground_truth": "ja" if is_gt and finding.get(key) == "echt" else "", "text": "transkribus", "quelle": ""}
         if own:
             if not is_gt and own_htr.get(key):
                 stats["Transkribus-Text = HTR-Ausgabe (in 187323 erkannt)"] += 1
@@ -189,15 +201,26 @@ def main() -> None:
         w.writeheader()
         w.writerows(rows)
     total = sum(r["seiten_gt"] for r in rows)
+    n = collections.Counter(finding.get(r["key"], "ungeprüft") for r in out if r["gt_in"])
+    fixed = sum(1 for r in out if not r["gt_in"] and finding.get(r["key"]) == "korrigiert")
+    if n["ungeprüft"]:
+        print(f"WARNING: {n['ungeprüft']} marked pages are not in pruefung.tsv: run scripts/gt_pruefung.py")
     md = [f"# Ground Truth der Berner Turmbücher\n",
           f"Stand {__import__('datetime').date.today().strftime('%d.%m.%Y')}. Die Ground Truth – von Hand geprüfte "
           f"Transkriptionen – wird am **{RELEASE}** veröffentlicht. Bis dahin zeigen Viewer, Daten und TEI auf diesen "
           "Seiten nur maschinelle Lesungen.\n",
-          f"**{len(rows)} Bände** mit zusammen **{total} Seiten** sind in Transkribus als Ground Truth markiert "
-          "(Status GT, DONE oder FINAL in einer der Sammlungen "
+          f"**{len(rows)} Bände** enthalten zusammen **{total} Seiten** Ground Truth: in Transkribus so markiert "
+          "und nachweislich von Hand korrigiert. Markiert heisst Status GT, DONE oder FINAL in einer der Sammlungen "
           + ", ".join(f"{c} «{n}»" for c, n in NAMES.items())
-          + ", in irgendeiner Fassung, oder Teil eines Trainings-/Validierungssets). Seiten werden über ihr Bild "
+          + ", in irgendeiner Fassung, oder Teil eines Trainings-/Validierungssets. Seiten werden über ihr Bild "
           "zugeordnet. Seitenzahlen = Bildnummer im Transkribus-Dokument der Sammlung 187323.\n",
+          f"**Prüfung der Markierungen** (`../scripts/gt_pruefung.py`, Ergebnis je Seite in `pruefung.tsv`): "
+          f"Von {sum(n.values())} markierten Seiten sind {n['echt']} von Hand korrigiert, {n['modelllauf']} tragen die "
+          f"(nahezu) unveränderte Ausgabe eines Erkennungsmodells und {n['ohne text']} haben in der markierten Fassung "
+          "keinen Text. Die Modellläufe sind fast alle nur über ein Trainingsset der Sammlung 89729 als Ground Truth "
+          "markiert; sie zählen hier seit dem 17.12.2026 nicht mehr. "
+          f"Weitere {fixed} Seiten sind bearbeitet, aber nicht als Ground Truth markiert (`korrigiert`); ihr Text "
+          "bleibt ebenfalls zurückgehalten, bis ihn jemand geprüft hat.\n",
           "| Band | GT-Seiten | Seiten im Band | Seiten | markiert in (Seiten) |", "|---|---:|---:|---|---|"]
     md += [f"| {r['band']} | {r['seiten_gt']} | {r['seiten_band']} | {r['seiten']} | {r['markiert_in']} |" for r in rows]
     md.append("\nMaschinenlesbar: `baende.tsv`; seitengenau: `../readings/vorbehalt.tsv` (Spalte `ground_truth`).\n")

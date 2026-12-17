@@ -47,19 +47,20 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
   bestätigt. 341 Gemeinden sind über ihre BFS-Nummer mit Wikidata, HLS, GND und GeoNames verbunden.
   Die Normdatentabellen liegen in `register/normdaten/`.
 - **Personen** (`scripts/personen.py`, `register/personen_register.json`, im Viewer Register →
-  Personen): aus den 2 927 Einträgen, die ganz oder teilweise auf Seiten mit Ground Truth oder mit
-  einer Lesung von Claude Fable stehen. Jeder Eintrag wird seitenweise aus dem besten Text
+  Personen): aus den 2 946 Einträgen, die ganz oder teilweise auf Seiten mit Ground Truth, mit
+  einer Lesung von Claude Fable oder mit einer irrtümlichen GT-Markierung stehen (1 198 Einträge
+  beruhen deshalb ganz auf Maschinenlesung und sind als «maschinell» gekennzeichnet). Jeder Eintrag wird seitenweise aus dem besten Text
   zusammengesetzt (Ground Truth, sonst Fable, sonst die veröffentlichte Lesung); qwen3.8 liest daraus
   die Personen mit Herkunft, Amt, Rolle und Beziehungen (`entries/personen_extract.jsonl`; zehn sehr
   lange Einträge, an denen qwen3.8 scheiterte, hat gpt-oss-120b gelesen). Die Namen aus
   Ground-Truth-Seiten stehen in deren Schreibung im Register; der Seitentext selbst bleibt
-  zurückgehalten. 13 626 Nennungen mit Familien- oder Beinamen ergeben 12 956 Personen. Zusammengeführt
+  zurückgehalten. 13 763 Nennungen mit Familien- oder Beinamen ergeben 13 085 Personen. Zusammengeführt
   wird nur, was die Quelle selbst verbindet: derselbe Name im selben Eintrag oder in seiner
-  Fortsetzung, oder derselbe Name mit derselben Herkunft höchstens 15 Jahre auseinander (372 Personen
+  Fortsetzung, oder derselbe Name mit derselben Herkunft höchstens 15 Jahre auseinander (377 Personen
   stehen in mehr als einem Eintrag). Abgeglichen wird mit SSRQ, Königsfelden, den St. Galler und
   Thuner Missiven und Bullinger nach den Regeln von
-  [Vernetzte Vormoderne](https://github.com/thodel/vernetzte-vormoderne) (`vv/link.py`): 644 Personen
-  haben Vorschläge, 87 davon «wahrscheinlich». Es sind Vorschläge, keine Identifizierungen. Neu bauen:
+  [Vernetzte Vormoderne](https://github.com/thodel/vernetzte-vormoderne) (`vv/link.py`): 648 Personen
+  haben Vorschläge, 86 davon «wahrscheinlich». Es sind Vorschläge, keine Identifizierungen. Neu bauen:
   `scripts/personen.py texts`, `extract` (GPUStack), `build --vv ../vernetzte-vormoderne`.
 - **TEI:** eine Datei pro Band (`scripts/tei_export.py`, beim Bau nach `site/data/tei/`), gültig
   gegen TEI-All: Einträge mit Text, Zeilenverweisen ins Bild, den Auszeichnungen aus Transkribus
@@ -75,6 +76,10 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
   der eigenen Modelle (`scripts/vorbehalt.py` → `readings/vorbehalt.tsv`). Seiten, die in 187323
   leer sind, übernehmen die Maschinenlesung der älteren Sammlungen (z. B. B IX 505). Liste der Bände
   mit Ground Truth: [`ground-truth/`](ground-truth/README.md).
+  Als Ground Truth zählt seit dem 17.12.2026 nur, was nachweislich von Hand korrigiert ist
+  (`scripts/gt_pruefung.py`): 888 der 1 935 in Transkribus markierten Seiten; 1 043 sind die
+  (nahezu) unveränderte Ausgabe eines Erkennungsmodells. Welcher Text gezeigt wird, hat sich
+  dadurch nicht geändert.
 - **Lesungen:** der maschinelle Text aus Transkribus (`transkribus-bestand`) und vier Lesungen
   eigener Modelle auf allen 13 089 Seiten (17.11.2026, asteraix): Qwen3.5-4B Kurrent und olmOCR 2
   7B Kurrent lesen ganze Seiten, TrOCR Turmbücher und TrOCR Kurrent 16./17. Jh. die Zeilen aus
@@ -97,7 +102,7 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
     liegt die gemeinsame Lesung bei 12,4 %.
   - **TrOCR Turmbücher auf Ground-Truth-Seiten zurückgehalten** (19.11.2026): Weil das Modell auf
     der Ground Truth trainiert ist und sie fast wörtlich wiedergibt, ist seine Lesung auf den
-    1 909 Seiten mit Ground Truth entfernt und zählt dort nicht für die gemeinsame Lesung
+    1 909 als Ground Truth markierten Seiten entfernt und zählt dort nicht für die gemeinsame Lesung
     (`scripts/vorbehalt_lesungen.py`, nach `collect_readings.py`, vor `joint_reading.py`).
 - **Beste Lesung mit Claude Fable** (seit 01.12.2026): Claude Fable 5.2 (geschlossenes Modell
   von Anthropic, über Claude Code) liest jede Woche die nächsten 300 Seiten **ohne** Ground Truth,

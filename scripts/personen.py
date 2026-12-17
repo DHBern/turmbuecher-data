@@ -4,21 +4,26 @@
     python scripts/personen.py extract    # persons per entry (qwen3.8) → entries/personen_extract.jsonl
     python scripts/personen.py build      # → register/personen_register.json
 
-**Which entries.** Every entry with at least one page that has Ground Truth or a
-reading by Claude Fable (``readings/claude-fable-5-2.jsonl``). Its text is put
+**Which entries.** Every entry with at least one page that is marked as Ground
+Truth in Transkribus or has a reading by Claude Fable
+(``readings/claude-fable-5-2.jsonl``). More than half of the marked pages turned
+out to be plain model output (``scripts/gt_pruefung.py``, 17.12.2026); their
+entries stay in the register, as ``maschine``, until Fable has read them. Its text is put
 together page by page from the best text of that page:
 
-* ``gt`` — the Ground Truth (``_ingest/pagexml``, the page as corrected in
-  Transkribus). Tobias Hodel decided on 14.12.2026 that the person names read
+* ``gt`` — the checked Ground Truth (``_ingest/vorbehalt/gt_fassungen.jsonl``
+  where the corrected version stands in another collection, else
+  ``_ingest/pagexml``). Tobias Hodel decided on 14.12.2026 that the person names read
   there are published now, although the Ground Truth itself stays withheld until
   1.7.2027 (``scripts/vorbehalt.py``): only names, origins, offices and roles
   leave this script, never the page text;
 * ``fable`` — the best reading (``readings/beste.jsonl``: the joint reading with
   Fable as a further vote);
-* ``maschine`` — elsewhere the published text the entry was cut from.
+* ``maschine`` — elsewhere a recognition run: on wrongly marked pages the latest
+  one in 187323, on all others the published text the entry was cut from.
 
 Entries are cut by line numbers of the published text. Where the Ground Truth has
-other lines (692 of 1,935 pages), the cut is carried over by aligning the two
+other lines, the cut is carried over by aligning the two
 texts character by character and snapping to the nearest line break.
 
 **Extraction.** One call per entry to qwen3.8-27b (scripts/llm.py, open model on
@@ -143,6 +148,9 @@ def carry_cut(src: list[str], dst: list[str], a: int, b: int) -> list[str]:
 def texts(args) -> None:
     import vorbehalt as V
     gt = gt_keys()
+    marked = {r["key"] for r in tsv("vorbehalt.tsv") if r["gt_in"]}
+    other = {r["key"]: r["lines"] for r in jsonl(ROOT / "_ingest" / "vorbehalt" / "gt_fassungen.jsonl")}
+    own = lambda k: [x for x in V.text_of(ROOT / "_ingest" / "pagexml" / f"{k}.xml").split("\n") if x]     # noqa: E731
     fable = {r["key"] for r in jsonl(ROOT / "readings" / "claude-fable-5-2.jsonl")}
     pub = lines_of("transkribus-bestand")
     joint = lines_of("joint")
@@ -153,20 +161,20 @@ def texts(args) -> None:
         if e.get("kind") in ("leer", "register", "titel"):
             continue
         keys = [k for k, _, _ in e["spans"]]
-        if not any(k in gt or k in fable for k in keys):
+        if not any(k in marked or k in fable for k in keys):
             continue
         parts, basis = [], collections.Counter()
         for key, a, b in e["spans"]:
             base = pub.get(key) or joint.get(key) or []
             if key in gt:
-                g = V.text_of(ROOT / "_ingest" / "pagexml" / f"{key}.xml").split("\n")
-                parts += carry_cut(base, g, a, b)
+                parts += carry_cut(base, other.get(key) or own(key), a, b)
                 basis["gt"] += 1
             elif key in beste and len(beste[key]) == len(base):
                 parts += beste[key][a:b + 1]
                 basis["fable"] += 1
             else:
-                parts += base[a:b + 1]
+                run = own(key) if key in marked else []
+                parts += carry_cut(base, run, a, b) if run else base[a:b + 1]
                 basis["maschine"] += 1
         text = "\n".join(x for x in parts if x.strip())
         years[e["id"]] = e.get("year")
@@ -345,8 +353,7 @@ def build(args) -> None:
                       "full": full, "origin": clean_name(p.get("herkunft")), "office": clean_name(p.get("beruf")),
                       "role": p.get("rolle") or "andere", "sex": p.get("geschlecht") or "u",
                       "rel": [x for x in p.get("beziehungen") or [] if isinstance(x, dict) and x.get("von")],
-                      "basis": "gt" if t["basis"].get("gt") and len(t["basis"]) == 1 else
-                               "fable" if t["basis"].get("fable") and len(t["basis"]) == 1 else "gemischt"})
+                      "basis": next(iter(t["basis"])) if len(t["basis"]) == 1 else "gemischt"})
 
     # group: same folded name in one entry, in a continuation of the same volume, or with the same origin nearby
     u = Union(len(M))
