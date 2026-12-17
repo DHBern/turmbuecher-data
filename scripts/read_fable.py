@@ -1,10 +1,11 @@
 """A reading of the page images by Claude Fable 5.2, through Claude Code (Max plan).
 
-    python scripts/read_fable.py [--limit 300] [--parallel 3]
+    python scripts/read_fable.py [--limit 300] [--parallel 3] [--keys FILE]
 
 Reads the next ``--limit`` pages **without Ground Truth**, in the order of
 ``readings/pages.tsv`` (volume by volume, page by page), that have no Fable
-reading yet. Ground-Truth pages are never sent: their machine readings stay
+reading yet; with ``--keys`` only pages named in that file (one key per line).
+Ground-Truth pages are never sent: their machine readings stay
 under the embargo rule (scripts/vorbehalt.py), and they are the test set.
 
 One call per page: ``claude -p --model claude-fable-5-2 --effort low`` with
@@ -137,6 +138,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--limit", type=int, default=300)
     ap.add_argument("--parallel", type=int, default=3)
+    ap.add_argument("--keys", type=Path, help="read only these pages")
     args = ap.parse_args()
 
     with (ROOT / "readings" / "pages.tsv").open(encoding="utf-8") as fh:
@@ -149,6 +151,9 @@ def main() -> int:
         r = json.loads(line)
         backbone[r["key"]] = r.get("text") or ""
     todo = [p for p in pages if p["status"] != "GT" and p["key"] not in gt and p["key"] not in done]
+    if args.keys:
+        wanted = set(args.keys.read_text(encoding="utf-8").split())
+        todo = [p for p in todo if p["key"] in wanted]
     total = len([p for p in pages if p["status"] != "GT" and p["key"] not in gt])
     todo = todo[:args.limit]
     print(f"{len(done)} of {total} pages without Ground Truth read so far; reading {len(todo)}", flush=True)
