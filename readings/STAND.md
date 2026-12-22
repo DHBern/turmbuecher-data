@@ -3,7 +3,7 @@
 13089 Seiten in 89 Bänden, davon 888 mit Ground Truth (bis 1.7.2027 zurückgehalten, nie an Fable geschickt) und 12201 ohne.
 
 - **Eigene offene Modelle:** Qwen3.5-4B, olmOCR 2 und beide TrOCR haben alle Seiten gelesen (TrOCR nur dort mit Text, wo Transkribus Zeilen hat); Transkribus-Text gibt es für 11468 Seiten.
-- **Claude Fable** (geschlossenes Modell) hat 2005 der 12201 Seiten ohne GT gelesen (16.4 %): 1702 nur aus dem Bild, 303 aus Bild und bisherigen Lesungen (Korrektur des Arbeitstexts). **Offen: 10196 Seiten**, als nächstes ab B IX 435.
+- **Claude Fable** (geschlossenes Modell) hat 2305 der 12201 Seiten ohne GT gelesen (18.9 %): 1702 nur aus dem Bild, 603 aus Bild und bisherigen Lesungen (Korrektur des Arbeitstexts). **Offen: 9896 Seiten**, als nächstes ab B IX 436.
 - Fable liest wöchentlich (Montag 07:00, 300 Seiten) und sonntags den Rest des Wochenkontingents, Band für Band in der Reihenfolge von `pages.tsv`.
 
 | Band | Seiten | GT | ohne GT | Transkribus | Qwen3.5-4B | olmOCR 2 | TrOCR Turmb. | TrOCR Kurrent | Fable (nur Bild) | Fable (Bild + Lesungen) | Fable offen |
@@ -21,8 +21,8 @@
 | B IX 432 | 142 | 15 | 127 | 140 | 142 | 142 | 142 | 142 | 127 | 0 | 0 |
 | B IX 433 | 132 | 3 | 129 | 131 | 132 | 132 | 132 | 132 | 67 | 62 | 0 |
 | B IX 434 | 211 | 12 | 199 | 204 | 211 | 211 | 211 | 211 | 0 | 199 | 0 |
-| B IX 435 | 184 | 10 | 174 | 183 | 184 | 184 | 184 | 184 | 0 | 42 | 132 |
-| B IX 436 | 171 | 2 | 169 | 168 | 171 | 171 | 171 | 171 | 0 | 0 | 169 |
+| B IX 435 | 184 | 10 | 174 | 183 | 184 | 184 | 184 | 184 | 0 | 174 | 0 |
+| B IX 436 | 171 | 2 | 169 | 168 | 171 | 171 | 171 | 171 | 0 | 168 | 1 |
 | B IX 437 | 233 | 15 | 218 | 230 | 233 | 233 | 233 | 233 | 0 | 0 | 218 |
 | B IX 438 | 185 | 8 | 177 | 183 | 185 | 185 | 185 | 185 | 0 | 0 | 177 |
 | B IX 439 | 182 | 2 | 180 | 180 | 182 | 182 | 182 | 182 | 0 | 0 | 180 |
@@ -97,6 +97,6 @@
 | B IX 508 | 174 | 0 | 174 | 172 | 174 | 174 | 174 | 174 | 3 | 0 | 171 |
 | B IX 509 | 191 | 0 | 191 | 189 | 191 | 191 | 191 | 191 | 1 | 0 | 190 |
 | Henzi | 87 | 0 | 87 | 87 | 87 | 87 | 87 | 87 | 0 | 0 | 87 |
-| **Alle** | **13089** | **888** | **12201** | **11468** | **13089** | **13089** | **13089** | **13089** | **1702** | **303** | **10196** |
+| **Alle** | **13089** | **888** | **12201** | **11468** | **13089** | **13089** | **13089** | **13089** | **1702** | **603** | **9896** |
 
 Erzeugt von `scripts/stand.py`.
