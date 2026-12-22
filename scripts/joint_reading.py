@@ -42,6 +42,12 @@ Only pages where something was combined are written (two or more other
 readers, or no Transkribus text): elsewhere the joint reading would be the
 Transkribus text under another name.
 
+**Reading corrections** (``taxonomy/lesekorrekturen.tsv``): misreadings that recur
+and were checked by hand on the images, such as the Marzili (the place of the
+tower) read as «Marckzili» or «Marhil», are corrected in every page written here,
+also in a page taken over with ``--take``; each correction is one of the page's
+``changes``, by ``manuell``. The readers' own files stay as the models read them.
+
 Writes ``readings/joint.jsonl``: ``key``, ``text``, ``backbone``, ``readers``
 (who else had read the page) and ``changes`` (line, from, to, by).
 The method is the St. Gallen Missives' weighted backbone
@@ -90,6 +96,22 @@ def load(reader: str) -> dict[str, str]:
         if text and not r.get("truncated") and (reader == BACKBONE or not looping(text)):
             out[r["key"]] = text
     return out
+
+
+FIXES = [(re.compile(r["muster"]), r["ersatz"]) for r in csv.DictReader(
+    (ROOT / "taxonomy" / "lesekorrekturen.tsv").open(encoding="utf-8"), delimiter="\t")]
+
+
+def fix(text: str) -> tuple[str, list[dict]]:
+    """The hand-checked reading corrections, and the list of them."""
+    lines, changes = text.split("\n"), []
+    for li, line in enumerate(lines):
+        for rx, rep in FIXES:
+            for m in rx.finditer(line):
+                changes.append({"line": li, "from": m.group(), "to": m.expand(rep), "by": ["manuell"]})
+            line = rx.sub(rep, line)
+        lines[li] = line
+    return "\n".join(lines), changes
 
 
 def norm_tok(t: str) -> str:
@@ -172,8 +194,10 @@ def main() -> None:
         have = {r: pg[key] for r, pg in readers.items() if key in pg}
         if key in take:
             text, tpl = take[key]
+            text, fixed = fix(text)
+            stats["corrected by hand"] += len(fixed)
             out.append({"key": key, "text": text, "backbone": args.take, "template": tpl,
-                        "readers": sorted(have), "changes": []})
+                        "readers": sorted(have), "changes": fixed})
             stats[f"taken over from {args.take}"] += 1
             continue
         if require and not require & set(have):
@@ -196,6 +220,9 @@ def main() -> None:
             stats["backbone alone (fewer than two other readers)"] += 1
         if bb == BACKBONE and len(have) < 2:
             continue        # nothing was combined: the page has its Transkribus text, shown as such
+        joint, fixed = fix(joint)
+        changes += fixed
+        stats["corrected by hand"] += len(fixed)
         stats["words changed"] += len(changes)
         if bb != BACKBONE:
             stats["without Transkribus text"] += 1

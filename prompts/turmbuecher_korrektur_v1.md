@@ -18,4 +18,9 @@ Correct the working text against the page image:
   ů ü ö ä, macrons, "¬" at a broken word), also where the working text or the
   other readings do not.
 
+Names the models often misread: the tower where the interrogations took place
+stands at the Marzili in Bern. The scribes write it «Martzilj», «Marsilj» (long
+s), «Marzili» and the like; the models read it as «Marckzili», «Marckhili» or
+«Marhil». Write the name as the scribe wrote it.
+
 Answer with the corrected text only, without line numbers, labels or remarks.
