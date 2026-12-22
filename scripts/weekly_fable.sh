@@ -1,6 +1,6 @@
 #!/bin/zsh
 # Weekly (launchd, Monday 07:00): Claude Fable reads the next 300 pages without
-# Ground Truth, the best reading is rebuilt, both are committed and pushed; the
+# Ground Truth (since 22.12.2026 as corrections of the working text, scripts/read_fable.py), the best reading is rebuilt, both are committed and pushed; the
 # Pages workflow builds the site. Log: ~/Library/Logs/turmbuecher-fable.log
 #
 # It leaves a one-line status for scripts/check_fable.sh (Monday 09:00):
@@ -29,7 +29,8 @@ for i in {1..30}; do
 done
 claude auth status | grep -q '"loggedIn": true' || { status failed "Claude Code is not logged in (claude auth login)"; exit 1; }
 git pull --ff-only -q || { status failed "git pull failed (checkout not on a clean main?)"; exit 1; }
-before=$(wc -l < readings/claude-fable-5-2.jsonl | tr -d ' ')
+count() { cat readings/claude-fable-5-2.jsonl readings/claude-fable-5-2-korrektur.jsonl 2>/dev/null | wc -l | tr -d ' '; }
+before=$(count)
 .venv/bin/python scripts/read_fable.py --limit 300
 read_rc=$?
 case $read_rc in    # read_fable.py's exit code names the cause of its last failure
@@ -37,10 +38,13 @@ case $read_rc in    # read_fable.py's exit code names the cause of its last fail
   3) why="usage limit" ;;
   *) why="claude error, see log" ;;
 esac
-after=$(wc -l < readings/claude-fable-5-2.jsonl | tr -d ' ')
-.venv/bin/python scripts/joint_reading.py --readers +claude-fable-5-2 --out beste --require claude-fable-5-2 \
+after=$(count)
+.venv/bin/python scripts/joint_reading.py --readers +claude-fable-5-2 --take claude-fable-5-2-korrektur \
+  --out beste --require claude-fable-5-2,claude-fable-5-2-korrektur \
   || { status failed "joint_reading.py failed after reading $((after - before)) pages"; exit 1; }
-git add readings/claude-fable-5-2.jsonl readings/beste.jsonl
+.venv/bin/python scripts/stand.py >/dev/null || { status failed "stand.py failed"; exit 1; }
+touch readings/claude-fable-5-2-korrektur.jsonl
+git add readings/claude-fable-5-2-korrektur.jsonl readings/beste.jsonl readings/STAND.md
 if git diff --cached --quiet; then
   if (( read_rc != 0 )); then status failed "no page read ($why)"; exit 1; fi
   status ok "nothing left to read"; exit 0

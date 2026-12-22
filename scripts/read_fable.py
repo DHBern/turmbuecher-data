@@ -1,6 +1,23 @@
 """A reading of the page images by Claude Fable 5.2, through Claude Code (Max plan).
 
-    python scripts/read_fable.py [--limit 300] [--parallel 3] [--keys FILE]
+    python scripts/read_fable.py [--limit 300] [--parallel 3] [--keys FILE] [--image-only]
+
+**Since 22.12.2026 Fable corrects** (``readings/claude-fable-5-2-korrektur.jsonl``):
+with the page image it gets the working text of the page and the other readings,
+and returns the working text corrected against the image, line by line in the
+working text's line division (``prompts/turmbuecher_page_v1.md`` followed by
+``prompts/turmbuecher_korrektur_v1.md``). The working text is the Transkribus text
+(``transkribus-bestand``); where a page has none, the first open reader of the
+joint reading that has read it (scripts/joint_reading.py). The other readings are
+the open readers of the joint reading, without truncated or looping readings.
+This corrected text is the best reading of the page (scripts/joint_reading.py
+--take); it is not an independent reading and never a vote. Not measured on the
+test pages before the switch (decided 22.12.2026). A corrected text shorter than
+``SHORT`` × the working text is kept with ``short: true`` and not taken over.
+
+With ``--image-only`` Fable reads from the image alone, as up to 21.12.2026 (the
+1,702 pages of ``readings/claude-fable-5-2.jsonl``, described below). A page read
+either way is not read again.
 
 Reads the next ``--limit`` pages **without Ground Truth**, in the order of
 ``readings/pages.tsv`` (volume by volume, page by page), that have no Fable
@@ -39,6 +56,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import shutil
 import subprocess
@@ -55,7 +73,9 @@ ROOT = Path(__file__).resolve().parents[1]
 MODEL = "claude-fable-5-2"
 READER = "claude-fable-5-2"
 OUT = ROOT / "readings" / f"{READER}.jsonl"
+OUT_K = ROOT / "readings" / f"{READER}-korrektur.jsonl"
 PROMPT = (ROOT / "prompts" / "turmbuecher_page_v1.md").read_text(encoding="utf-8").strip()
+PROMPT_K = (ROOT / "prompts" / "turmbuecher_korrektur_v1.md").read_text(encoding="utf-8").strip()
 IIIF = "https://files.transkribus.eu/iiif/2/"
 LOCAL = ROOT / "_ingest" / "pages"
 SIDE = 3000
@@ -68,6 +88,10 @@ USAGE = ("usage limit", "rate limit", "limit reached", "limit will reset", "429"
 last_cause = ["claude error"]
 
 
+def digest(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:8]
+
+
 def cause(message: str) -> str:
     """Why a call failed: network, usage limit or claude error."""
     m = message.lower()
@@ -76,6 +100,8 @@ def cause(message: str) -> str:
     if any(w in m for w in USAGE):
         return "usage limit"
     return "claude error"
+TAIL_K = ("Read it with the Read tool, then answer with the corrected text only, "
+          "nothing before or after it.")
 TAIL = ("Read it with the Read tool, then answer with the transcription only, "
         "nothing before or after it.")
 TAIL_HALVES = ("Read both with the Read tool. Transcribe the whole page once, top to bottom; "
@@ -139,13 +165,19 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=300)
     ap.add_argument("--parallel", type=int, default=3)
     ap.add_argument("--keys", type=Path, help="read only these pages")
+    ap.add_argument("--image-only", action="store_true", help="read from the image alone (as up to 21.12.2026)")
     args = ap.parse_args()
+    out = OUT if args.image_only else OUT_K
 
     with (ROOT / "readings" / "pages.tsv").open(encoding="utf-8") as fh:
         pages = [p for p in csv.DictReader(fh, delimiter="\t")]
     with (ROOT / "readings" / "vorbehalt.tsv").open(encoding="utf-8") as fh:
         gt = {r["key"] for r in csv.DictReader(fh, delimiter="\t") if (r.get("ground_truth") or "").strip()}
-    done = {json.loads(x)["key"] for x in OUT.read_text(encoding="utf-8").splitlines()} if OUT.exists() else set()
+    done = {json.loads(x)["key"] for f in (OUT, OUT_K) if f.exists()
+            for x in f.read_text(encoding="utf-8").splitlines()}
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import joint_reading as jr
+    others = {} if args.image_only else {r: jr.load(r) for r in jr.DEFAULT_READERS}
     backbone = {}
     for line in (ROOT / "readings" / "transkribus-bestand.jsonl").read_text(encoding="utf-8").splitlines():
         r = json.loads(line)
@@ -164,6 +196,38 @@ def main() -> int:
     state = {"fails": 0, "ok": 0, "halves": 0}
     work = Path(tempfile.mkdtemp(prefix="fable-"))
 
+    def korrektur(key: str, img: Path) -> None:
+        """Fable corrects the working text of the page against the image."""
+        tpl, tpl_by = backbone.get(key, "").strip(), "transkribus-bestand"
+        if not tpl:
+            tpl_by = next((r for r in jr.DEFAULT_READERS if key in others[r]), "")
+            tpl = others[tpl_by][key] if tpl_by else ""
+        tpl = "\n".join(x.rstrip() for x in tpl.splitlines() if x.strip())
+        hints = {r: others[r][key] for r in jr.DEFAULT_READERS if r != tpl_by and key in others[r]}
+        msg = (PROMPT + "\n\n" + PROMPT_K + f"\n\nThe page image is the file {img.name} in the current "
+               "directory. " + TAIL_K + "\n\n=== Working text ===\n" + (tpl or "(none)"))
+        for i, (r, t) in enumerate(hints.items(), 1):
+            msg += f"\n\n=== Other reading {i} ===\n" + t
+        text = ask(msg, work)
+        img.unlink(missing_ok=True)
+        with lock:
+            if text is None:
+                state["fails"] += 1
+                return
+            state["fails"] = 0
+            state["ok"] += 1
+            n_in = len(tpl.splitlines())
+            n_out = len([x for x in text.splitlines() if x.strip()])
+            short = bool(tpl) and len("".join(text.split())) < SHORT * len("".join(tpl.split()))
+            rec = {"key": key, "text": text, "model": MODEL, "via": "claude-code (Max plan)",
+                   "prompt": f"turmbuecher_page_v1.md@{digest(PROMPT)}+turmbuecher_korrektur_v1.md@{digest(PROMPT_K)}",
+                   "template": tpl_by or None, "hints": sorted(hints), "lines_in": n_in, "lines_out": n_out,
+                   "short": short, "read_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+            with out.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            print(f"  {key}: {len(text)} chars, lines {n_in}→{n_out}{' SHORT' if short else ''} "
+                  f"[{state['ok']}/{len(todo)}]", flush=True)
+
     def one(p: dict) -> None:
         with lock:
             if state["fails"] >= MAX_FAILS:
@@ -174,6 +238,9 @@ def main() -> int:
             fetch(key, p["tk"], img)
         except RuntimeError as exc:
             print(f"  {key}: {exc}", file=sys.stderr)
+            return
+        if not args.image_only:
+            korrektur(key, img)
             return
         text = ask(PROMPT + f"\n\nThe page image is the file {img.name} in the current directory. " + TAIL, work)
         used_halves = False
@@ -197,7 +264,7 @@ def main() -> int:
             rec = {"key": key, "text": text, "model": MODEL, "via": "claude-code (Max plan)",
                    "prompt": "turmbuecher_page_v1.md@0c0379f4", "halves": used_halves,
                    "read_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
-            with OUT.open("a", encoding="utf-8") as fh:
+            with out.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
             print(f"  {key}: {len(text)} chars{' (halves)' if used_halves else ''} "
                   f"[{state['ok']}/{len(todo)}]", flush=True)

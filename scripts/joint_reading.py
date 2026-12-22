@@ -11,6 +11,14 @@ written only for the pages Fable has read (scripts/read_fable.py):
 On the 100 Ground-Truth test pages Fable as a vote took the joint reading from
 13.9 % to 13.4 % CER (normalised, 01.12.2026); as backbone it gave 13.7 %.
 
+Since 22.12.2026 Fable corrects the working text with the other readings in
+view (scripts/read_fable.py). Such a correction is not an independent reading:
+it is taken over as the best reading of its page, without a vote:
+
+    python scripts/joint_reading.py --readers +claude-fable-5-2 \
+        --take claude-fable-5-2-korrektur --out beste \
+        --require claude-fable-5-2,claude-fable-5-2-korrektur
+
 No reading is measured against ground truth here (that is not this project's
 aim), so no reader gets a learned weight. The rule is plain and can be checked
 by eye in the viewer:
@@ -137,8 +145,18 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--readers", default=",".join(DEFAULT_READERS))
     ap.add_argument("--out", default="joint", help="readings/<out>.jsonl")
-    ap.add_argument("--require", default="", help="only pages this reader has read")
+    ap.add_argument("--require", default="", help="only pages one of these readers has read (a,b)")
+    ap.add_argument("--take", default="", help="a reader whose text is taken over where it has read the page")
     args = ap.parse_args()
+    require = {r for r in args.require.split(",") if r}
+    take = {}
+    if args.take:
+        path = ROOT / "readings" / f"{args.take}.jsonl"
+        for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
+            r = json.loads(line)
+            text = "\n".join(x.rstrip() for x in (r.get("text") or "").splitlines() if x.strip())
+            if text and not r.get("short") and not looping(text):
+                take[r["key"]] = (text, r.get("template"))
     with (ROOT / "readings" / "pages.tsv").open(encoding="utf-8") as fh:
         pages = list(csv.DictReader(fh, delimiter="\t"))
     back = load(BACKBONE)
@@ -152,7 +170,13 @@ def main() -> None:
     for p in pages:
         key = p["key"]
         have = {r: pg[key] for r, pg in readers.items() if key in pg}
-        if args.require and args.require not in have:
+        if key in take:
+            text, tpl = take[key]
+            out.append({"key": key, "text": text, "backbone": args.take, "template": tpl,
+                        "readers": sorted(have), "changes": []})
+            stats[f"taken over from {args.take}"] += 1
+            continue
+        if require and not require & set(have):
             continue
         if key in back:
             bb, text = BACKBONE, back[key]

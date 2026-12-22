@@ -34,6 +34,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "readings" / "claude-fable-5-2.jsonl"
+OUT_K = ROOT / "readings" / "claude-fable-5-2-korrektur.jsonl"
 LOCK = Path.home() / "Library/Logs/turmbuecher-fable.running"
 FABLE_STOP, ALL_STOP = 99, 95      # percent used
 COST = 0.08                        # percent of the Fable quota per page (250 pages = 19 %, 12.12.2026)
@@ -90,8 +91,8 @@ def plan(fable: int, every: int, reset: datetime, now: datetime, left: int | Non
 
 
 def count() -> int:
-    with OUT.open(encoding="utf-8") as fh:
-        return sum(1 for _ in fh)
+    """Pages Fable has read, from the image alone or as a correction."""
+    return sum(sum(1 for _ in f.open(encoding="utf-8")) for f in (OUT, OUT_K) if f.exists())
 
 
 def online() -> bool:
@@ -140,10 +141,12 @@ def run() -> str:
             break
     read, total = count() - start, count()
     if read:
-        files = ["readings/claude-fable-5-2.jsonl", "readings/beste.jsonl"]
+        files = ["readings/claude-fable-5-2-korrektur.jsonl", "readings/beste.jsonl", "readings/STAND.md"]
         for cmd in (
             [sys.executable, "scripts/joint_reading.py", "--readers", "+claude-fable-5-2",
-             "--out", "beste", "--require", "claude-fable-5-2"],
+             "--take", "claude-fable-5-2-korrektur", "--out", "beste",
+             "--require", "claude-fable-5-2,claude-fable-5-2-korrektur"],
+            [sys.executable, "scripts/stand.py"],
             ["git", "add", *files],
             ["git", "commit", "-q", "-m", f"Claude Fable: Sunday reading with the rest of the week's quota "
              f"({total} pages without Ground Truth), best reading rebuilt", "--", *files],
