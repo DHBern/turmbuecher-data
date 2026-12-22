@@ -74,7 +74,7 @@ def main() -> None:
           f"(TrOCR nur dort mit Text, wo Transkribus Zeilen hat); Transkribus-Text gibt es für {tot['Transkribus']} Seiten.",
           f"- **Claude Fable** (geschlossenes Modell) hat {len(fable_any - gt)} der {nogt_all} Seiten ohne GT gelesen "
           f"({100 * len(fable_any - gt) / nogt_all:.1f} %): {tot[SHORT['claude-fable-5-2']]} nur aus dem Bild, "
-          f"{tot[SHORT['claude-fable-5-2-lesungen']]} aus Bild und bisherigen Lesungen (Korrektur des Arbeitstexts). "
+          f"{tot[SHORT['claude-fable-5-2-korrektur']]} aus Bild und bisherigen Lesungen (Korrektur des Arbeitstexts). "
           f"**Offen: {tot['Fable offen']} Seiten**" + (f", als nächstes ab {first_open}." if first_open else "."),
           "- Fable liest wöchentlich (Montag 07:00, 300 Seiten) und sonntags den Rest des Wochenkontingents, "
           "Band für Band in der Reihenfolge von `pages.tsv`.", "",
