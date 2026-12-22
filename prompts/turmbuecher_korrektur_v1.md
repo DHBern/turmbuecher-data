@@ -20,7 +20,7 @@ Correct the working text against the page image:
 
 Names the models often misread: the tower where the interrogations took place
 stands at the Marzili in Bern. The scribes write it «Martzilj», «Marsilj» (long
-s), «Marzili» and the like; the models read it as «Marckzili», «Marckhili» or
+s), «Marzili» and the like; the models read it as «Marckzili», «Marckhili», «Martili», «Margili» or
 «Marhil». Write the name as the scribe wrote it.
 
 Answer with the corrected text only, without line numbers, labels or remarks.
