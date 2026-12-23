@@ -4,8 +4,8 @@
 
 - **Eigene offene Modelle:** Qwen3.5-4B, olmOCR 2 und beide TrOCR haben alle Seiten gelesen (TrOCR nur dort mit Text, wo Transkribus Zeilen hat); Transkribus-Text gibt es für 11468 Seiten.
 - **Claude Fable** (geschlossenes Modell) hat 2305 der 12201 Seiten ohne GT gelesen (18.9 %): 1702 nur aus dem Bild, 603 aus Bild und bisherigen Lesungen (Korrektur des Arbeitstexts).
-- **Claude Opus 5.5** (geschlossenes Modell) hat seit dem 23.12.2026 2062 der Seiten, die Fable noch nicht gelesen hatte, auf dieselbe Weise korrigiert.
-- **Von keinem Claude-Modell gelesen: 7834 Seiten**, als nächstes ab B IX 450.
+- **Claude Opus 5.5** (geschlossenes Modell) hat seit dem 23.12.2026 2702 der Seiten, die Fable noch nicht gelesen hatte, auf dieselbe Weise korrigiert.
+- **Von keinem Claude-Modell gelesen: 7194 Seiten**, als nächstes ab B IX 456.
 - Fable liest wöchentlich (Montag 07:00, 300 Seiten) und sonntags den Rest des Wochenkontingents, Band für Band in der Reihenfolge von `pages.tsv`.
 
 | Band | Seiten | GT | ohne GT | Transkribus | Qwen3.5-4B | olmOCR 2 | TrOCR Turmb. | TrOCR Kurrent | Fable (nur Bild) | Fable (Bild + Lesungen) | Opus (Bild + Lesungen) | Claude offen |
@@ -38,13 +38,13 @@
 | B IX 447 | 124 | 15 | 109 | 123 | 124 | 124 | 124 | 124 | 0 | 0 | 109 | 0 |
 | B IX 448 | 131 | 37 | 94 | 131 | 131 | 131 | 131 | 131 | 0 | 0 | 94 | 0 |
 | B IX 449 | 156 | 6 | 150 | 156 | 156 | 156 | 156 | 156 | 0 | 0 | 150 | 0 |
-| B IX 450 | 170 | 24 | 146 | 170 | 170 | 170 | 170 | 170 | 0 | 0 | 144 | 2 |
-| B IX 451 | 180 | 13 | 167 | 1 | 180 | 180 | 180 | 180 | 0 | 0 | 0 | 167 |
-| B IX 452 | 194 | 25 | 169 | 194 | 194 | 194 | 194 | 194 | 0 | 0 | 0 | 169 |
-| B IX 453 | 187 | 21 | 166 | 187 | 187 | 187 | 187 | 187 | 0 | 0 | 0 | 166 |
-| B IX 454 | 72 | 12 | 60 | 71 | 72 | 72 | 72 | 72 | 0 | 0 | 0 | 60 |
-| B IX 455 | 73 | 1 | 72 | 65 | 73 | 73 | 73 | 73 | 0 | 0 | 0 | 72 |
-| B IX 456 | 78 | 7 | 71 | 78 | 78 | 78 | 78 | 78 | 0 | 0 | 0 | 71 |
+| B IX 450 | 170 | 24 | 146 | 170 | 170 | 170 | 170 | 170 | 0 | 0 | 146 | 0 |
+| B IX 451 | 180 | 13 | 167 | 1 | 180 | 180 | 180 | 180 | 0 | 0 | 167 | 0 |
+| B IX 452 | 194 | 25 | 169 | 194 | 194 | 194 | 194 | 194 | 0 | 0 | 169 | 0 |
+| B IX 453 | 187 | 21 | 166 | 187 | 187 | 187 | 187 | 187 | 0 | 0 | 166 | 0 |
+| B IX 454 | 72 | 12 | 60 | 71 | 72 | 72 | 72 | 72 | 0 | 0 | 60 | 0 |
+| B IX 455 | 73 | 1 | 72 | 65 | 73 | 73 | 73 | 73 | 0 | 0 | 72 | 0 |
+| B IX 456 | 78 | 7 | 71 | 78 | 78 | 78 | 78 | 78 | 0 | 0 | 4 | 67 |
 | B IX 457 | 73 | 15 | 58 | 73 | 73 | 73 | 73 | 73 | 0 | 0 | 0 | 58 |
 | B IX 458 | 144 | 67 | 77 | 144 | 144 | 144 | 144 | 144 | 0 | 0 | 0 | 77 |
 | B IX 459 | 87 | 2 | 85 | 87 | 87 | 87 | 87 | 87 | 0 | 0 | 0 | 85 |
@@ -99,6 +99,6 @@
 | B IX 508 | 174 | 0 | 174 | 172 | 174 | 174 | 174 | 174 | 3 | 0 | 0 | 171 |
 | B IX 509 | 191 | 0 | 191 | 189 | 191 | 191 | 191 | 191 | 1 | 0 | 0 | 190 |
 | Henzi | 87 | 0 | 87 | 87 | 87 | 87 | 87 | 87 | 0 | 0 | 0 | 87 |
-| **Alle** | **13089** | **888** | **12201** | **11468** | **13089** | **13089** | **13089** | **13089** | **1702** | **603** | **2062** | **7834** |
+| **Alle** | **13089** | **888** | **12201** | **11468** | **13089** | **13089** | **13089** | **13089** | **1702** | **603** | **2702** | **7194** |
 
 Erzeugt von `scripts/stand.py`.
