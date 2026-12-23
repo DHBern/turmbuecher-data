@@ -10,8 +10,9 @@ readings, scripts/read_fable.py --model claude-opus-5-5), until all are read or
 
 Batches of up to ``BATCH`` pages, ``PARALLEL`` calls at a time. Before every
 batch it asks for the quota (scripts/sunday_fable.py, ``claude -p /usage``) and
-stops when the quota shared by all models is at ``ALL_STOP`` %, so that other
-work with Claude stays possible until the weekly reset. A batch stopped by the
+pauses when the quota shared by all models is at ``ALL_STOP`` %: it sends a
+notification and asks again every 15 minutes, so that a reset of the quota
+(planned for some time on 24.12.2026) lets it go on until ``DEADLINE``. A batch stopped by the
 usage limit or the network waits and tries again. Every ``COMMIT_EVERY`` batches
 and at the end the best reading and readings/STAND.md are rebuilt, committed and
 pushed (only the Opus file, beste.jsonl and STAND.md). Shares the lock file of
@@ -35,12 +36,16 @@ DEADLINE = datetime(2026, 12, 25, 0, 0, tzinfo=TZ)
 MODEL = "claude-opus-5-5"
 OUT = ROOT / "readings" / f"{MODEL}-korrektur.jsonl"
 BATCH, PARALLEL, COMMIT_EVERY = 160, 8, 4
-ALL_STOP = 95
+ALL_STOP = 98                      # 98 % (decided 23.12.2026); then wait for a reset of the quota
 PY = str(ROOT / ".venv" / "bin" / "python")
 
 
 def log(msg: str) -> None:
     print(f"[{datetime.now(TZ):%d.%m. %H:%M}] {msg}", flush=True)
+
+
+def notify(text: str) -> None:
+    subprocess.run(["osascript", "-e", f'display notification "{text}" with title "Turmbücher"'])
 
 
 def count() -> int:
@@ -79,7 +84,7 @@ def main() -> int:
             pass
     import os
     lock.write_text(str(os.getpid()))
-    batches = 0
+    batches, paused = 0, False
     try:
         while datetime.now(TZ) < DEADLINE:
             try:
@@ -89,8 +94,16 @@ def main() -> int:
                 time.sleep(600)
                 continue
             if every >= ALL_STOP:
-                log(f"quota of all models at {every} %: stop")
-                break
+                if not paused:
+                    log(f"quota of all models at {every} %: paused until it is reset")
+                    publish("paused at the quota")
+                    notify(f"Opus pausiert: Kontingent aller Modelle bei {every} %")
+                    paused = True
+                time.sleep(900)
+                continue
+            if paused:
+                log(f"quota at {every} % again: going on")
+                paused = False
             before = count()
             log(f"batch {batches + 1}: quota all models {every} %, {before} Opus pages so far")
             rc = subprocess.run([PY, "scripts/read_fable.py", "--model", MODEL, "--limit", str(BATCH),
