@@ -39,8 +39,8 @@ case $read_rc in    # read_fable.py's exit code names the cause of its last fail
   *) why="claude error, see log" ;;
 esac
 after=$(count)
-.venv/bin/python scripts/joint_reading.py --readers +claude-fable-5-2 --take claude-fable-5-2-korrektur \
-  --out beste --require claude-fable-5-2,claude-fable-5-2-korrektur \
+.venv/bin/python scripts/joint_reading.py --readers +claude-fable-5-2 --take claude-fable-5-2-korrektur,claude-opus-5-5-korrektur \
+  --out beste --require claude-fable-5-2,claude-fable-5-2-korrektur,claude-opus-5-5-korrektur \
   || { status failed "joint_reading.py failed after reading $((after - before)) pages"; exit 1; }
 .venv/bin/python scripts/stand.py >/dev/null || { status failed "stand.py failed"; exit 1; }
 touch readings/claude-fable-5-2-korrektur.jsonl

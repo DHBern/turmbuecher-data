@@ -16,8 +16,8 @@ view (scripts/read_fable.py). Such a correction is not an independent reading:
 it is taken over as the best reading of its page, without a vote:
 
     python scripts/joint_reading.py --readers +claude-fable-5-2 \
-        --take claude-fable-5-2-korrektur --out beste \
-        --require claude-fable-5-2,claude-fable-5-2-korrektur
+        --take claude-fable-5-2-korrektur,claude-opus-5-5-korrektur --out beste \
+        --require claude-fable-5-2,claude-fable-5-2-korrektur,claude-opus-5-5-korrektur
 
 No reading is measured against ground truth here (that is not this project's
 aim), so no reader gets a learned weight. The rule is plain and can be checked
@@ -168,17 +168,17 @@ def main() -> None:
     ap.add_argument("--readers", default=",".join(DEFAULT_READERS))
     ap.add_argument("--out", default="joint", help="readings/<out>.jsonl")
     ap.add_argument("--require", default="", help="only pages one of these readers has read (a,b)")
-    ap.add_argument("--take", default="", help="a reader whose text is taken over where it has read the page")
+    ap.add_argument("--take", default="", help="readers (comma list, first wins) whose text is taken over where they have read the page")
     args = ap.parse_args()
     require = {r for r in args.require.split(",") if r}
     take = {}
-    if args.take:
-        path = ROOT / "readings" / f"{args.take}.jsonl"
+    for name in reversed([t for t in args.take.split(",") if t]):
+        path = ROOT / "readings" / f"{name}.jsonl"
         for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
             r = json.loads(line)
             text = "\n".join(x.rstrip() for x in (r.get("text") or "").splitlines() if x.strip())
             if text and not r.get("short") and not looping(text):
-                take[r["key"]] = (text, r.get("template"))
+                take[r["key"]] = (text, r.get("template"), name)
     with (ROOT / "readings" / "pages.tsv").open(encoding="utf-8") as fh:
         pages = list(csv.DictReader(fh, delimiter="\t"))
     back = load(BACKBONE)
@@ -193,12 +193,12 @@ def main() -> None:
         key = p["key"]
         have = {r: pg[key] for r, pg in readers.items() if key in pg}
         if key in take:
-            text, tpl = take[key]
+            text, tpl, by = take[key]
             text, fixed = fix(text)
             stats["corrected by hand"] += len(fixed)
-            out.append({"key": key, "text": text, "backbone": args.take, "template": tpl,
+            out.append({"key": key, "text": text, "backbone": by, "template": tpl,
                         "readers": sorted(have), "changes": fixed})
-            stats[f"taken over from {args.take}"] += 1
+            stats[f"taken over from {by}"] += 1
             continue
         if require and not require & set(have):
             continue

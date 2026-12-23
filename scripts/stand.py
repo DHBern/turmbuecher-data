@@ -4,7 +4,7 @@
 
 Per volume: pages, Ground-Truth pages (never sent to Fable, scripts/read_fable.py),
 pages without Ground Truth, the pages each reader has read, and the pages without
-Ground Truth that Claude Fable has not read yet. A page counts as read when the
+Ground Truth that no Claude model (Fable, Opus) has read yet. A page counts as read when the
 reader has a record for it, also an empty one (a blank page). Rebuilt by scripts/weekly_fable.sh after every Fable run.
 """
 from __future__ import annotations
@@ -20,11 +20,12 @@ R = ROOT / "readings"
 OPEN_READERS = ["transkribus-bestand", "qwen3.5-4b-german-kurrent-xvi-xix-page-v1",
                 "olmocr2-7b-german-kurrent-xvi-xix-blb-page-px4m-native-v1",
                 "trocr-towerbooks-tklines", "trocr-kurrent-xvi-xvii-tklines"]
-FABLE = ["claude-fable-5-2", "claude-fable-5-2-korrektur"]
+FABLE = ["claude-fable-5-2", "claude-fable-5-2-korrektur", "claude-opus-5-5-korrektur"]
 SHORT = {"transkribus-bestand": "Transkribus", "qwen3.5-4b-german-kurrent-xvi-xix-page-v1": "Qwen3.5-4B",
          "olmocr2-7b-german-kurrent-xvi-xix-blb-page-px4m-native-v1": "olmOCR 2",
          "trocr-towerbooks-tklines": "TrOCR Turmb.", "trocr-kurrent-xvi-xvii-tklines": "TrOCR Kurrent",
-         "claude-fable-5-2": "Fable (nur Bild)", "claude-fable-5-2-korrektur": "Fable (Bild + Lesungen)"}
+         "claude-fable-5-2": "Fable (nur Bild)", "claude-fable-5-2-korrektur": "Fable (Bild + Lesungen)",
+         "claude-opus-5-5-korrektur": "Opus (Bild + Lesungen)"}
 
 
 def read(name: str) -> set[str]:
@@ -47,11 +48,12 @@ def main() -> None:
     readers = OPEN_READERS + FABLE
     got = {n: read(n) for n in readers}
     fable_any = got["claude-fable-5-2"] | got["claude-fable-5-2-korrektur"]
+    claude_any = fable_any | got["claude-opus-5-5-korrektur"]
     vols: dict[str, list[dict]] = defaultdict(list)
     for p in pages:
         vols[p["volume"]].append(p)
 
-    cols = ["Band", "Seiten", "GT", "ohne GT"] + [SHORT[n] for n in readers] + ["Fable offen"]
+    cols = ["Band", "Seiten", "GT", "ohne GT"] + [SHORT[n] for n in readers] + ["Claude offen"]
     rows, tot = [], Counter()
     first_open = None
     for v in vols:                      # the order of pages.tsv, which Fable follows
@@ -59,8 +61,8 @@ def main() -> None:
         c = {"Seiten": len(keys), "GT": len(keys & gt), "ohne GT": len(nogt)}
         for n in readers:
             c[SHORT[n]] = len(keys & got[n])
-        c["Fable offen"] = len(nogt - fable_any)
-        if c["Fable offen"] and first_open is None:
+        c["Claude offen"] = len(nogt - claude_any)
+        if c["Claude offen"] and first_open is None:
             first_open = v
         tot.update(c)
         rows.append([v] + [c[k] for k in cols[1:]])
@@ -74,8 +76,11 @@ def main() -> None:
           f"(TrOCR nur dort mit Text, wo Transkribus Zeilen hat); Transkribus-Text gibt es für {tot['Transkribus']} Seiten.",
           f"- **Claude Fable** (geschlossenes Modell) hat {len(fable_any - gt)} der {nogt_all} Seiten ohne GT gelesen "
           f"({100 * len(fable_any - gt) / nogt_all:.1f} %): {tot[SHORT['claude-fable-5-2']]} nur aus dem Bild, "
-          f"{tot[SHORT['claude-fable-5-2-korrektur']]} aus Bild und bisherigen Lesungen (Korrektur des Arbeitstexts). "
-          f"**Offen: {tot['Fable offen']} Seiten**" + (f", als nächstes ab {first_open}." if first_open else "."),
+          f"{tot[SHORT['claude-fable-5-2-korrektur']]} aus Bild und bisherigen Lesungen (Korrektur des Arbeitstexts).",
+          f"- **Claude Opus 5.5** (geschlossenes Modell) hat seit dem 23.12.2026 {len(got['claude-opus-5-5-korrektur'] - gt)} "
+          "der Seiten, die Fable noch nicht gelesen hatte, auf dieselbe Weise korrigiert.",
+          f"- **Von keinem Claude-Modell gelesen: {tot['Claude offen']} Seiten**"
+          + (f", als nächstes ab {first_open}." if first_open else "."),
           "- Fable liest wöchentlich (Montag 07:00, 300 Seiten) und sonntags den Rest des Wochenkontingents, "
           "Band für Band in der Reihenfolge von `pages.tsv`.", "",
           "| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]

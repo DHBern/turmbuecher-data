@@ -1,6 +1,12 @@
 """A reading of the page images by Claude Fable 5.2, through Claude Code (Max plan).
 
     python scripts/read_fable.py [--limit 300] [--parallel 3] [--keys FILE] [--image-only]
+                                 [--model claude-opus-5-5]
+
+**Other Claude models** (``--model``, since 23.12.2026: Claude Opus 5.5 for the pages
+Fable had not read by then): the same correction, written to
+``readings/<model>-korrektur.jsonl``. A page read by any Claude model is not read
+again (``DONE``), so Fable's weekly run continues after the Opus pages.
 
 **Since 22.12.2026 Fable corrects** (``readings/claude-fable-5-2-korrektur.jsonl``):
 with the page image it gets the working text of the page and the other readings,
@@ -74,6 +80,9 @@ MODEL = "claude-fable-5-2"
 READER = "claude-fable-5-2"
 OUT = ROOT / "readings" / f"{READER}.jsonl"
 OUT_K = ROOT / "readings" / f"{READER}-korrektur.jsonl"
+# every Claude reading: a page in any of them is not read again, by any model
+DONE = [OUT, OUT_K, ROOT / "readings" / "claude-opus-5-5-korrektur.jsonl"]
+EFFORT = "low"
 PROMPT = (ROOT / "prompts" / "turmbuecher_page_v1.md").read_text(encoding="utf-8").strip()
 PROMPT_K = (ROOT / "prompts" / "turmbuecher_korrektur_v1.md").read_text(encoding="utf-8").strip()
 IIIF = "https://files.transkribus.eu/iiif/2/"
@@ -143,7 +152,7 @@ def halves(src: Path, a: Path, b: Path) -> None:
 def ask(message: str, cwd: Path) -> str | None:
     """Fable's transcription, or None when the call failed or another model answered."""
     p = subprocess.run(
-        ["claude", "-p", "--model", MODEL, "--effort", "low", "--allowedTools", "Read",
+        ["claude", "-p", "--model", MODEL, "--effort", EFFORT, "--allowedTools", "Read",
          "--system-prompt", "You transcribe historical manuscript pages.", "--output-format", "json"],
         input=message, capture_output=True, text=True, timeout=1200, cwd=cwd)
     try:
@@ -161,19 +170,25 @@ def ask(message: str, cwd: Path) -> str | None:
 
 
 def main() -> int:
+    global MODEL, EFFORT
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--limit", type=int, default=300)
     ap.add_argument("--parallel", type=int, default=3)
     ap.add_argument("--keys", type=Path, help="read only these pages")
     ap.add_argument("--image-only", action="store_true", help="read from the image alone (as up to 21.12.2026)")
+    ap.add_argument("--model", default=MODEL, help="the Claude model (default %(default)s)")
+    ap.add_argument("--effort", default=EFFORT)
     args = ap.parse_args()
-    out = OUT if args.image_only else OUT_K
+    MODEL, EFFORT = args.model, args.effort
+    if args.image_only and MODEL != READER:
+        ap.error("--image-only is Fable's old mode only")
+    out = OUT if args.image_only else ROOT / "readings" / f"{MODEL}-korrektur.jsonl"
 
     with (ROOT / "readings" / "pages.tsv").open(encoding="utf-8") as fh:
         pages = [p for p in csv.DictReader(fh, delimiter="\t")]
     with (ROOT / "readings" / "vorbehalt.tsv").open(encoding="utf-8") as fh:
         gt = {r["key"] for r in csv.DictReader(fh, delimiter="\t") if (r.get("ground_truth") or "").strip()}
-    done = {json.loads(x)["key"] for f in (OUT, OUT_K) if f.exists()
+    done = {json.loads(x)["key"] for f in DONE if f.exists()
             for x in f.read_text(encoding="utf-8").splitlines()}
     sys.path.insert(0, str(ROOT / "scripts"))
     import joint_reading as jr
@@ -272,7 +287,7 @@ def main() -> int:
     with ThreadPoolExecutor(args.parallel) as pool:
         list(pool.map(one, todo))
     print(f"read {state['ok']} pages ({state['halves']} from halves); "
-          f"{len(done) + state['ok']} of {total} done", flush=True)
+          f"{len(done) + state['ok']} of {total} done (all Claude models)", flush=True)
     if state["fails"] >= MAX_FAILS:
         print(f"stopped after {MAX_FAILS} failures in a row ({last_cause[0]}) — the next run continues",
               file=sys.stderr)
