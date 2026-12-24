@@ -46,9 +46,11 @@ import csv
 import gzip
 import itertools
 import json
+import os
 import shutil
 import sys
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from rapidfuzz.distance import Levenshtein
@@ -113,6 +115,31 @@ def load_lines(known: set[str]) -> dict[str, dict]:
     return out
 
 
+def link_page(job: tuple[list[str], int, list[str]]) -> list[list[list[int]]]:
+    """The rows of one page for each of its readings' texts."""
+    rows, polys, texts = job
+    out = {}
+    for text in texts:
+        if text in out:
+            continue
+        lines = text.split("\n")
+        if not any(t.strip() for t in rows) and len(lines) == polys:
+            out[text] = [[i] for i in range(len(lines))]     # no Transkribus text: a line reader read exactly these rows
+        else:
+            out[text] = line_links.align(lines, [[t] for t in rows])
+    return [out[text] for text in texts]
+
+
+def link_all(readings: dict[str, dict[str, dict]], geo: dict[str, dict], ids: list[str]) -> None:
+    """``ln`` beside every reading of a page with rows: most of the build's work, so spread over the processors."""
+    todo = [(k, [r for r in ids if readings[r].get(k, {}).get("text")]) for k in geo]
+    jobs = ((geo[k]["text"], len(geo[k]["poly"]), [readings[r][k]["text"] for r in rs]) for k, rs in todo)
+    with ProcessPoolExecutor(min(6, os.cpu_count() or 1)) as pool:
+        for (k, rs), found in zip(todo, pool.map(link_page, jobs, chunksize=8)):
+            for r, ln in zip(rs, found):
+                readings[r][k]["ln"] = ln
+
+
 def link_lines(rec: dict, geo: dict) -> dict[str, tuple[int, int]]:
     """Rows on the image for this page, and for every reading which rows each
     of its lines is on: ``rec["rows"]`` holds each TextLine's outline (x, y, x,
@@ -122,17 +149,11 @@ def link_lines(rec: dict, geo: dict) -> dict[str, tuple[int, int]]:
     rec["rows"] = geo["poly"]
     if any(geo.get("region") or []):
         rec["rt"] = geo["region"]
-    row_texts = [[t] for t in geo["text"]]
     counts = {}
     for reader, entry in rec["readings"].items():
         if not entry.get("text"):
             continue
-        lines = entry["text"].split("\n")
-        if not any(t.strip() for t in geo["text"]) and len(lines) == len(geo["poly"]):
-            ln = [[i] for i in range(len(lines))]     # no Transkribus text: a line reader read exactly these rows
-        else:
-            ln = line_links.align(lines, row_texts)
-        entry["ln"] = ln
+        ln = entry["ln"]        # from link_all
         counts[reader] = (sum(1 for x in ln if x), len(ln))
     return counts
 
@@ -320,6 +341,7 @@ def main() -> None:
     read = {r: 0 for r in ids}
     counted: set[tuple[str, str]] = set()
     linked = {r: [0, 0] for r in ids}   # lines linked, lines on pages with rows
+    link_all(readings, {k: lines[k] for k in lines if k in seen}, ids)
     index, pagekeys, chunk = [], {}, []
     for pos, lt in enumerate(letters):
         recs = []

@@ -32,6 +32,10 @@ source, with given name, surname, origin, office or trade, role and the
 relations the text states (wife of, son of, servant of). Answers are kept per
 text fingerprint, so an entry is asked again only when its text changes.
 
+**Entries without an answer** come from the names marked on their pages (``entries/namen.jsonl``,
+scripts/ner_entries.py): name, and origin where the text gives it directly after the name; role
+``genannt``, basis ``auszeichnung``, no office and no relations.
+
 **Register.** ``build`` groups the mentions into persons, conservatively: two
 mentions are one person only when the folded full name is the same and
 * they stand in the same entry or in an entry and its continuation, or
@@ -276,6 +280,8 @@ def main() -> None:
 TITLES = re.compile(r"^(?:herr[n]?|her|meister|mr\.?|junker|jungkher|frau|fr\.|sant|st\.|gro[sß]+w(?:e[iy]bel)?[:.]?|"
                     r"gr\.|weibel|we[iy]bel|venner|seckelm(?:eister)?[:.]?|schulthei[sß]+|landvogt|vogt)\s+", re.I)
 
+PARTICLE = re.compile(r"(?:vonn?|vom|v\.|de|du|des|zu[mr]?|zů[mr]?|am|im|jm|in der|uff?|ab)\s", re.I)
+
 
 def clean_name(s) -> str:
     s = " ".join(str(s or "").replace("¬", "").split())
@@ -355,6 +361,23 @@ def build(args) -> None:
                       "rel": [x for x in p.get("beziehungen") or [] if isinstance(x, dict) and x.get("von")],
                       "basis": next(iter(t["basis"])) if len(t["basis"]) == 1 else "gemischt"})
 
+    # all other entries: the names marked on their pages (entries/namen.jsonl, scripts/ner_entries.py)
+    more = {r["id"]: r["per"] for r in jsonl(ROOT / "entries" / "namen.jsonl")}
+    n_tagged = 0
+    for e in jsonl(ROOT / "entries" / "entries.jsonl"):
+        if e["id"] in ext or e.get("kind") in ("leer", "register", "titel") or e["id"] not in more:
+            continue
+        n_tagged += 1
+        for form, origin in more[e["id"]]:
+            name = clean_name(form)
+            # «von Erlach» names a family, «Hans, v. Tärni» a list entry: no person to follow
+            if not all(name_key(name)) or len(fold(name)) < 4 or "," in name or PARTICLE.match(name):
+                skipped["ohne Familien- oder Beinamen"] += 1
+                continue
+            M.append({"entry": e["id"], "volume": e["volume"], "year": e.get("year"), "cont": bool(e.get("fortsetzung")),
+                      "name": name, "forms": [], "full": fold(name), "origin": clean_name(origin), "office": "",
+                      "role": "genannt", "sex": "u", "rel": [], "basis": "auszeichnung"})
+
     # group: same folded name in one entry, in a continuation of the same volume, or with the same origin nearby
     u = Union(len(M))
     by_full = collections.defaultdict(list)
@@ -386,7 +409,9 @@ def build(args) -> None:
         ms.sort(key=lambda m: (m["year"] or 9999, m["entry"]))
         names = collections.Counter(m["name"] for m in ms)
         forms = sorted(set(names) | {f for m in ms for f in m["forms"]})
-        pid = "tb-" + sha(ms[0]["entry"] + "|" + ms[0]["full"])[:10]
+        # the id comes from a mention the model extracted, if there is one: adding tagged names keeps old ids
+        head = min(ms, key=lambda m: m["basis"] == "auszeichnung")
+        pid = "tb-" + sha(head["entry"] + "|" + head["full"])[:10]
         ys = [m["year"] for m in ms if m["year"]]
         persons[pid] = {
             "id": pid, "name": names.most_common(1)[0][0], "forms": forms,
@@ -463,7 +488,7 @@ def build(args) -> None:
 
     out = {"version": 1, "stand": __import__("datetime").date.today().isoformat(),
            "regeln": {"same_years": SAME_YEARS, "vv": "thodel/vernetzte-vormoderne vv/link.py:person_pair"},
-           "zaehlung": {"erwaehnungen": len(M), "personen": len(persons), "eintraege": len(ext),
+           "zaehlung": {"erwaehnungen": len(M), "personen": len(persons), "eintraege": len(ext) + n_tagged, "eintraege_nur_auszeichnung": n_tagged,
                         "uebersprungen": dict(skipped), "zusammengefuehrt": dict(reasons),
                         "kandidaten": {f"{s}:{g}": n for (s, g), n in sorted(grades.items())},
                         "personen_mit_kandidat": sum(1 for p in persons.values() if p["cands"]),

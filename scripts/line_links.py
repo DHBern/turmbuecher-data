@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import re
 import unicodedata
+from functools import lru_cache
 
 from rapidfuzz import fuzz
 
@@ -30,6 +31,7 @@ MIN_SIM = 0.5   # similarity a link needs (0..1, on normalised letters)
 SPLIT = 0.04    # penalty for linking one line to two rows, or two lines to one
 
 
+@lru_cache(maxsize=200_000)
 def norm(s: str) -> str:
     """Compare letters only: no case, no diacritics, the usual u/v and i/j swaps."""
     s = unicodedata.normalize("NFKD", s.lower())

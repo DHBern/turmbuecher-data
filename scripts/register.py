@@ -10,7 +10,8 @@ name (``register/normdaten/gemeinden_wikidata.json``). Settlements below the
 municipality have no such number and stay without links.
 
 **Persons.** The entries name persons as the language model read them, in the
-spelling of the source. The register groups those mentions by **name form**:
+spelling of the source; names marked on the pages (``entries/namen.jsonl``) that are
+not among them are added with the role ``genannt``. The register groups those mentions by **name form**:
 given names reduced to a common form (Hans, Hanns, Johannes → hans), the
 spelling evened out (y/i, tz/z, ck/k, doubled letters). A group is a name, not
 a person: two men called Hans Müller a century apart share a group, and the
@@ -151,13 +152,23 @@ def alive(p: dict, year: int) -> bool:
     return b is not None and d is not None and b + 18 <= year <= d
 
 
+def tagged() -> dict[str, dict]:
+    """entries/namen.jsonl (scripts/ner_entries.py): the names marked on the pages, per entry."""
+    path = ROOT / "entries" / "namen.jsonl"
+    return {r["id"]: r for r in map(json.loads, path.read_text(encoding="utf-8").splitlines())} if path.exists() else {}
+
+
 def persons() -> None:
     entries = [json.loads(x) for x in (ROOT / "entries" / "entries.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
     entries = [e for e in entries if e.get("regest")]
     idx = hls_index()
     groups: dict[str, dict] = {}
+    more = tagged()
     for e in entries:
-        for p in e.get("personen") or []:
+        named = {name_key(p["name"])[0] for p in e.get("personen") or []}
+        # names marked on the pages that the entry's own list of persons does not have
+        rest = [{"name": x, "rolle": "genannt"} for x, _ in more.get(e["id"], {}).get("per", []) if name_key(x)[0] not in named]
+        for p in (e.get("personen") or []) + rest:
             key, n = name_key(p["name"])
             if n < 2 or len(key) < 6:
                 continue        # a single name (a first name, an office) is not a register entry

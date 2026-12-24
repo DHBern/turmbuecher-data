@@ -35,16 +35,17 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
   Wo gelesenes Jahr und Laufzeit nicht übereinstimmen, trägt der Eintrag einen Vermerk (im Viewer
   und im TEI); `entries/datierung_vermerke.md` listet sie, Band für Band und Eintrag für Eintrag.
 - **Karte:** Herkunft der Beschuldigten und genannte Orte, mit Filter nach Zeitraum und Delikt
-  (`site/map.js`, Kartengrund swisstopo). 529 Orte sind über die Ortssuche von swisstopo verknüpft
-  (`scripts/places.py`, `register/orte.json`), das sind 43 % der Ortsnennungen; verknüpft wird nur,
+  (`site/map.js`, Kartengrund swisstopo). 1 319 Orte sind über die Ortssuche von swisstopo verknüpft
+  (`scripts/places.py`, `register/orte.json`), das sind 50 % der Ortsnennungen; verknüpft wird nur,
   wo der ganze Name auf genau einen Schweizer Ort passt. Ältere Namen stehen in
-  `taxonomy/ortsnamen.json` und lassen sich dort ergänzen.
+  `taxonomy/ortsnamen.json` und lassen sich dort ergänzen; `taxonomy/kein_ort.json` nennt Wirtshäuser,
+  Gebäude, Regionen und fremde Städte, die nicht mit gleichnamigen Weilern verknüpft werden.
 - **Register:** Personen, Orte, Delikte (`site/register.js`, `scripts/register.py`). Das
-  Personenregister fasst die Nennungen zu 18 086 Namensformen zusammen (keine identifizierten
-  Personen). 80 davon tragen Vorschläge aus dem Historischen Lexikon der Schweiz, 38 als
+  Personenregister fasst die Nennungen zu 43 921 Namensformen zusammen (keine identifizierten
+  Personen). 147 davon tragen Vorschläge aus dem Historischen Lexikon der Schweiz, 54 als
   «wahrscheinlich» (einzige Person des Namens, Vornamen stimmen, zur Zeit am Leben, Bezug zu Bern);
   drei davon sind über Lebensdaten in der Personendatei der Sammlung Schweizerischer Rechtsquellen
-  bestätigt. 341 Gemeinden sind über ihre BFS-Nummer mit Wikidata, HLS, GND und GeoNames verbunden.
+  bestätigt. 776 Gemeinden sind über ihre BFS-Nummer mit Wikidata, HLS, GND und GeoNames verbunden.
   Die Normdatentabellen liegen in `register/normdaten/`.
 - **Personen** (`scripts/personen.py`, `register/personen_register.json`, im Viewer Register →
   Personen): aus den 2 946 Einträgen, die ganz oder teilweise auf Seiten mit Ground Truth, mit
@@ -54,13 +55,15 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
   die Personen mit Herkunft, Amt, Rolle und Beziehungen (`entries/personen_extract.jsonl`; zehn sehr
   lange Einträge, an denen qwen3.8 scheiterte, hat gpt-oss-120b gelesen). Die Namen aus
   Ground-Truth-Seiten stehen in deren Schreibung im Register; der Seitentext selbst bleibt
-  zurückgehalten. 13 763 Nennungen mit Familien- oder Beinamen ergeben 13 085 Personen. Zusammengeführt
+  zurückgehalten. Für die übrigen 5 715 Einträge kommen die Personen seit dem 24.12.2026 aus der
+  Namenerkennung (Vermerk «Namenerkennung»): nur Name und, wo sie direkt dabeisteht, Herkunft.
+  Zusammen ergeben 42 183 Nennungen mit Vor- und Familien- oder Beinamen 34 633 Personen. Zusammengeführt
   wird nur, was die Quelle selbst verbindet: derselbe Name im selben Eintrag oder in seiner
-  Fortsetzung, oder derselbe Name mit derselben Herkunft höchstens 15 Jahre auseinander (377 Personen
+  Fortsetzung, oder derselbe Name mit derselben Herkunft höchstens 15 Jahre auseinander (2 483 Personen
   stehen in mehr als einem Eintrag). Abgeglichen wird mit SSRQ, Königsfelden, den St. Galler und
-  Thuner Missiven und Bullinger nach den Regeln von
-  [Vernetzte Vormoderne](https://github.com/thodel/vernetzte-vormoderne) (`vv/link.py`): 648 Personen
-  haben Vorschläge, 86 davon «wahrscheinlich». Es sind Vorschläge, keine Identifizierungen. Neu bauen:
+  Thuner Missiven, Bullinger und QSG nach den Regeln von
+  [Vernetzte Vormoderne](https://github.com/thodel/vernetzte-vormoderne) (`vv/link.py`): 1 968 Personen
+  haben Vorschläge, 216 davon «wahrscheinlich». Es sind Vorschläge, keine Identifizierungen. Neu bauen:
   `scripts/personen.py texts`, `extract` (GPUStack), `build --vv ../vernetzte-vormoderne`.
 - **TEI:** eine Datei pro Band (`scripts/tei_export.py`, beim Bau nach `site/data/tei/`), gültig
   gegen TEI-All: Einträge mit Text, Zeilenverweisen ins Bild, den Auszeichnungen aus Transkribus
@@ -125,8 +128,13 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
   Claude-Modell gegeben. Die regelmässigen Läufe (`scripts/weekly_fable.sh`, `scripts/sunday_fable.py`,
   `scripts/check_fable.sh`, `scripts/opus_run.py`) sind seit dem 24.12.2026 abgestellt.
 - **Text und Bild sind Zeile für Zeile verknüpft** (Zeilenumrisse aus Transkribus).
-- **Personen, Orte, Organisationen und Daten**, soweit in Transkribus ausgezeichnet, werden
-  übernommen (`entities/`): ungeprüft, noch nicht mit Normdaten verknüpft.
+- **Personen, Orte, Organisationen und Daten** sind seit dem 24.12.2026 auf allen Seiten der besten
+  Lesung ausgezeichnet (`entities/beste.jsonl`, rund 210 000 Namen und Daten): Claude Opus 5.6
+  (geschlossenes Modell) liest den Text, unser eigener Tagger `dh-unibe/turmbuecher-ner-v1` unabhängig
+  davon; wo sie sich widersprechen, entscheidet Opus in einem zweiten Blick. `by` sagt, wer den Namen
+  erkannt hat, `norm` ist die heutige Form. **Ungeprüft, die Qualität ist noch nicht gemessen.** Auf den
+  Ground-Truth-Seiten arbeitet nur der eigene Tagger, auf der veröffentlichten zusammengeführten Lesung
+  (`entities/joint.jsonl`). Die älteren Auszeichnungen aus Transkribus bleiben daneben stehen.
 - **Bilder:** Der Viewer lädt sie seit dem 14.12.2026 von `tei.dh.unibe.ch/turmbuecher/` (JPEG mit
   3000 Pixeln an der langen Seite und Vorschaubilder, ohne Metadaten; nginx-Eintrag in
   `ops/nginx-turmbuecher-images.conf`), weil `files.transkribus.eu` anonyme IIIF-Abrufe seither mit
@@ -147,6 +155,9 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
 | `taxonomy/delikte.json` | Deliktvokabular (vorläufig) |
 | `readings/readers.json` | wer jede Lesung ist, mit Vorbehalten |
 | `entities/<lesung>.jsonl` | Auszeichnungen als Zeichenbereiche des Seitentexts |
+| `ner/` | die Antworten dahinter: Opus (`opus.jsonl`), eigener Tagger (`flair.jsonl`), zweiter Blick (`zweiter_blick.jsonl`) |
+| `entries/namen.jsonl` | Personen (mit Herkunft) und Orte pro Eintrag, aus den Auszeichnungen |
+| `scripts/ner_opus.py`, `ner_flair.py`, `ner_merge.py`, `ner_entries.py` | Namenerkennung in dieser Reihenfolge; danach `places.py`, `register.py`, `personen.py build` |
 | `ops/ingest_transkribus.py` | holt Metadaten und PAGE-XML aus Transkribus (läuft auf tei; nur lesend; ohne Benutzernamen) |
 | `scripts/import_transkribus.py` | macht daraus `readings/` und `entities/` |
 | `scripts/build_site.py` | baut `site/data/` für den Viewer |

@@ -907,7 +907,7 @@
     for (const e of sorted) {
       if (e.start < at) continue;
       out += esc(text.slice(at, e.start));
-      const attrs = `class="ent ${esc(e.type)}" data-ref="${esc(e.ref || e.when || "")}" data-role="${esc(e.role || "")}"`;
+      const attrs = `class="ent ${esc(e.type)}" data-ref="${esc(e.ref || e.when || "")}" data-role="${esc(e.role || "")}" data-by="${esc(e.by || "")}" data-norm="${esc(e.norm || "")}"`;
       out += `<span ${attrs}>${text.slice(e.start, e.end).split("\n").map(esc).join(`</span>\n<span ${attrs}>`)}</span>`;
       at = e.end;
     }
@@ -922,7 +922,8 @@
     if (!el) return;
     const kind = [...el.classList].find((c) => ["per", "place", "org", "date"].includes(c));
     const ref = el.dataset.ref;
-    let body = `<b>${esc(kind ? t("ent." + kind) : "")}</b><div class="muted">${esc(t("ent.source"))}</div>`;
+    let body = `<b>${esc(kind ? t("ent." + kind) : "")}</b><div class="muted">${esc(t(el.dataset.by ? "ent.by." + el.dataset.by : "ent.source"))}</div>`;
+    if (el.dataset.norm) body += `<div>${esc(t("ent.norm"))}: ${esc(el.dataset.norm)}</div>`;
     body += ref ? (/^https?:/.test(ref) ? `<a href="${esc(ref)}" target="_blank" rel="noopener">${esc(ref)}</a>` : esc(ref)) : `<span class="muted">${esc(t("ent.unlinked"))}</span>`;
     if (el.dataset.role) body += `<div class="muted">${esc(t("ent.role"))}: ${esc(el.dataset.role)}</div>`;
     hideTip();

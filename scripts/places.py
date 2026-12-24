@@ -5,7 +5,8 @@
 
 Place names come from the entries (``entries/entries.jsonl``): the places an
 entry names (``orte``) and where the accused are from (``herkunft``), as the
-language model wrote them. They are looked up in swisstopo's public place
+language model wrote them, and from the names marked on the pages
+(``entries/namen.jsonl``). They are looked up in swisstopo's public place
 search (api3.geo.admin.ch SearchServer: municipalities ``gg25`` and settlement
 names from the ``gazetteer``), after ``taxonomy/ortsnamen.json`` has turned
 older German names into today's. Only places in Switzerland can be found this
@@ -21,7 +22,9 @@ A name is linked only when the match is by the **whole name** and
    Zusatz``), or the one in the old Bernese territory (BE, AG, VD); two
    Bernese candidates stay unlinked; or
 3. no municipality but exactly one settlement bears it, or exactly one in the
-   canton of Bern (``Siedlung``).
+   canton of Bern (``Siedlung``); hamlets far from the old Bernese territory
+   only from a short checked list, and none of the names in
+   ``taxonomy/kein_ort.json`` (inns, buildings, regions, foreign towns).
 
 Everything else stays unlinked rather than guessed. A link is a machine's
 proposal on a name a machine read: the register says which rule made it.
@@ -39,6 +42,7 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +55,14 @@ BERNESE = ("BE", "AG", "VD")
 NOT_AN_ORIGIN = {"Marzili"}
 ALIAS = {k: v for k, v in json.loads((ROOT / "taxonomy" / "ortsnamen.json").read_text(encoding="utf-8")).items() if k != "_"}
 
+# inns, buildings, regions, foreign towns that share their name with a Swiss hamlet
+NOT_A_PLACE = set(json.loads((ROOT / "taxonomy" / "kein_ort.json").read_text(encoding="utf-8"))["namen"])
+# A hamlet is taken only near the old Bernese territory; one farther off is as a rule a namesake of something else.
+# Those named here were checked by hand and are meant.
+NEAR = {"BE", "AG", "VD", "SO", "FR", "NE", "JU", "LU"}
+FAR = {"Altstetten", "Oberwinterthur", "Wülflingen", "Höngg", "Töss", "Mollis", "Brig", "Herblingen", "Kleinhüningen",
+       "Immensee", "Marschlins", "Mörel", "Gampel", "Turtmann", "Bramois", "Esslingen"}
+
 
 def norm(s: str) -> str:
     s = unicodedata.normalize("NFKD", s.lower())
@@ -58,9 +70,18 @@ def norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", " ", s.replace("ß", "ss")).strip()
 
 
+def tagged() -> dict[str, dict]:
+    """entries/namen.jsonl (scripts/ner_entries.py): the names marked on the pages, per entry."""
+    path = ROOT / "entries" / "namen.jsonl"
+    return {r["id"]: r for r in map(json.loads, path.read_text(encoding="utf-8").splitlines())} if path.exists() else {}
+
+
 def mentions() -> tuple[collections.Counter, list[dict]]:
     entries = [json.loads(x) for x in (ROOT / "entries" / "entries.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
     entries = [e for e in entries if e.get("regest")]
+    more = tagged()
+    for e in entries:          # places marked on the pages, by their normalised form
+        e["orte"] = list(dict.fromkeys((e.get("orte") or []) + more.get(e["id"], {}).get("orte", [])))
     n = collections.Counter()
     for e in entries:
         names = set(e.get("orte") or []) | {p["herkunft"] for p in e.get("personen") or [] if p.get("herkunft")}
@@ -113,16 +134,20 @@ def geocode(args) -> None:
     have = cache()
     todo = sorted({ALIAS.get(k, k) for k, v in n.items() if v >= args.min and len(k) >= 3} - set(have))
     print(f"{len(n)} names, {sum(1 for v in n.values() if v >= args.min)} named in ≥ {args.min} entries; {len(todo)} to look up", flush=True)
-    with CACHE.open("a", encoding="utf-8") as fh:
-        for i, q in enumerate(todo, 1):
-            try:
-                hits = search(q)
-            except RuntimeError as e:
-                print(f"  {q}: {e}", file=sys.stderr, flush=True)
-                continue
-            fh.write(json.dumps({"q": q, "hits": hits}, ensure_ascii=False) + "\n")
-            fh.flush()
-            time.sleep(0.12)
+    def ask(q: str):
+        try:
+            hits = search(q)
+        except RuntimeError as e:
+            print(f"  {q}: {e}", file=sys.stderr, flush=True)
+            return q, None
+        time.sleep(0.12)
+        return q, hits
+
+    with CACHE.open("a", encoding="utf-8") as fh, ThreadPoolExecutor(4) as pool:   # four at a time: a public service
+        for i, (q, hits) in enumerate(pool.map(ask, todo), 1):
+            if hits is not None:
+                fh.write(json.dumps({"q": q, "hits": hits}, ensure_ascii=False) + "\n")
+                fh.flush()
             if i % 250 == 0:
                 print(f"{i}/{len(todo)}", flush=True)
     print("done", flush=True)
@@ -149,7 +174,9 @@ def decide(q: str, hits: list[dict]) -> tuple[dict, str] | None:
         if not be and len(bern) == 1:
             return bern[0], "Gemeinde, mehrdeutig (bernisches Gebiet bevorzugt)"
         return None
-    places = [h for h in exact if h["origin"] == "gazetteer"]
+    if want in {norm(x) for x in NOT_A_PLACE}:
+        return None
+    places = [h for h in exact if h["origin"] == "gazetteer" and (h["canton"] in NEAR or h["name"] in FAR)]
     if len(places) == 1:
         return places[0], "Siedlung"
     be = [h for h in places if h["canton"] == "BE"]
