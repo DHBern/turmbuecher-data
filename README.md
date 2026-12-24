@@ -108,14 +108,17 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
   (geschlossene Modelle von Anthropic, über Claude Code) haben alle 12 201 Seiten **ohne** Ground Truth
   gelesen (Stand je Band: `readings/STAND.md`). Daraus entsteht die beste Lesung
   (`readings/beste.jsonl`, Aufruf in `scripts/joint_reading.py`):
-  - 10 499 Seiten als Korrektur (Fable 603, Opus 5.5 4302, Opus 5.6 5594): Das Modell bekommt Bild,
-    Arbeitstext und die Lesungen der offenen Modelle und gibt den Arbeitstext am Bild korrigiert zurück
-    (`scripts/read_fable.py`, `readings/claude-*-korrektur.jsonl`). Diese Korrektur ist die beste Lesung
-    der Seite; leere und auffallend kurze Korrekturen werden nicht übernommen. An den Testseiten ist
-    dieses Verfahren nicht gemessen.
-  - 1702 Seiten, die Fable bis zum 21.12.2026 nur aus dem Bild gelesen hat
-    (`readings/claude-fable-5-2.jsonl`): die gemeinsame Lesung mit Fable als zusätzlicher Stimme;
-    Fable allein ändert kein Wort. Auf den 100 Testseiten 13,4 % statt 13,9 %.
+  - Auf 12 145 Seiten ist es die Korrektur durch ein Modell (Opus 5.6 7262, Opus 5.5 4282, Fable 601):
+    Es bekommt Bild, Arbeitstext und die Lesungen der offenen Modelle und gibt den Arbeitstext am Bild
+    korrigiert zurück (`scripts/read_fable.py`, `readings/claude-*-korrektur.jsonl`).
+  - Gemessen auf 100 Testseiten (24.12.2026): Opus 5.6 6,4 % Zeichenfehler (normalisiert; Median je Seite
+    3,4 %), HTR 14,0 %. Eine Zusammenführung aller Lesungen ohne Bild war nicht besser. Die Korrekturen
+    von Opus 5.5 und Fable sind nicht gemessen.
+  - Die 1702 Seiten, die Fable bis zum 21.12.2026 nur aus dem Bild gelesen hatte
+    (`readings/claude-fable-5-2.jsonl`), hat Opus 5.6 am 24.12.2026 neu gelesen.
+  - 56 Seiten sind leer, fast leer oder unlesbar (Einbände, Durchschlag, ein unscharfes Bild) und haben
+    keine beste Lesung. Bemerkungen der Modelle («The page is blank …») stehen in `note`, nicht im Text
+    (`scripts/claude_kommentare.py`, vor `joint_reading.py`).
 
   Der Viewer zeigt die beste Lesung zuerst, wo es sie gibt, und kennzeichnet die Claude-Modelle als
   geschlossen; daneben bleiben alle offenen Lesungen sichtbar. Ground-Truth-Seiten werden keinem

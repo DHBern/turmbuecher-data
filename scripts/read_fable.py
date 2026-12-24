@@ -6,7 +6,11 @@
 **Other Claude models** (``--model``, since 23.12.2026: Claude Opus 5.5, since 24.12.2026
 Opus 5.6, for the pages Fable had not read by then): the same correction, written to
 ``readings/<model>-korrektur.jsonl``. A page read by any Claude model is not read
-again (``DONE``), so Fable's weekly run continues after the Opus pages.
+again (``DONE``), so Fable's weekly run continues after the Opus pages. The exception is
+``--reread`` with ``--keys``: these pages are read again by ``--model``, also where a
+Claude reading exists (24.12.2026: Opus 5.6 for the 1702 pages Fable had read from the
+image alone and the 29 corrections that came back too short). Pages of the list that
+the model has already corrected in full are skipped, so the run can be continued.
 
 **Since 22.12.2026 Fable corrects** (``readings/claude-fable-5-2-korrektur.jsonl``):
 with the page image it gets the working text of the page and the other readings,
@@ -179,7 +183,10 @@ def main() -> int:
     ap.add_argument("--image-only", action="store_true", help="read from the image alone (as up to 21.12.2026)")
     ap.add_argument("--model", default=MODEL, help="the Claude model (default %(default)s)")
     ap.add_argument("--effort", default=EFFORT)
+    ap.add_argument("--reread", action="store_true", help="with --keys: read these pages again (see above)")
     args = ap.parse_args()
+    if args.reread and (not args.keys or args.image_only):
+        ap.error("--reread needs --keys and is not for --image-only")
     MODEL, EFFORT = args.model, args.effort
     if args.image_only and MODEL != READER:
         ap.error("--image-only is Fable's old mode only")
@@ -191,6 +198,9 @@ def main() -> int:
         gt = {r["key"] for r in csv.DictReader(fh, delimiter="\t") if (r.get("ground_truth") or "").strip()}
     done = {json.loads(x)["key"] for f in DONE if f.exists()
             for x in f.read_text(encoding="utf-8").splitlines()}
+    if args.reread:                 # only the pages this model has already corrected in full
+        own = [json.loads(x) for x in out.read_text(encoding="utf-8").splitlines()] if out.exists() else []
+        done = {r["key"] for r in own if not r.get("short")}
     sys.path.insert(0, str(ROOT / "scripts"))
     import joint_reading as jr
     others = {} if args.image_only else {r: jr.load(r) for r in jr.DEFAULT_READERS}

@@ -171,11 +171,12 @@ def main() -> None:
     ap.add_argument("--take", default="", help="readers (comma list, first wins) whose text is taken over where they have read the page")
     args = ap.parse_args()
     require = {r for r in args.require.split(",") if r}
-    take = {}
+    take, tried = {}, set()
     for name in reversed([t for t in args.take.split(",") if t]):
         path = ROOT / "readings" / f"{name}.jsonl"
         for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
             r = json.loads(line)
+            tried.add(r["key"])
             text = "\n".join(x.rstrip() for x in (r.get("text") or "").splitlines() if x.strip())
             if text and not r.get("short") and not looping(text):
                 take[r["key"]] = (text, r.get("template"), name)
@@ -199,6 +200,9 @@ def main() -> None:
             out.append({"key": key, "text": text, "backbone": by, "template": tpl,
                         "readers": sorted(have), "changes": fixed})
             stats[f"taken over from {by}"] += 1
+            continue
+        if key in tried:                      # corrected, but blank or too short: no best reading, rather than an invented one
+            stats["blank or too short"] += 1
             continue
         if require and not require & set(have):
             continue

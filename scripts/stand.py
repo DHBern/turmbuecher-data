@@ -83,7 +83,7 @@ def main() -> None:
           f"- **Claude Opus** (geschlossenes Modell) hat seit dem 23.12.2026 "
           f"{len((got['claude-opus-5-5-korrektur'] | got['claude-opus-5-6-korrektur']) - gt)} "
           f"(Opus 5.5: {len(got['claude-opus-5-5-korrektur'] - gt)}, Opus 5.6: {len(got['claude-opus-5-6-korrektur'] - gt)}) "
-          "der Seiten, die Fable noch nicht gelesen hatte, auf dieselbe Weise korrigiert.",
+          "Seiten auf dieselbe Weise korrigiert, darunter die, die Fable nur aus dem Bild gelesen hatte.",
           f"- **Von keinem Claude-Modell gelesen: {tot['Claude offen']} Seiten**"
           + (f", als nächstes ab {first_open}." if first_open else "."),
           "- Die regelmässigen Läufe von Fable und Opus sind seit dem 24.12.2026 abgestellt.", "",
