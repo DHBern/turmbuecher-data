@@ -32,9 +32,11 @@ source, with given name, surname, origin, office or trade, role and the
 relations the text states (wife of, son of, servant of). Answers are kept per
 text fingerprint, so an entry is asked again only when its text changes.
 
-**Entries without an answer** come from the names marked on their pages (``entries/namen.jsonl``,
-scripts/ner_entries.py): name, and origin where the text gives it directly after the name; role
-``genannt``, basis ``auszeichnung``, no office and no relations.
+**All entries without Ground Truth behind them** come from two sources. First the persons of the description compared
+with the best reading (``entries/revision.jsonl``, scripts/regest_opus.py): name, role, origin, office;
+basis ``erschliessung``, no relations. Then the names marked on their pages that this list does not
+have (a name at least 75 % alike counts as a spelling of the listed person; ``entries/namen.jsonl``, scripts/ner_entries.py): name, and origin where the text gives it
+directly after the name; role ``genannt``, basis ``auszeichnung``.
 
 **Register.** ``build`` groups the mentions into persons, conservatively: two
 mentions are one person only when the folded full name is the same and
@@ -328,9 +330,11 @@ def build(args) -> None:
     vv = args.vv or Path.home() / "Repos" / "vernetzte-vormoderne"
     fold, name_key, person_pair, block_max, others = vv_tools(vv)
     texts = {r["id"]: r for r in jsonl(TEXTS)}
+    # without Ground Truth behind it, the revised description (best reading) is the better source
+    revised = {r["id"] for r in jsonl(ROOT / "entries" / "revision.jsonl")}
     ext = {}
     for r in jsonl(EXTRACT):                      # latest answer per entry whose text is unchanged
-        if r["id"] in texts and r["sha"] == texts[r["id"]]["sha"]:
+        if r["id"] in texts and r["sha"] == texts[r["id"]]["sha"] and ("gt" in texts[r["id"]]["basis"] or r["id"] not in revised):
             ext[r["id"]] = r
 
     # forenames: words the model gave as a first name at least five times
@@ -361,22 +365,36 @@ def build(args) -> None:
                       "rel": [x for x in p.get("beziehungen") or [] if isinstance(x, dict) and x.get("von")],
                       "basis": next(iter(t["basis"])) if len(t["basis"]) == 1 else "gemischt"})
 
-    # all other entries: the names marked on their pages (entries/namen.jsonl, scripts/ner_entries.py)
+    # all other entries: the persons of the revised description, then the further names marked on their pages
     more = {r["id"]: r["per"] for r in jsonl(ROOT / "entries" / "namen.jsonl")}
     n_tagged = 0
     for e in jsonl(ROOT / "entries" / "entries.jsonl"):
-        if e["id"] in ext or e.get("kind") in ("leer", "register", "titel") or e["id"] not in more:
+        told = (e.get("personen") or []) if e.get("revision") else []
+        if e["id"] in ext or e.get("kind") in ("leer", "register", "titel") or not (told or e["id"] in more):
             continue
         n_tagged += 1
-        for form, origin in more[e["id"]]:
+        listed = {name_key(clean_name(p["name"])) for p in told}
+        found = [(p["name"], p.get("herkunft"), p) for p in told]
+        near = collections.defaultdict(list)    # the source's spelling of a person the description lists: a form, not a second person
+        for form, origin in more.get(e["id"], []):
+            name = clean_name(form)
+            if name_key(name) in listed:
+                continue
+            best = max(((Levenshtein.normalized_similarity(fold(name), fold(clean_name(p["name"]))), i) for i, p in enumerate(told)), default=(0, 0))
+            if best[0] >= 0.75:
+                near[best[1]].append(name)
+            else:
+                found.append((form, origin, None))
+        for i, (form, origin, p) in enumerate(found):
             name = clean_name(form)
             # «von Erlach» names a family, «Hans, v. Tärni» a list entry: no person to follow
             if not all(name_key(name)) or len(fold(name)) < 4 or "," in name or PARTICLE.match(name):
                 skipped["ohne Familien- oder Beinamen"] += 1
                 continue
             M.append({"entry": e["id"], "volume": e["volume"], "year": e.get("year"), "cont": bool(e.get("fortsetzung")),
-                      "name": name, "forms": [], "full": fold(name), "origin": clean_name(origin), "office": "",
-                      "role": "genannt", "sex": "u", "rel": [], "basis": "auszeichnung"})
+                      "name": name, "forms": [f for f in near[i] if f != name] if p else [], "full": fold(name), "origin": clean_name(origin), "office": clean_name(p.get("beruf")) if p else "",
+                      "role": p["rolle"] if p else "genannt", "sex": p["geschlecht"] if p else "u", "rel": [],
+                      "basis": "erschliessung" if p else "auszeichnung"})
 
     # group: same folded name in one entry, in a continuation of the same volume, or with the same origin nearby
     u = Union(len(M))
@@ -410,8 +428,12 @@ def build(args) -> None:
         names = collections.Counter(m["name"] for m in ms)
         forms = sorted(set(names) | {f for m in ms for f in m["forms"]})
         # the id comes from a mention the model extracted, if there is one: adding tagged names keeps old ids
-        head = min(ms, key=lambda m: m["basis"] == "auszeichnung")
-        pid = "tb-" + sha(head["entry"] + "|" + head["full"])[:10]
+        head = min(ms, key=lambda m: m["basis"] in ("erschliessung", "auszeichnung"))
+        # … and for a described person the source's spelling, which the tagged name had its id from
+        spelt = fold(head["forms"][0]) if head["basis"] == "erschliessung" and head["forms"] else head["full"]
+        pid = "tb-" + sha(head["entry"] + "|" + spelt)[:10]
+        if pid in persons:
+            pid = "tb-" + sha(head["entry"] + "|" + head["full"] + "|2")[:10]
         ys = [m["year"] for m in ms if m["year"]]
         persons[pid] = {
             "id": pid, "name": names.most_common(1)[0][0], "forms": forms,
@@ -488,7 +510,7 @@ def build(args) -> None:
 
     out = {"version": 1, "stand": __import__("datetime").date.today().isoformat(),
            "regeln": {"same_years": SAME_YEARS, "vv": "thodel/vernetzte-vormoderne vv/link.py:person_pair"},
-           "zaehlung": {"erwaehnungen": len(M), "personen": len(persons), "eintraege": len(ext) + n_tagged, "eintraege_nur_auszeichnung": n_tagged,
+           "zaehlung": {"erwaehnungen": len(M), "personen": len(persons), "eintraege": len(ext) + n_tagged, "eintraege_erschliessung_auszeichnung": n_tagged,
                         "uebersprungen": dict(skipped), "zusammengefuehrt": dict(reasons),
                         "kandidaten": {f"{s}:{g}": n for (s, g), n in sorted(grades.items())},
                         "personen_mit_kandidat": sum(1 for p in persons.values() if p["cands"]),

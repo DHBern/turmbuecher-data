@@ -579,6 +579,7 @@
       ${when || d.year ? `<p class="small muted">${when}${d.year ? `${when ? " · " : ""}${esc(t("draft.year", { year: d.year, source: d.year_source || t("draft.year.read") }))}` : ""}</p>` : ""}
       ${d.year_note ? `<p class="caveat small">${esc(t("draft.yearnote"))} ${esc(d.year_note)}</p>` : ""}
       <p lang="de">${esc(d.regest)}</p>
+      ${d.correction ? `<p class="small muted">${esc(t("draft.correction"))} ${esc(d.correction)}</p>` : ""}
       <p class="small muted">${esc(t("draft.note", { model: d.model || t("draft.amodel"), reader: readerLabel(d.reader) }))}</p>
     </details>`;
   }

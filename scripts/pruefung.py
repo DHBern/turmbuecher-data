@@ -28,6 +28,8 @@ import random
 import re
 from pathlib import Path
 
+from ner_entries import window
+
 ROOT = Path(__file__).resolve().parents[1]
 SEED = 20261116
 N_PAGES, N_ENTRIES, PER_OFFENCE, N_POSSIBLE = 50, 80, 3, 20
@@ -60,6 +62,17 @@ def main() -> None:
         last = len(lines) - 1 if last is None else last
         return {"key": key, "vol": p["volume"], "nr": int(p["pageNr"]), "tk": p["tk"], "st": p["status"],
                 "first": first, "lines": lines[first:last + 1][:MAX_LINES]}
+
+    best = {r["key"]: r["text"] for r in jsonl(ROOT / "readings" / "beste.jsonl") if r["text"].strip()}
+    base = {**{r["key"]: r["text"].split("\n") for r in jsonl(ROOT / "readings" / "joint.jsonl") if r["text"].strip()}, **text}
+
+    def read(key: str, first: int, last: int) -> dict:
+        """The entry's lines in the best reading, which its description rests on (Ground Truth pages have none)."""
+        out = page(key, first, last)
+        if key in best and key in base:
+            s, t = window(base[key], best[key], first, last)
+            out["lines"] = best[key][s:t].strip("\n").split("\n")[:MAX_LINES]
+        return out
 
     # --- boundaries: one page per volume, 50 volumes spread over the series
     by_vol = collections.defaultdict(list)
@@ -99,7 +112,7 @@ def main() -> None:
                         "datum_text": e.get("datum_text", ""), "title": e.get("title", ""), "accused": acc,
                         "delikte": e["delikte"], "sanktionen": e.get("sanktionen") or [], "regest": e.get("regest", ""),
                         "woertlich": e.get("delikt_woertlich", ""),
-                        "pages": [page(k, a, b) for k, a, b in e["spans"]]})
+                        "pages": [read(k, a, b) for k, a, b in e["spans"]]})
 
     # --- persons: every probable HLS link and some possible ones
     persons = json.loads((ROOT / "register" / "personen.json").read_text(encoding="utf-8"))["persons"]

@@ -11,12 +11,12 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
 [St. Galler Missiven](https://github.com/DHBern/sg-missiven-data) und der
 [Thuner Missiven](https://github.com/DHBern/thun-missiven-data)).
 
-## Stand (01.12.2026)
+## Stand (24.12.2026)
 
 - **Alle 89 Bände** sind eingelesen (13 089 Seiten, 11 010 mit Text, 839 in Transkribus als Ground
   Truth markiert), darunter der Band «Henzi» (in Transkribus «Henzi_duplicated»).
-- **Einträge:** Alle Bände sind maschinell in 9 408 Einträge gegliedert; 9 333 davon haben Datum,
-  Titel (Delikt und Person), Kurzregest, Delikte und Ausgang (`scripts/entries.py`, offenes Modell
+- **Einträge:** Alle Bände sind maschinell in 9 411 Einträge gegliedert; 9 343 davon haben Datum,
+  Titel (Delikt und Person), Kurzregest, Delikte und Ausgang (`scripts/entries.py`, zuerst mit dem offenen Modell
   Qwen3.8-27B auf dem GPUStack der Universität Bern, Vokabular in `taxonomy/delikte.json`,
   erweiterbar nach `taxonomy/README.md`). Alles ungeprüfte Maschinenentwürfe. Bände ohne Text in
   Transkribus (B IX 498–500, 502–505 u. a.) sind auf der gemeinsamen Lesung gegliedert.
@@ -27,7 +27,15 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
     das ihn beschrieben hat (Viewer, `entries/entries.jsonl`, TEI-Kopf). Bei 4 davon ist die
     Maschinenlesung so schlecht, dass auch gpt-oss kein Regest gibt (Titel «Vorwurf unklar»):
     B IX 422 Nr. 38, B IX 442 Nr. 0, B IX 457 Nr. 20 und 74.
-  - Die übrigen 71 Einträge ohne Regest sind leere Seiten, Register und Titelblätter.
+  - **Vergleich mit der besten Lesung (24.12.2026):** Claude Opus 5.6 (geschlossenes Modell) hat die
+    Erschliessung von 8 674 Einträgen mit der besten Lesung verglichen und neu gefasst
+    (`scripts/regest_opus.py`, `entries/revision.jsonl`; die erste Fassung bleibt in
+    `entries/extract.jsonl`). Nach seinem Urteil war sie bei 28 % im Kern falsch (Person, Vorwurf oder
+    Hergang), bei 70 % in einzelnen Angaben; was falsch war, steht beim Regest. Neu sind Beruf und Alter
+    der Personen. 586 Einträge ganz auf Seiten mit Ground Truth behalten die erste Fassung, weil diese
+    Seiten nicht an Claude gehen; bei 229 fehlten ihm einzelne Seiten. `schnitt` nennt 669 Einträge mit
+    mehreren Fällen und 960 Bruchstücke: Die Eintragsgrenzen selbst sind nicht überarbeitet.
+  - Die übrigen Einträge ohne Regest sind leere Seiten, Register und Titelblätter.
 - **Jahre** gelten nur innerhalb der Laufzeit ihres Bandes: für B IX 422–492 laut Archivkatalog des
   Staatsarchivs (`taxonomy/bandjahre.json`), sonst laut Titel oder aus den gelesenen Jahren und den
   Nachbarbänden erschlossen. Ein Jahr, das genau 50 oder 100 Jahre daneben liegt oder sich in der
@@ -35,35 +43,31 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
   Wo gelesenes Jahr und Laufzeit nicht übereinstimmen, trägt der Eintrag einen Vermerk (im Viewer
   und im TEI); `entries/datierung_vermerke.md` listet sie, Band für Band und Eintrag für Eintrag.
 - **Karte:** Herkunft der Beschuldigten und genannte Orte, mit Filter nach Zeitraum und Delikt
-  (`site/map.js`, Kartengrund swisstopo). 1 319 Orte sind über die Ortssuche von swisstopo verknüpft
-  (`scripts/places.py`, `register/orte.json`), das sind 50 % der Ortsnennungen; verknüpft wird nur,
+  (`site/map.js`, Kartengrund swisstopo). 1 317 Orte sind über die Ortssuche von swisstopo verknüpft
+  (`scripts/places.py`, `register/orte.json`), das sind 57 % der Ortsnennungen; verknüpft wird nur,
   wo der ganze Name auf genau einen Schweizer Ort passt. Ältere Namen stehen in
   `taxonomy/ortsnamen.json` und lassen sich dort ergänzen; `taxonomy/kein_ort.json` nennt Wirtshäuser,
   Gebäude, Regionen und fremde Städte, die nicht mit gleichnamigen Weilern verknüpft werden.
 - **Register:** Personen, Orte, Delikte (`site/register.js`, `scripts/register.py`). Das
-  Personenregister fasst die Nennungen zu 43 921 Namensformen zusammen (keine identifizierten
-  Personen). 147 davon tragen Vorschläge aus dem Historischen Lexikon der Schweiz, 54 als
+  Personenregister fasst die Nennungen zu 33 401 Namensformen zusammen (keine identifizierten
+  Personen). 158 davon tragen Vorschläge aus dem Historischen Lexikon der Schweiz, 65 als
   «wahrscheinlich» (einzige Person des Namens, Vornamen stimmen, zur Zeit am Leben, Bezug zu Bern);
   drei davon sind über Lebensdaten in der Personendatei der Sammlung Schweizerischer Rechtsquellen
-  bestätigt. 776 Gemeinden sind über ihre BFS-Nummer mit Wikidata, HLS, GND und GeoNames verbunden.
+  bestätigt. 770 Gemeinden sind über ihre BFS-Nummer mit Wikidata, HLS, GND und GeoNames verbunden.
   Die Normdatentabellen liegen in `register/normdaten/`.
 - **Personen** (`scripts/personen.py`, `register/personen_register.json`, im Viewer Register →
-  Personen): aus den 2 946 Einträgen, die ganz oder teilweise auf Seiten mit Ground Truth, mit
-  einer Lesung von Claude Fable oder mit einer irrtümlichen GT-Markierung stehen (1 198 Einträge
-  beruhen deshalb ganz auf Maschinenlesung und sind als «maschinell» gekennzeichnet). Jeder Eintrag wird seitenweise aus dem besten Text
-  zusammengesetzt (Ground Truth, sonst Fable, sonst die veröffentlichte Lesung); qwen3.8 liest daraus
-  die Personen mit Herkunft, Amt, Rolle und Beziehungen (`entries/personen_extract.jsonl`; zehn sehr
-  lange Einträge, an denen qwen3.8 scheiterte, hat gpt-oss-120b gelesen). Die Namen aus
-  Ground-Truth-Seiten stehen in deren Schreibung im Register; der Seitentext selbst bleibt
-  zurückgehalten. Für die übrigen 5 715 Einträge kommen die Personen seit dem 24.12.2026 aus der
-  Namenerkennung (Vermerk «Namenerkennung»): nur Name und, wo sie direkt dabeisteht, Herkunft.
-  Zusammen ergeben 42 183 Nennungen mit Vor- und Familien- oder Beinamen 34 633 Personen. Zusammengeführt
-  wird nur, was die Quelle selbst verbindet: derselbe Name im selben Eintrag oder in seiner
-  Fortsetzung, oder derselbe Name mit derselben Herkunft höchstens 15 Jahre auseinander (2 483 Personen
+  Personen): Für 693 Einträge auf Seiten mit Ground Truth hat qwen3.8 die Personen mit Herkunft, Amt, Rolle
+  und Beziehungen gelesen (`entries/personen_extract.jsonl`); die Namen stehen in der Schreibung der Ground
+  Truth, der Seitentext selbst bleibt zurückgehalten. Für die übrigen 8 562 Einträge kommen sie aus der
+  Erschliessung nach der besten Lesung (Vermerk «Erschliessung»: Rolle, Herkunft, Beruf), ergänzt um
+  weitere Namen aus der Namenerkennung (Vermerk «Namenerkennung»: nur Name und, wo sie direkt dabeisteht,
+  Herkunft). Zusammen ergeben 50 338 Nennungen mit Vor- und Familien- oder Beinamen 36 065 Personen.
+  Zusammengeführt wird nur, was die Quelle selbst verbindet: derselbe Name im selben Eintrag oder in seiner
+  Fortsetzung, oder derselbe Name mit derselben Herkunft höchstens 15 Jahre auseinander (5 420 Personen
   stehen in mehr als einem Eintrag). Abgeglichen wird mit SSRQ, Königsfelden, den St. Galler und
   Thuner Missiven, Bullinger und QSG nach den Regeln von
-  [Vernetzte Vormoderne](https://github.com/thodel/vernetzte-vormoderne) (`vv/link.py`): 1 968 Personen
-  haben Vorschläge, 216 davon «wahrscheinlich». Es sind Vorschläge, keine Identifizierungen. Neu bauen:
+  [Vernetzte Vormoderne](https://github.com/thodel/vernetzte-vormoderne) (`vv/link.py`): 2 714 Personen
+  haben Vorschläge, 340 davon «wahrscheinlich». Es sind Vorschläge, keine Identifizierungen. Neu bauen:
   `scripts/personen.py texts`, `extract` (GPUStack), `build --vv ../vernetzte-vormoderne`.
 - **TEI:** eine Datei pro Band (`scripts/tei_export.py`, beim Bau nach `site/data/tei/`), gültig
   gegen TEI-All: Einträge mit Text, Zeilenverweisen ins Bild, den Auszeichnungen aus Transkribus
@@ -151,6 +155,7 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
 | `readings/lines/<band>.jsonl` | Zeilengeometrie pro Seite: Umriss, Text und Regionstyp jeder Zeile |
 | `readings/units.tsv` | die Einheiten des Viewers: Einträge mit ihren Seiten und Zeilenbereichen |
 | `entries/` | Eintragsgrenzen (`segments.jsonl`), Antworten des Modells (`extract.jsonl`), die Einträge (`entries.jsonl`) |
+| `entries/revision.jsonl` | Vergleich der ersten Erschliessung mit der besten Lesung (Claude Opus 5.6, `scripts/regest_opus.py`): Befund, was falsch war, neue Fassung |
 | `regests/drafts.jsonl` | Titel und Regest pro Eintrag (Maschinenentwurf) |
 | `taxonomy/delikte.json` | Deliktvokabular (vorläufig) |
 | `readings/readers.json` | wer jede Lesung ist, mit Vorbehalten |

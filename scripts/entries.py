@@ -22,6 +22,10 @@ answer counts only while the text it was given is unchanged — ``sha`` in every
              ``entries/entries.jsonl`` (the record), ``readings/units.tsv`` (the
              viewer's units) and ``regests/drafts.jsonl`` (title and regest).
 
+             Where an entry was compared with the best reading
+             (``entries/revision.jsonl``, scripts/regest_opus.py) that answer
+             replaces the first one, and ``revision`` says what was wrong.
+
 ``relabel``  The vocabulary is meant to grow (taxonomy/README.md). Every answer
              records the vocabulary ``version`` it was given under; after the
              version is raised, ``relabel`` asks again for the **offences only**
@@ -259,7 +263,8 @@ def entry_list(reader: str) -> list[dict]:
     volume (front matter or the end of a case begun in another volume)."""
     lines = page_lines(reader)
     segs = {k: r for k, r in latest(ENT / "segments.jsonl", "key").items()
-            if r.get("reader") in readers_of(reader) and r.get("sha") == page_sha(lines, k)}
+            if r.get("reader") in readers_of(reader)
+            and (r.get("sha") == page_sha(lines, k) or r.get("lines") == len(lines.get(k, [])))}    # a word corrected by hand moves no cut
     out, cur, vol, n = [], None, None, 0
     for p in pages():
         key = p["key"]
@@ -334,7 +339,9 @@ def clean(x: dict) -> dict:
             persons.append({"name": str(p["name"]).strip(),
                             "rolle": p.get("rolle") if p.get("rolle") in ("beschuldigt", "opfer", "zeuge", "amtsperson", "andere") else "andere",
                             "herkunft": str(p.get("herkunft") or "").strip(),
-                            "geschlecht": p.get("geschlecht") if p.get("geschlecht") in ("m", "w") else "u"})
+                            "geschlecht": p.get("geschlecht") if p.get("geschlecht") in ("m", "w") else "u",
+                            **({"beruf": str(p["beruf"]).strip()} if p.get("beruf") else {}),
+                            **({"alter": p["alter"]} if isinstance(p.get("alter"), int) and 3 <= p["alter"] <= 110 else {})})
     off = codes(x.get("delikte"), OFF)[:4]
     if len(off) > 1:
         off = [c for c in off if c != "unklar"] or ["unklar"]
@@ -519,6 +526,7 @@ def build(args) -> None:
     entries = entry_list(args.reader)
     lines = page_lines(args.reader)
     ext = {k: r for k, r in latest(ENT / "extract.jsonl", "id").items() if r.get("reader") in readers_of(args.reader)}
+    rev = {k: r for k, r in latest(ENT / "revision.jsonl", "id").items()}
     docs = {p["volume"]: p["doc"] for p in pages()}
     by_vol: dict[str, list[dict]] = {}
     labels = by_text(ENT / "labels.jsonl")
@@ -526,8 +534,13 @@ def build(args) -> None:
     for e in entries:
         fp = sha(entry_text(e, lines))
         r = ext.get(e["id"])
-        r = r if r and r.get("sha") == fp else ext_text.get(fp)    # an answer to another text does not count
+        # an answer to another text does not count; the same lines with a word corrected by hand do
+        r = r if r and (r.get("sha") == fp or r.get("spans") == e["spans"]) else ext_text.get(fp)
         lab = labels.get(fp)
+        n = rev.get(e["id"])
+        if n and n["spans"] == e["spans"]:      # compared with the best reading (scripts/regest_opus.py)
+            r, lab = n, None
+            e["revision"] = {k: n[k] for k in ("befund", "korrektur", "schnitt", "partial")}
         e["x"] = clean(r["x"]) if r else None
         e["tax"] = int(r.get("tax") or 1) if r else None
         if e["x"] and lab and int(lab.get("tax") or 1) >= e["tax"]:
@@ -535,6 +548,7 @@ def build(args) -> None:
             e["x"]["delikt_vorschlag"] = str(lab.get("vorschlag") or "").strip()
             e["tax"] = int(lab.get("tax") or 1)
         e["model"] = r["model"] if r else ""
+        e["reader"] = "beste" if e.get("revision") else SOURCE.get(e["spans"][0][0], args.reader)    # what the description rests on
         by_vol.setdefault(e["volume"], []).append(e)
 
     report = volume_years(by_vol, docs)
@@ -549,15 +563,16 @@ def build(args) -> None:
         title = make_title(x) if x and x["art"] != "register" else ""
         rec.append({"id": e["id"], "volume": e["volume"], "nr": e["nr"], "kind": (x or {}).get("art") or e["kind"],
                     "spans": e["spans"], "year": e.get("year"), "year_source": e.get("year_source", ""),
-                    "title": title, "reader": SOURCE.get(e["spans"][0][0], args.reader), "model": e["model"], "tax": e.get("tax"),
-                    "year_note": e.get("year_note", ""), **(x or {})})
+                    "title": title, "reader": e["reader"], "model": e["model"], "tax": e.get("tax"),
+                    "year_note": e.get("year_note", ""), **(x or {}), **({"revision": e["revision"]} if e.get("revision") else {})})
         units.append({"id": e["id"], "shelf": e["volume"], "nr": e["nr"], "title": "", "pages": ";".join(keys),
                       "spans": json.dumps(e["spans"], separators=(",", ":"))})
         if x and x["regest"]:
-            drafts.append({"id": e["id"], "heading": title, "reader": SOURCE.get(e["spans"][0][0], args.reader), "model": e["model"],
+            drafts.append({"id": e["id"], "heading": title, "reader": e["reader"], "model": e["model"],
                            "draft": {"regest": x["regest"], "year": e.get("year"), "year_source": e.get("year_source", ""),
                                      "year_note": e.get("year_note", ""),
                                      "date_text": x["datum_text"],
+                                     **({"correction": e["revision"]["korrektur"]} if (e.get("revision") or {}).get("korrektur") else {}),
                                      "persons": x["personen"], "offences": x["delikte"], "place": ""}})
     for path, rows in ((ENT / "entries.jsonl", rec), (ROOT / "regests" / "drafts.jsonl", drafts)):
         tmp = path.with_suffix(".part")

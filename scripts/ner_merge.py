@@ -32,6 +32,11 @@ ROOT = Path(__file__).resolve().parent.parent
 CASES, SECOND = ROOT / "_ingest" / "ner" / "cases.jsonl", ROOT / "ner" / "zweiter_blick.jsonl"
 MIN = 0.8
 TYPE = {"PER": "per", "LOC": "place", "ORG": "org", "DATE": "date"}
+# «Mannenkefi», «Frauenkefi»: the men's and the women's prison, not a place (Tobias Hodel, 24.12.2026).
+# A bare «keffi» is just the prison too; the Käfigturm stays where the text names the tower.
+PRISON_NORM = re.compile(r"(?:frauen- und )?(?:mann?en|männer|frauw?en|frouwen|weiber|wyber)[\s-]*(?:k[eä]f\w*|gefängnis\w*)", re.I)
+PRISON_TEXT = re.compile(r"(?:m[ae]r?n+(?:e?n*|s)|fr[oaů]?[uüůw]*w?e?n+|w[iyÿ]+ber)kh?[eäü][fv]+(?:[iyÿjt]|ien|in)?", re.I)
+BARE_TEXT = re.compile(r"kh?[eä][fb]+(?:[iyÿj]|ien|in|en)?", re.I)
 PROMPT = """Berner Turmbücher (court records, 1545-1799, Early New High German; the text has reading errors).
 For each numbered passage decide what the words in [[ ]] are in this context:
 PER (a person's given name, family name or byname; not a bare office, trade or kinship word, not God), LOC (a named settlement, region, river, alp, tower or house), ORG (a named monastery, court, council or corporation), NONE (none of these, or the words are only part of a common phrase).
@@ -71,6 +76,12 @@ def spans(rec: dict | None, text: str) -> list[dict]:
 def words(text: str, e: dict) -> str:
     """The words of a name, without line breaks and marks around it: 'Lang¬\\nnouw' = 'Langnouw'."""
     return re.sub(r"[\W_]+", "", text[e["start"]:e["end"]]).lower()
+
+
+def prison(e: dict, text: str) -> bool:
+    w, n = words(text, e), (e["n"] or "").strip()
+    bare = BARE_TEXT.fullmatch(w) or (n in ("Käfigturm", "Käfig", "Kefi") and not re.search(r"t[hu]+r|schnegg", w))
+    return e["t"] == "LOC" and bool(PRISON_NORM.fullmatch(n) or PRISON_TEXT.fullmatch(w) or bare)
 
 
 def load() -> tuple[dict, dict, dict, dict]:
@@ -180,6 +191,8 @@ def build() -> None:
                 ents.sort(key=lambda e: e["start"])
             else:
                 ents = [{**e, "by": "tagger"} for e in f]
+            st["men's or women's prison, not a place"] += sum(prison(e, text) for e in ents)
+            ents = [e for e in ents if not prison(e, text)]
             rows.append({"key": key, "entities": [
                 {"start": e["start"], "end": e["end"], "type": TYPE[e["t"]], "text": text[e["start"]:e["end"]],
                  **({"norm": e["n"]} if e["n"] else {}), "by": e["by"]} for e in ents]})
