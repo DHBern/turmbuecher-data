@@ -5,7 +5,8 @@
 Per volume: pages, Ground-Truth pages (never sent to Fable, scripts/read_fable.py),
 pages without Ground Truth, the pages each reader has read, and the pages without
 Ground Truth that no Claude model (Fable, Opus) has read yet. A page counts as read when the
-reader has a record for it, also an empty one (a blank page). Rebuilt by scripts/weekly_fable.sh after every Fable run.
+reader has a record for it, also an empty one (a blank page). Run it again after
+every new reading. The scheduled Claude runs ended on 24.12.2026.
 """
 from __future__ import annotations
 
@@ -73,7 +74,7 @@ def main() -> None:
     nogt_all = tot["ohne GT"]
     md = [f"# Stand der Lesungen ({date.today():%d.%m.%Y})", "",
           f"{tot['Seiten']} Seiten in {len(vols)} Bänden, davon {tot['GT']} mit Ground Truth "
-          f"(bis 1.7.2027 zurückgehalten, nie an Fable geschickt) und {nogt_all} ohne.", "",
+          f"(bis 1.7.2027 zurückgehalten, nie an ein Claude-Modell geschickt) und {nogt_all} ohne.", "",
           f"- **Eigene offene Modelle:** Qwen3.5-4B, olmOCR 2 und beide TrOCR haben alle Seiten gelesen "
           f"(TrOCR nur dort mit Text, wo Transkribus Zeilen hat); Transkribus-Text gibt es für {tot['Transkribus']} Seiten.",
           f"- **Claude Fable** (geschlossenes Modell) hat {len(fable_any - gt)} der {nogt_all} Seiten ohne GT gelesen "
@@ -85,8 +86,7 @@ def main() -> None:
           "der Seiten, die Fable noch nicht gelesen hatte, auf dieselbe Weise korrigiert.",
           f"- **Von keinem Claude-Modell gelesen: {tot['Claude offen']} Seiten**"
           + (f", als nächstes ab {first_open}." if first_open else "."),
-          "- Fable liest wöchentlich (Montag 07:00, 300 Seiten) und sonntags den Rest des Wochenkontingents, "
-          "Band für Band in der Reihenfolge von `pages.tsv`.", "",
+          "- Die regelmässigen Läufe von Fable und Opus sind seit dem 24.12.2026 abgestellt.", "",
           "| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
     md += ["| " + " | ".join(str(x) for x in r) + " |" for r in rows]
     md += ["", "Erzeugt von `scripts/stand.py`."]

@@ -1,12 +1,12 @@
 # Stand der Lesungen (24.12.2026)
 
-13089 Seiten in 89 Bänden, davon 888 mit Ground Truth (bis 1.7.2027 zurückgehalten, nie an Fable geschickt) und 12201 ohne.
+13089 Seiten in 89 Bänden, davon 888 mit Ground Truth (bis 1.7.2027 zurückgehalten, nie an ein Claude-Modell geschickt) und 12201 ohne.
 
 - **Eigene offene Modelle:** Qwen3.5-4B, olmOCR 2 und beide TrOCR haben alle Seiten gelesen (TrOCR nur dort mit Text, wo Transkribus Zeilen hat); Transkribus-Text gibt es für 11468 Seiten.
 - **Claude Fable** (geschlossenes Modell) hat 2305 der 12201 Seiten ohne GT gelesen (18.9 %): 1702 nur aus dem Bild, 603 aus Bild und bisherigen Lesungen (Korrektur des Arbeitstexts).
 - **Claude Opus** (geschlossenes Modell) hat seit dem 23.12.2026 9896 (Opus 5.5: 4302, Opus 5.6: 5594) der Seiten, die Fable noch nicht gelesen hatte, auf dieselbe Weise korrigiert.
 - **Von keinem Claude-Modell gelesen: 0 Seiten**.
-- Fable liest wöchentlich (Montag 07:00, 300 Seiten) und sonntags den Rest des Wochenkontingents, Band für Band in der Reihenfolge von `pages.tsv`.
+- Die regelmässigen Läufe von Fable und Opus sind seit dem 24.12.2026 abgestellt.
 
 | Band | Seiten | GT | ohne GT | Transkribus | Qwen3.5-4B | olmOCR 2 | TrOCR Turmb. | TrOCR Kurrent | Fable (nur Bild) | Fable (Bild + Lesungen) | Opus 5.5 (Bild + Lesungen) | Opus 5.6 (Bild + Lesungen) | Claude offen |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|

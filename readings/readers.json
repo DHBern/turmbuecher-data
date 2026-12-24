@@ -1,10 +1,10 @@
 [
  {
   "id": "beste",
-  "label": "Beste Lesung (mit Claude Fable)",
-  "kind": "aus mehreren Lesungen, mit einem geschlossenen Modell",
-  "about": "Auf Seiten, die Claude Fable 5.2 seit dem 22.12.2026 gelesen hat, ist die beste Lesung Fables Korrektur des Arbeitstexts (Fable sah dabei Bild, Arbeitstext und die Lesungen der offenen Modelle; siehe «Claude Fable 5.2 (Korrektur)»). Auf den 1702 Seiten, die Fable vorher nur aus dem Bild gelesen hat, ist sie die zusammengeführte Lesung mit Fable als zusätzlicher Stimme: der Text aus Transkribus als Rückgrat; ein Wort ist nur dort ersetzt, wo mindestens zwei andere Leser übereinstimmend anders lesen, Fable ist einer davon. Fable allein ändert dort nie ein Wort; auf 100 Testseiten lag diese Regel bei 13,4 % Zeichenfehlern (normalisiert), ohne Fable bei 13,9 %. Es gibt sie nur auf Seiten ohne Ground Truth, die Fable schon gelesen hat; jede Woche kommen Seiten dazu, in der Reihenfolge der Bände (Stand: readings/STAND.md).",
-  "caveat": "Keine geprüfte Transkription. Claude Fable ist ein geschlossenes Modell von Anthropic (nicht offen, nicht von uns trainiert). Wo die beste Lesung eine Fable-Korrektur ist, hat Fable allein entschieden; sonst bleiben Zeilenumbrüche, fehlende und überzählige Wörter wie im Rückgrat."
+  "label": "Beste Lesung (mit Claude)",
+  "kind": "aus mehreren Lesungen, mit geschlossenen Modellen",
+  "about": "Auf den meisten Seiten ist die beste Lesung die Korrektur des Arbeitstexts durch ein Claude-Modell, das dabei Bild, Arbeitstext und die Lesungen der offenen Modelle sah: Claude Fable 5.2 (603 Seiten), Claude Opus 5.5 (4302) oder Claude Opus 5.6 (5594); siehe die Lesungen «(Korrektur)». Leere und auffallend kurze Korrekturen werden nicht übernommen; dieses Verfahren ist nicht an den Testseiten gemessen. Auf den 1702 Seiten, die Fable vorher nur aus dem Bild gelesen hat, ist sie die zusammengeführte Lesung mit Fable als zusätzlicher Stimme: der Text aus Transkribus als Rückgrat; ein Wort ist nur dort ersetzt, wo mindestens zwei andere Leser übereinstimmend anders lesen, Fable ist einer davon. Fable allein ändert dort nie ein Wort; auf 100 Testseiten lag diese Regel bei 13,4 % Zeichenfehlern (normalisiert), ohne Fable bei 13,9 %. Es gibt sie nur auf Seiten ohne Ground Truth (Stand: readings/STAND.md).",
+  "caveat": "Keine geprüfte Transkription. Claude Fable und Claude Opus sind geschlossene Modelle von Anthropic (nicht offen, nicht von uns trainiert). Wo die beste Lesung eine Korrektur ist, hat das Modell allein entschieden; sonst bleiben Zeilenumbrüche, fehlende und überzählige Wörter wie im Rückgrat."
  },
  {
   "id": "joint",

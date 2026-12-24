@@ -104,17 +104,23 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
     der Ground Truth trainiert ist und sie fast wörtlich wiedergibt, ist seine Lesung auf den
     1 909 als Ground Truth markierten Seiten entfernt und zählt dort nicht für die gemeinsame Lesung
     (`scripts/vorbehalt_lesungen.py`, nach `collect_readings.py`, vor `joint_reading.py`).
-- **Beste Lesung mit Claude Fable** (seit 01.12.2026): Claude Fable 5.2 (geschlossenes Modell
-  von Anthropic, über Claude Code) liest jede Woche die nächsten 300 Seiten **ohne** Ground Truth,
-  Band für Band (`scripts/read_fable.py`, `readings/claude-fable-5-2.jsonl`; montags 07:00 per
-  launchd auf dem Mac von Tobias Hodel, `scripts/weekly_fable.sh`). Sonntags ab 20:30 liest es
-  weiter, soweit vom Wochenkontingent noch etwas übrig ist (`scripts/sunday_fable.py`). Ist eine Lesung kürzer als
-  70 % des Transkribus-Texts, liest Fable die Seite aus zwei überlappenden Hälften noch einmal.
-  Daraus entsteht die beste Lesung (`readings/beste.jsonl`, `scripts/joint_reading.py --readers
-  +claude-fable-5-2 --out beste --require claude-fable-5-2`): die gemeinsame Lesung mit Fable als
-  zusätzlicher Stimme; Fable allein ändert kein Wort. Auf den 100 Testseiten 13,4 % statt 13,9 %.
-  Der Viewer zeigt sie zuerst, wo es sie gibt, und kennzeichnet Fable als geschlossenes Modell;
-  daneben bleiben alle offenen Lesungen sichtbar. Ground-Truth-Seiten werden Fable nicht gegeben.
+- **Beste Lesung mit Claude** (01.–24.12.2026): Claude Fable 5.2, Claude Opus 5.5 und Claude Opus 5.6
+  (geschlossene Modelle von Anthropic, über Claude Code) haben alle 12 201 Seiten **ohne** Ground Truth
+  gelesen (Stand je Band: `readings/STAND.md`). Daraus entsteht die beste Lesung
+  (`readings/beste.jsonl`, Aufruf in `scripts/joint_reading.py`):
+  - 10 499 Seiten als Korrektur (Fable 603, Opus 5.5 4302, Opus 5.6 5594): Das Modell bekommt Bild,
+    Arbeitstext und die Lesungen der offenen Modelle und gibt den Arbeitstext am Bild korrigiert zurück
+    (`scripts/read_fable.py`, `readings/claude-*-korrektur.jsonl`). Diese Korrektur ist die beste Lesung
+    der Seite; leere und auffallend kurze Korrekturen werden nicht übernommen. An den Testseiten ist
+    dieses Verfahren nicht gemessen.
+  - 1702 Seiten, die Fable bis zum 21.12.2026 nur aus dem Bild gelesen hat
+    (`readings/claude-fable-5-2.jsonl`): die gemeinsame Lesung mit Fable als zusätzlicher Stimme;
+    Fable allein ändert kein Wort. Auf den 100 Testseiten 13,4 % statt 13,9 %.
+
+  Der Viewer zeigt die beste Lesung zuerst, wo es sie gibt, und kennzeichnet die Claude-Modelle als
+  geschlossen; daneben bleiben alle offenen Lesungen sichtbar. Ground-Truth-Seiten werden keinem
+  Claude-Modell gegeben. Die regelmässigen Läufe (`scripts/weekly_fable.sh`, `scripts/sunday_fable.py`,
+  `scripts/check_fable.sh`, `scripts/opus_run.py`) sind seit dem 24.12.2026 abgestellt.
 - **Text und Bild sind Zeile für Zeile verknüpft** (Zeilenumrisse aus Transkribus).
 - **Personen, Orte, Organisationen und Daten**, soweit in Transkribus ausgezeichnet, werden
   übernommen (`entities/`): ungeprüft, noch nicht mit Normdaten verknüpft.
