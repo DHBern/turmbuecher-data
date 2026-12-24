@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""23.–24.12.2026: Claude Opus 5.5 corrects every page no Claude model has read yet.
+"""23.–24.12.2026: Claude Opus corrects every page no Claude model has read yet.
 
     python scripts/opus_run.py          # launchd ch.unibe.dh.turmbuecher-opus, under caffeinate
 
 Asked for on 23.12.2026: the pages without Ground Truth that Fable had not read
 are read by Opus in Fable's correction mode (image + working text + the open
-readings, scripts/read_fable.py --model claude-opus-5-5), until all are read or
+readings, scripts/read_fable.py --model claude-opus-5-6; Opus 5.5
+for the first 4302 pages, Opus 5.6 since the morning of 24.12.2026), until all are read or
 ``DEADLINE`` (end of 24.12.2026, Europe/Zurich).
 
 Batches of up to ``BATCH`` pages, ``PARALLEL`` calls at a time. Before every
@@ -33,7 +34,7 @@ import sunday_fable as sf  # noqa: E402
 
 TZ = ZoneInfo("Europe/Zurich")
 DEADLINE = datetime(2026, 12, 25, 0, 0, tzinfo=TZ)
-MODEL = "claude-opus-5-5"
+MODEL = "claude-opus-5-6"
 OUT = ROOT / "readings" / f"{MODEL}-korrektur.jsonl"
 BATCH, PARALLEL, COMMIT_EVERY = 160, 8, 4
 ALL_STOP = 98                      # 98 % (decided 23.12.2026); then wait for a reset of the quota
@@ -54,8 +55,8 @@ def count() -> int:
 
 def publish(note: str) -> None:
     for cmd in ([PY, "scripts/joint_reading.py", "--readers", "+claude-fable-5-2",
-                 "--take", "claude-fable-5-2-korrektur,claude-opus-5-5-korrektur", "--out", "beste",
-                 "--require", "claude-fable-5-2,claude-fable-5-2-korrektur,claude-opus-5-5-korrektur"],
+                 "--take", "claude-fable-5-2-korrektur,claude-opus-5-5-korrektur,claude-opus-5-6-korrektur", "--out", "beste",
+                 "--require", "claude-fable-5-2,claude-fable-5-2-korrektur,claude-opus-5-5-korrektur,claude-opus-5-6-korrektur"],
                 [PY, "scripts/stand.py"]):
         if subprocess.run(cmd, cwd=ROOT).returncode:
             log(f"failed: {' '.join(cmd[1:3])}")
@@ -64,8 +65,8 @@ def publish(note: str) -> None:
     subprocess.run(["git", "add", *files], cwd=ROOT)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
         return
-    msg = (f"Claude Opus 5.5: corrections ({count()} pages, {note}), best reading rebuilt\n\n"
-           "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>")
+    msg = (f"Claude Opus 5.6: corrections ({count()} pages, {note}), best reading rebuilt\n\n"
+           "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>")
     ok = (subprocess.run(["git", "commit", "-q", "-m", msg], cwd=ROOT).returncode == 0
           and subprocess.run(["git", "pull", "--rebase", "-q"], cwd=ROOT).returncode == 0
           and subprocess.run(["git", "push", "-q"], cwd=ROOT).returncode == 0)

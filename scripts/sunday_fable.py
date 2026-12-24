@@ -144,8 +144,8 @@ def run() -> str:
         files = ["readings/claude-fable-5-2-korrektur.jsonl", "readings/beste.jsonl", "readings/STAND.md"]
         for cmd in (
             [sys.executable, "scripts/joint_reading.py", "--readers", "+claude-fable-5-2",
-             "--take", "claude-fable-5-2-korrektur,claude-opus-5-5-korrektur", "--out", "beste",
-             "--require", "claude-fable-5-2,claude-fable-5-2-korrektur,claude-opus-5-5-korrektur"],
+             "--take", "claude-fable-5-2-korrektur,claude-opus-5-5-korrektur,claude-opus-5-6-korrektur", "--out", "beste",
+             "--require", "claude-fable-5-2,claude-fable-5-2-korrektur,claude-opus-5-5-korrektur,claude-opus-5-6-korrektur"],
             [sys.executable, "scripts/stand.py"],
             ["git", "add", *files],
             ["git", "commit", "-q", "-m", f"Claude Fable: Sunday reading with the rest of the week's quota "

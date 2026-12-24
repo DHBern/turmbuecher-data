@@ -59,7 +59,14 @@
   "id": "claude-opus-5-5-korrektur",
   "label": "Claude Opus 5.5 (Korrektur)",
   "kind": "geschlossenes Modell (Anthropic), korrigiert den Arbeitstext",
-  "about": "Am 23. und 24.12.2026 hat Claude Opus 5.5 die Seiten, die Claude Fable 5.2 noch nicht gelesen hatte, auf dieselbe Weise korrigiert wie Fable seit dem 22.12.: mit dem Bild bekommt es den Arbeitstext der Seite (den Text aus Transkribus, wo keiner ist die erste offene Maschinenlesung) und die Lesungen der offenen Modelle (Qwen3.5-4B, olmOCR 2, beide TrOCR) und gibt den Arbeitstext am Bild korrigiert zurück (prompts/turmbuecher_page_v1.md und prompts/turmbuecher_korrektur_v1.md). Diese Korrektur ist die beste Lesung der Seite. Nicht an den Testseiten gemessen.",
+  "about": "In der Nacht vom 23. auf den 24.12.2026 hat Claude Opus 5.5 4302 der Seiten, die Claude Fable 5.2 noch nicht gelesen hatte, auf dieselbe Weise korrigiert wie Fable seit dem 22.12.: mit dem Bild bekommt es den Arbeitstext der Seite (den Text aus Transkribus, wo keiner ist die erste offene Maschinenlesung) und die Lesungen der offenen Modelle (Qwen3.5-4B, olmOCR 2, beide TrOCR) und gibt den Arbeitstext am Bild korrigiert zurück (prompts/turmbuecher_page_v1.md und prompts/turmbuecher_korrektur_v1.md). Diese Korrektur ist die beste Lesung der Seite. Nicht an den Testseiten gemessen.",
+  "caveat": "Unkorrigierte Ausgabe eines geschlossenen, kommerziellen Modells. Weil Opus die anderen Lesungen sieht, ist sie keine unabhängige Lesung: Fehler, die alle Vorlagen teilen, kann sie übernehmen."
+ },
+ {
+  "id": "claude-opus-5-6-korrektur",
+  "label": "Claude Opus 5.6 (Korrektur)",
+  "kind": "geschlossenes Modell (Anthropic), korrigiert den Arbeitstext",
+  "about": "Seit dem 24.12.2026 korrigiert Claude Opus 5.6 die Seiten, die weder Claude Fable 5.2 noch Claude Opus 5.5 gelesen hatte, auf dieselbe Weise wie Fable seit dem 22.12.: mit dem Bild bekommt es den Arbeitstext der Seite (den Text aus Transkribus, wo keiner ist die erste offene Maschinenlesung) und die Lesungen der offenen Modelle (Qwen3.5-4B, olmOCR 2, beide TrOCR) und gibt den Arbeitstext am Bild korrigiert zurück (prompts/turmbuecher_page_v1.md und prompts/turmbuecher_korrektur_v1.md). Diese Korrektur ist die beste Lesung der Seite. Nicht an den Testseiten gemessen.",
   "caveat": "Unkorrigierte Ausgabe eines geschlossenen, kommerziellen Modells. Weil Opus die anderen Lesungen sieht, ist sie keine unabhängige Lesung: Fehler, die alle Vorlagen teilen, kann sie übernehmen."
  },
  {

@@ -16,8 +16,8 @@ view (scripts/read_fable.py). Such a correction is not an independent reading:
 it is taken over as the best reading of its page, without a vote:
 
     python scripts/joint_reading.py --readers +claude-fable-5-2 \
-        --take claude-fable-5-2-korrektur,claude-opus-5-5-korrektur --out beste \
-        --require claude-fable-5-2,claude-fable-5-2-korrektur,claude-opus-5-5-korrektur
+        --take claude-fable-5-2-korrektur,claude-opus-5-5-korrektur,claude-opus-5-6-korrektur --out beste \
+        --require claude-fable-5-2,claude-fable-5-2-korrektur,claude-opus-5-5-korrektur,claude-opus-5-6-korrektur
 
 No reading is measured against ground truth here (that is not this project's
 aim), so no reader gets a learned weight. The rule is plain and can be checked

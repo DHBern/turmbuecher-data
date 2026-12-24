@@ -20,12 +20,14 @@ R = ROOT / "readings"
 OPEN_READERS = ["transkribus-bestand", "qwen3.5-4b-german-kurrent-xvi-xix-page-v1",
                 "olmocr2-7b-german-kurrent-xvi-xix-blb-page-px4m-native-v1",
                 "trocr-towerbooks-tklines", "trocr-kurrent-xvi-xvii-tklines"]
-FABLE = ["claude-fable-5-2", "claude-fable-5-2-korrektur", "claude-opus-5-5-korrektur"]
+FABLE = ["claude-fable-5-2", "claude-fable-5-2-korrektur", "claude-opus-5-5-korrektur",
+         "claude-opus-5-6-korrektur"]
 SHORT = {"transkribus-bestand": "Transkribus", "qwen3.5-4b-german-kurrent-xvi-xix-page-v1": "Qwen3.5-4B",
          "olmocr2-7b-german-kurrent-xvi-xix-blb-page-px4m-native-v1": "olmOCR 2",
          "trocr-towerbooks-tklines": "TrOCR Turmb.", "trocr-kurrent-xvi-xvii-tklines": "TrOCR Kurrent",
          "claude-fable-5-2": "Fable (nur Bild)", "claude-fable-5-2-korrektur": "Fable (Bild + Lesungen)",
-         "claude-opus-5-5-korrektur": "Opus (Bild + Lesungen)"}
+         "claude-opus-5-5-korrektur": "Opus 5.5 (Bild + Lesungen)",
+         "claude-opus-5-6-korrektur": "Opus 5.6 (Bild + Lesungen)"}
 
 
 def read(name: str) -> set[str]:
@@ -48,7 +50,7 @@ def main() -> None:
     readers = OPEN_READERS + FABLE
     got = {n: read(n) for n in readers}
     fable_any = got["claude-fable-5-2"] | got["claude-fable-5-2-korrektur"]
-    claude_any = fable_any | got["claude-opus-5-5-korrektur"]
+    claude_any = fable_any | got["claude-opus-5-5-korrektur"] | got["claude-opus-5-6-korrektur"]
     vols: dict[str, list[dict]] = defaultdict(list)
     for p in pages:
         vols[p["volume"]].append(p)
@@ -77,7 +79,9 @@ def main() -> None:
           f"- **Claude Fable** (geschlossenes Modell) hat {len(fable_any - gt)} der {nogt_all} Seiten ohne GT gelesen "
           f"({100 * len(fable_any - gt) / nogt_all:.1f} %): {tot[SHORT['claude-fable-5-2']]} nur aus dem Bild, "
           f"{tot[SHORT['claude-fable-5-2-korrektur']]} aus Bild und bisherigen Lesungen (Korrektur des Arbeitstexts).",
-          f"- **Claude Opus 5.5** (geschlossenes Modell) hat seit dem 23.12.2026 {len(got['claude-opus-5-5-korrektur'] - gt)} "
+          f"- **Claude Opus** (geschlossenes Modell) hat seit dem 23.12.2026 "
+          f"{len((got['claude-opus-5-5-korrektur'] | got['claude-opus-5-6-korrektur']) - gt)} "
+          f"(Opus 5.5: {len(got['claude-opus-5-5-korrektur'] - gt)}, Opus 5.6: {len(got['claude-opus-5-6-korrektur'] - gt)}) "
           "der Seiten, die Fable noch nicht gelesen hatte, auf dieselbe Weise korrigiert.",
           f"- **Von keinem Claude-Modell gelesen: {tot['Claude offen']} Seiten**"
           + (f", als nächstes ab {first_open}." if first_open else "."),

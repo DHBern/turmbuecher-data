@@ -1,10 +1,10 @@
 """A reading of the page images by Claude Fable 5.2, through Claude Code (Max plan).
 
     python scripts/read_fable.py [--limit 300] [--parallel 3] [--keys FILE] [--image-only]
-                                 [--model claude-opus-5-5]
+                                 [--model claude-opus-5-6]
 
-**Other Claude models** (``--model``, since 23.12.2026: Claude Opus 5.5 for the pages
-Fable had not read by then): the same correction, written to
+**Other Claude models** (``--model``, since 23.12.2026: Claude Opus 5.5, since 24.12.2026
+Opus 5.6, for the pages Fable had not read by then): the same correction, written to
 ``readings/<model>-korrektur.jsonl``. A page read by any Claude model is not read
 again (``DONE``), so Fable's weekly run continues after the Opus pages.
 
@@ -81,7 +81,8 @@ READER = "claude-fable-5-2"
 OUT = ROOT / "readings" / f"{READER}.jsonl"
 OUT_K = ROOT / "readings" / f"{READER}-korrektur.jsonl"
 # every Claude reading: a page in any of them is not read again, by any model
-DONE = [OUT, OUT_K, ROOT / "readings" / "claude-opus-5-5-korrektur.jsonl"]
+DONE = [OUT, OUT_K, ROOT / "readings" / "claude-opus-5-5-korrektur.jsonl",
+        ROOT / "readings" / "claude-opus-5-6-korrektur.jsonl"]
 EFFORT = "low"
 PROMPT = (ROOT / "prompts" / "turmbuecher_page_v1.md").read_text(encoding="utf-8").strip()
 PROMPT_K = (ROOT / "prompts" / "turmbuecher_korrektur_v1.md").read_text(encoding="utf-8").strip()
