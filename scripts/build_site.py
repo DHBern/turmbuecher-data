@@ -288,6 +288,19 @@ def cases_of_entries() -> dict[str, list[list[str]]]:
     return out
 
 
+def persons_again() -> dict[str, list[dict]]:
+    """entry -> its persons who occur in other cases too, sure ones only (register/mehrfach.json, scripts/mehrfach.py)"""
+    path, out = ROOT / "register" / "mehrfach.json", defaultdict(list)
+    for p in json.loads(path.read_text(encoding="utf-8"))["personen"] if path.exists() else []:
+        if p["grad"] != "sicher":
+            continue
+        for x in p["auftritte"]:
+            other = [[y["eintraege"][0], y["jahr"], y["band"]] for y in p["auftritte"] if y["fall"] != x["fall"]]
+            for i in x["eintraege"]:
+                out[i].append({"id": p["id"], "name": x["name"], "at": other})
+    return out
+
+
 def write_analysis() -> None:
     """site/data/analysis.json for the charts: the vocabulary and, per described
     entry, [id, year, offences, sanctions, continuation, volume, title, procedure,
@@ -365,7 +378,7 @@ def main() -> None:
     readers = [r for r in listed if readings.get(r["id"])]
     ids = [r["id"] for r in readers]
     drafts = load_drafts({r["id"] for r in letters})
-    together = cases_of_entries()
+    together, again = cases_of_entries(), persons_again()
     seen = {k for lt in letters for k in lt["keys"]}
 
     if OUT.exists():
@@ -417,6 +430,8 @@ def main() -> None:
         d = drafts.get(lt["id"])
         if d and lt["id"] in together:
             d = d | {"cases": together[lt["id"]]}
+        if d and lt["id"] in again:
+            d = d | {"again": again[lt["id"]]}
         full = {"id": lt["id"], "shelf": lt["shelf"], "nr": lt["nr"], "title": lt.get("title", ""), "pages": recs}
         if d:
             full["draft"] = d
@@ -474,6 +489,9 @@ def main() -> None:
     people = ROOT / "register" / "personen_register.json"
     if people.exists():     # the register of persons from Ground Truth and Fable pages (scripts/personen.py)
         shutil.copyfile(people, OUT / "personen_register.json")
+    again_file = ROOT / "register" / "mehrfach.json"
+    if again_file.exists():     # persons in several proceedings (scripts/mehrfach.py)
+        shutil.copyfile(again_file, OUT / "mehrfach.json")
     if reg.exists():        # the map's places (scripts/places.py); the viewer joins them to analysis.json by entry id
         shutil.copyfile(reg, OUT / "map.json")
     out = {"chunk": CHUNK, "analysis": (OUT / "analysis.json").exists(), "map": (OUT / "map.json").exists(), "pages": len(pages),

@@ -69,6 +69,16 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
   [Vernetzte Vormoderne](https://github.com/thodel/vernetzte-vormoderne) (`vv/link.py`): 2 714 Personen
   haben Vorschläge, 340 davon «wahrscheinlich». Es sind Vorschläge, keine Identifizierungen. Neu bauen:
   `scripts/personen.py texts`, `extract` (GPUStack), `build --vv ../vernetzte-vormoderne`.
+- **Mehrfach** (`scripts/mehrfach.py`, `register/mehrfach.json`, im Viewer Register → Mehrfach): Wer kommt
+  in mehr als einem Fall vor? 1 346 Paare von Beschuldigten mit ähnlichem Namen, höchstens 40 Jahre
+  auseinander, hat Claude Opus 5.6 anhand der Erschliessung verglichen (nicht am Bild; Paare mit Einträgen
+  ganz auf Seiten mit Ground Truth nur eine Regel, höchstens «wahrscheinlich»). 471 Personen sind
+  sicher verbunden, 167 davon standen in mindestens zwei Verfahren als Beschuldigte vor
+  Gericht; 167 Verbindungen sind wahrscheinlich. 194 Verfahren sind mehrfach
+  überliefert (419 Fälle, vor allem in B IX 473 und 474). Die Fälle selbst bleiben getrennt:
+  In der Auswertung zählen solche Verfahren mehrfach. Ungeprüfte Vorschläge, keine Identifizierungen.
+- **Dittlingerturm** (`scripts/dittlingerturm.py`): Der Turm heisst in Regesten und Ortsregister einheitlich
+  so; die Lesungen behalten die Schreibung der Quelle (Bittlingers, Pittlingers, Tittlingers …).
 - **TEI:** eine Datei pro Band (`scripts/tei_export.py`, beim Bau nach `site/data/tei/`), gültig
   gegen TEI-All: Einträge mit Text, Zeilenverweisen ins Bild, den Auszeichnungen aus Transkribus
   und der maschinellen Erschliessung (`@resp`, `@cert`); Herausgebende und Mitarbeitende aus

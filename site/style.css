@@ -516,6 +516,14 @@ details.regrow .rn { font-weight: 600; }
 .regbody { padding: 2px 0 8px 18px; }
 .regbody ul { margin: 6px 0; padding-left: 18px; font-size: .9rem; columns: 2 320px; }
 .regbody p { margin: 3px 0; }
+.regtabs { flex-wrap: wrap; }
+.timebar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.regbody ol.stops { list-style: none; margin: 6px 0; padding: 0 0 0 12px; border-left: 2px solid var(--line); }
+.regbody ol.stops li { padding: 4px 0; }
+.regbody ol.stops li.same { padding-left: 14px; }
+.regbody ol.stops li > .small { display: inline-block; margin-right: 6px; }
+.regbody ul.why { columns: 1; }
+.badge.sure { background: var(--chip-on); color: var(--chip-on-ink); }
 .props { margin: 6px 0; }
 .prop { border-left: 3px solid var(--line); padding: 2px 8px; margin: 4px 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
 .prop.likely { border-left-color: var(--brand); }

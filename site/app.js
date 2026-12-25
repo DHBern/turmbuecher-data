@@ -587,6 +587,7 @@
       ${d.year_note ? `<p class="caveat small">${esc(t("draft.yearnote"))} ${esc(d.year_note)}</p>` : ""}
       <p lang="de">${esc(d.regest)}</p>
       ${(d.cases || []).map((c) => caseLine(c, id)).join("")}
+      ${(d.again || []).map((p) => `<p class="small">${esc(t("draft.again", { name: p.name }))} ${p.at.map(([e, y, v]) => `<a href="#/e/${encodeURIComponent(e)}/1">${esc(v)} ${esc(t("reg.m.nr", { n: entryNr(e) }))}</a> (${y})`).join(", ")} · <a href="#/register/mehrfach/${p.id}">${esc(t("draft.again.more"))}</a></p>`).join("")}
       <p class="small muted">${esc(t("draft.note", { model: d.model || t("draft.amodel"), reader: readerLabel(d.reader) }))}</p>
     </details>`;
   }
