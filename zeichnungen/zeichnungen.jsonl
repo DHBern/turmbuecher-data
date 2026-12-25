@@ -1,0 +1,423 @@
+{"id": "B_IX_457_p0020_1", "key": "B_IX_457_p0020", "box": [427, 6373, 1160, 7769], "arten": ["rute"], "entry": "B_IX_457_e0014", "line": 14, "doppel": null}
+{"id": "B_IX_457_p0072_1", "key": "B_IX_457_p0072", "box": [2862, 9298, 4676, 11693], "arten": ["galgen"], "entry": "B_IX_457_e0089", "line": 30, "doppel": "B_IX_457_p0073_1"}
+{"id": "B_IX_457_p0073_1", "key": "B_IX_457_p0073", "box": [0, 3140, 7464, 11611], "arten": ["galgen"], "entry": "B_IX_457_e0089", "line": 6, "doppel": null}
+{"id": "B_IX_458_p0018_1", "key": "B_IX_458_p0018", "box": [369, 7196, 889, 7916], "arten": ["rute"], "entry": "B_IX_458_e0025", "line": 24, "doppel": null}
+{"id": "B_IX_458_p0021_1", "key": "B_IX_458_p0021", "box": [4276, 5689, 4516, 6049], "arten": ["galgen"], "entry": "B_IX_458_e0027", "line": 56, "doppel": null}
+{"id": "B_IX_458_p0023_1", "key": "B_IX_458_p0023", "box": [0, 5040, 689, 6498], "arten": ["galgen"], "entry": "B_IX_458_e0028", "line": 14, "doppel": null}
+{"id": "B_IX_458_p0024_1", "key": "B_IX_458_p0024", "box": [409, 5782, 809, 6658], "arten": ["schwert"], "entry": "B_IX_458_e0029", "line": 15, "doppel": null}
+{"id": "B_IX_458_p0025_1", "key": "B_IX_458_p0025", "box": [409, 5458, 804, 6182], "arten": ["schwert"], "entry": "B_IX_458_e0030", "line": 13, "doppel": null}
+{"id": "B_IX_458_p0029_1", "key": "B_IX_458_p0029", "box": [4267, 6858, 4560, 7489], "arten": ["hand"], "entry": "B_IX_458_e0034", "line": 48, "doppel": null}
+{"id": "B_IX_458_p0030_1", "key": "B_IX_458_p0030", "box": [4298, 7102, 4538, 7809], "arten": ["schwert"], "entry": "B_IX_458_e0035", "line": 69, "doppel": null}
+{"id": "B_IX_458_p0032_1", "key": "B_IX_458_p0032", "box": [4227, 4316, 4449, 5373], "arten": ["hand", "rute"], "entry": "B_IX_458_e0037", "line": 49, "doppel": null}
+{"id": "B_IX_458_p0032_2", "key": "B_IX_458_p0032", "box": [4222, 6564, 4498, 7164], "arten": ["hand"], "entry": "B_IX_458_e0037", "line": 51, "doppel": null}
+{"id": "B_IX_458_p0032_3", "key": "B_IX_458_p0032", "box": [4209, 8191, 4440, 8600], "arten": ["hand"], "entry": "B_IX_458_e0040", "line": 76, "doppel": null}
+{"id": "B_IX_458_p0032_4", "key": "B_IX_458_p0032", "box": [4027, 9742, 4373, 10822], "arten": ["hand", "rute"], "entry": "B_IX_458_e0037", "line": 47, "doppel": null}
+{"id": "B_IX_458_p0032_5", "key": "B_IX_458_p0032", "box": [0, 10782, 409, 11449], "arten": ["galgen"], "entry": "B_IX_458_e0036", "line": 37, "doppel": null}
+{"id": "B_IX_458_p0034_1", "key": "B_IX_458_p0034", "box": [347, 5547, 693, 6467], "arten": ["schwert"], "entry": "B_IX_458_e0042", "line": 0, "doppel": null}
+{"id": "B_IX_458_p0037_1", "key": "B_IX_458_p0037", "box": [4293, 9040, 4498, 9347], "arten": ["rad"], "entry": "B_IX_458_e0043", "line": 68, "doppel": null}
+{"id": "B_IX_458_p0038_1", "key": "B_IX_458_p0038", "box": [213, 4244, 507, 4720], "arten": ["hand"], "entry": "B_IX_458_e0043", "line": 14, "doppel": null}
+{"id": "B_IX_458_p0039_1", "key": "B_IX_458_p0039", "box": [4280, 5978, 4471, 6471], "arten": ["hand"], "entry": "B_IX_458_e0045", "line": 47, "doppel": null}
+{"id": "B_IX_458_p0039_2", "key": "B_IX_458_p0039", "box": [3982, 10124, 4364, 10680], "arten": ["hand"], "entry": "B_IX_458_e0049", "line": 76, "doppel": null}
+{"id": "B_IX_458_p0041_1", "key": "B_IX_458_p0041", "box": [4204, 10404, 4453, 11116], "arten": ["hand"], "entry": "B_IX_458_e0051", "line": 78, "doppel": null}
+{"id": "B_IX_458_p0042_1", "key": "B_IX_458_p0042", "box": [338, 1658, 680, 2240], "arten": ["rute"], "entry": "B_IX_458_e0052", "line": 6, "doppel": null}
+{"id": "B_IX_458_p0042_2", "key": "B_IX_458_p0042", "box": [4342, 4213, 4658, 4893], "arten": ["halseisen"], "entry": "B_IX_458_e0055", "line": 61, "doppel": null}
+{"id": "B_IX_458_p0042_3", "key": "B_IX_458_p0042", "box": [4227, 7800, 4484, 8351], "arten": ["hand"], "entry": "B_IX_458_e0054", "line": 45, "doppel": null}
+{"id": "B_IX_458_p0042_4", "key": "B_IX_458_p0042", "box": [0, 8676, 307, 9373], "arten": ["rute"], "entry": "B_IX_458_e0054", "line": 30, "doppel": null}
+{"id": "B_IX_458_p0042_5", "key": "B_IX_458_p0042", "box": [4249, 9747, 4516, 10320], "arten": ["hand"], "entry": "B_IX_458_e0054", "line": 47, "doppel": null}
+{"id": "B_IX_458_p0044_1", "key": "B_IX_458_p0044", "box": [164, 6556, 480, 7084], "arten": ["schwert"], "entry": "B_IX_458_e0058", "line": 33, "doppel": null}
+{"id": "B_IX_458_p0044_2", "key": "B_IX_458_p0044", "box": [53, 7182, 520, 7902], "arten": ["feuer"], "entry": "B_IX_458_e0058", "line": 36, "doppel": null}
+{"id": "B_IX_458_p0047_1", "key": "B_IX_458_p0047", "box": [364, 6356, 720, 6920], "arten": ["feuer"], "entry": "B_IX_458_e0062", "line": 27, "doppel": null}
+{"id": "B_IX_458_p0047_2", "key": "B_IX_458_p0047", "box": [4182, 7942, 4391, 8560], "arten": ["hand"], "entry": "B_IX_458_e0064", "line": 45, "doppel": null}
+{"id": "B_IX_458_p0049_1", "key": "B_IX_458_p0049", "box": [4098, 9480, 4324, 10444], "arten": ["hand", "rute"], "entry": "B_IX_458_e0068", "line": 64, "doppel": null}
+{"id": "B_IX_458_p0052_1", "key": "B_IX_458_p0052", "box": [4049, 5693, 4284, 6169], "arten": ["hand"], "entry": "B_IX_458_e0072", "line": 42, "doppel": null}
+{"id": "B_IX_458_p0053_1", "key": "B_IX_458_p0053", "box": [436, 2680, 733, 3218], "arten": ["hand"], "entry": "B_IX_458_e0073", "line": 0, "doppel": null}
+{"id": "B_IX_458_p0053_2", "key": "B_IX_458_p0053", "box": [4782, 3947, 5062, 4493], "arten": ["hand"], "entry": "B_IX_458_e0075", "line": 49, "doppel": null}
+{"id": "B_IX_458_p0053_3", "key": "B_IX_458_p0053", "box": [329, 9382, 600, 9876], "arten": ["hand"], "entry": "B_IX_458_e0074", "line": 34, "doppel": null}
+{"id": "B_IX_458_p0054_1", "key": "B_IX_458_p0054", "box": [240, 3391, 493, 3880], "arten": ["hand"], "entry": "B_IX_458_e0076", "line": 10, "doppel": null}
+{"id": "B_IX_458_p0054_2", "key": "B_IX_458_p0054", "box": [3996, 4720, 4267, 5200], "arten": ["hand"], "entry": "B_IX_458_e0080", "line": 60, "doppel": null}
+{"id": "B_IX_458_p0054_3", "key": "B_IX_458_p0054", "box": [200, 5040, 520, 5729], "arten": ["hand"], "entry": "B_IX_458_e0077", "line": 18, "doppel": null}
+{"id": "B_IX_458_p0054_4", "key": "B_IX_458_p0054", "box": [213, 9742, 471, 10302], "arten": ["hand"], "entry": "B_IX_458_e0078", "line": 36, "doppel": null}
+{"id": "B_IX_458_p0056_1", "key": "B_IX_458_p0056", "box": [4800, 3258, 5080, 3889], "arten": ["hand"], "entry": "B_IX_458_e0082", "line": 71, "doppel": null}
+{"id": "B_IX_458_p0059_1", "key": "B_IX_458_p0059", "box": [4667, 7947, 4942, 8738], "arten": ["hand", "rute"], "entry": "B_IX_458_e0085", "line": 41, "doppel": null}
+{"id": "B_IX_458_p0059_2", "key": "B_IX_458_p0059", "box": [4653, 8702, 4836, 9102], "arten": ["hand"], "entry": "B_IX_458_e0085", "line": 40, "doppel": null}
+{"id": "B_IX_458_p0063_1", "key": "B_IX_458_p0063", "box": [4084, 4627, 4391, 5333], "arten": ["feuer"], "entry": "B_IX_458_e0089", "line": 49, "doppel": null}
+{"id": "B_IX_458_p0068_1", "key": "B_IX_458_p0068", "box": [4107, 10920, 4324, 11520], "arten": ["schwert"], "entry": "B_IX_458_e0094", "line": 69, "doppel": null}
+{"id": "B_IX_458_p0072_1", "key": "B_IX_458_p0072", "box": [4231, 5889, 4764, 7004], "arten": ["rute"], "entry": "B_IX_458_e0095", "line": 51, "doppel": null}
+{"id": "B_IX_458_p0078_1", "key": "B_IX_458_p0078", "box": [493, 3951, 1347, 4844], "arten": ["feuer"], "entry": "B_IX_458_e0101", "line": 10, "doppel": null}
+{"id": "B_IX_458_p0078_2", "key": "B_IX_458_p0078", "box": [4662, 10756, 4987, 11698], "arten": ["schwert"], "entry": "B_IX_458_e0102", "line": 75, "doppel": null}
+{"id": "B_IX_458_p0084_1", "key": "B_IX_458_p0084", "box": [4231, 7889, 4502, 8858], "arten": ["schwert"], "entry": "B_IX_458_e0106", "line": 66, "doppel": null}
+{"id": "B_IX_458_p0089_1", "key": "B_IX_458_p0089", "box": [4316, 11898, 4498, 12391], "arten": ["hand"], "entry": "B_IX_458_e0112", "line": 74, "doppel": null}
+{"id": "B_IX_458_p0091_1", "key": "B_IX_458_p0091", "box": [351, 6769, 924, 7902], "arten": ["feuer"], "entry": "B_IX_458_e0113", "line": 26, "doppel": null}
+{"id": "B_IX_458_p0092_1", "key": "B_IX_458_p0092", "box": [280, 4387, 898, 5707], "arten": ["rute"], "entry": "B_IX_458_e0114", "line": 17, "doppel": null}
+{"id": "B_IX_458_p0094_1", "key": "B_IX_458_p0094", "box": [262, 8191, 751, 9062], "arten": ["hand"], "entry": "B_IX_458_e0119", "line": 0, "doppel": null}
+{"id": "B_IX_458_p0095_1", "key": "B_IX_458_p0095", "box": [4369, 8222, 4618, 8942], "arten": ["rute"], "entry": "B_IX_458_e0121", "line": 47, "doppel": null}
+{"id": "B_IX_458_p0095_2", "key": "B_IX_458_p0095", "box": [4284, 9471, 4520, 10084], "arten": ["hand"], "entry": "B_IX_458_e0122", "line": 83, "doppel": null}
+{"id": "B_IX_458_p0099_1", "key": "B_IX_458_p0099", "box": [3991, 11191, 4404, 12769], "arten": ["hand", "rute"], "entry": "B_IX_458_e0127", "line": 41, "doppel": null}
+{"id": "B_IX_458_p0104_1", "key": "B_IX_458_p0104", "box": [0, 5840, 444, 7058], "arten": ["hand"], "entry": "B_IX_458_e0133", "line": 15, "doppel": null}
+{"id": "B_IX_458_p0104_2", "key": "B_IX_458_p0104", "box": [0, 7022, 307, 8444], "arten": ["rute"], "entry": "B_IX_458_e0133", "line": 19, "doppel": null}
+{"id": "B_IX_458_p0105_1", "key": "B_IX_458_p0105", "box": [4236, 1658, 4987, 3244], "arten": ["hand", "rute"], "entry": "B_IX_458_e0134", "line": 27, "doppel": null}
+{"id": "B_IX_461_p0107_1", "key": "B_IX_461_p0107", "box": [5141, 2845, 5408, 4066], "arten": ["schwert"], "entry": "B_IX_461_e0115", "line": 51, "doppel": null}
+{"id": "B_IX_461_p0119_1", "key": "B_IX_461_p0119", "box": [319, 8167, 718, 9634], "arten": ["schwert"], "entry": "B_IX_461_e0123", "line": 39, "doppel": null}
+{"id": "B_IX_461_p0128_1", "key": "B_IX_461_p0128", "box": [293, 3029, 839, 5247], "arten": ["schwert"], "entry": "B_IX_461_e0130", "line": 15, "doppel": null}
+{"id": "B_IX_461_p0182_1", "key": "B_IX_461_p0182", "box": [139, 5923, 1354, 7809], "arten": ["rute"], "entry": "B_IX_461_e0166", "line": 26, "doppel": null}
+{"id": "B_IX_462_p0001_1", "key": "B_IX_462_p0001", "box": [4663, 3570, 5373, 5190], "arten": ["rute"], "entry": "B_IX_462_e0001", "line": 8, "doppel": null}
+{"id": "B_IX_462_p0007_1", "key": "B_IX_462_p0007", "box": [344, 5036, 994, 6679], "arten": ["rute"], "entry": "B_IX_462_e0005", "line": 13, "doppel": null}
+{"id": "B_IX_462_p0008_1", "key": "B_IX_462_p0008", "box": [1247, 7323, 2050, 9002], "arten": ["rute"], "entry": "B_IX_462_e0006", "line": 20, "doppel": null}
+{"id": "B_IX_462_p0012_1", "key": "B_IX_462_p0012", "box": [1002, 2328, 1654, 3965], "arten": ["rute"], "entry": "B_IX_462_e0009", "line": 6, "doppel": null}
+{"id": "B_IX_462_p0014_1", "key": "B_IX_462_p0014", "box": [954, 1849, 2183, 3660], "arten": ["rute"], "entry": "B_IX_462_e0011", "line": 3, "doppel": null}
+{"id": "B_IX_462_p0029_1", "key": "B_IX_462_p0029", "box": [1539, 2036, 2210, 3992], "arten": ["rute"], "entry": "B_IX_462_e0021", "line": 5, "doppel": null}
+{"id": "B_IX_462_p0034_1", "key": "B_IX_462_p0034", "box": [1161, 2362, 2231, 3952], "arten": ["rute"], "entry": "B_IX_462_e0023", "line": 4, "doppel": null}
+{"id": "B_IX_462_p0040_1", "key": "B_IX_462_p0040", "box": [1404, 2600, 2418, 4508], "arten": ["rad"], "entry": "B_IX_462_e0029", "line": 6, "doppel": null}
+{"id": "B_IX_462_p0052_1", "key": "B_IX_462_p0052", "box": [4915, 1636, 5695, 3311], "arten": ["rute"], "entry": "B_IX_462_e0036", "line": 20, "doppel": null}
+{"id": "B_IX_462_p0067_1", "key": "B_IX_462_p0067", "box": [4969, 1364, 5699, 3163], "arten": ["rute"], "entry": "B_IX_462_e0046", "line": 25, "doppel": null}
+{"id": "B_IX_462_p0069_1", "key": "B_IX_462_p0069", "box": [5192, 4482, 6231, 6046], "arten": ["rute"], "entry": "B_IX_462_e0046", "line": 55, "doppel": null}
+{"id": "B_IX_462_p0087_1", "key": "B_IX_462_p0087", "box": [0, 4390, 965, 8388], "arten": ["rute"], "entry": "B_IX_462_e0054", "line": 3, "doppel": null}
+{"id": "B_IX_462_p0088_1", "key": "B_IX_462_p0088", "box": [4493, 1800, 4723, 2603], "arten": ["rute"], "entry": "B_IX_462_e0055", "line": 45, "doppel": null}
+{"id": "B_IX_462_p0090_1", "key": "B_IX_462_p0090", "box": [4470, 1400, 4677, 2113], "arten": ["rute"], "entry": "B_IX_462_e0057", "line": 59, "doppel": null}
+{"id": "B_IX_462_p0092_1", "key": "B_IX_462_p0092", "box": [0, 3794, 755, 8306], "arten": ["schwert"], "entry": "B_IX_462_e0057", "line": 11, "doppel": null}
+{"id": "B_IX_462_p0102_1", "key": "B_IX_462_p0102", "box": [2547, 3387, 2950, 3553], "arten": ["schwert"], "entry": "B_IX_462_e0059", "line": 13, "doppel": null}
+{"id": "B_IX_462_p0108_1", "key": "B_IX_462_p0108", "box": [1443, 6040, 3183, 6717], "arten": ["rute"], "entry": "B_IX_462_e0062", "line": 12, "doppel": null}
+{"id": "B_IX_462_p0110_1", "key": "B_IX_462_p0110", "box": [267, 6387, 2520, 7033], "arten": ["rute"], "entry": "B_IX_462_e0062", "line": 22, "doppel": null}
+{"id": "B_IX_462_p0115_1", "key": "B_IX_462_p0115", "box": [2200, 6633, 4000, 7633], "arten": ["rad"], "entry": "B_IX_462_e0063", "line": 55, "doppel": null}
+{"id": "B_IX_462_p0119_1", "key": "B_IX_462_p0119", "box": [1187, 6540, 3323, 7257], "arten": ["rute"], "entry": "B_IX_462_e0063", "line": 17, "doppel": null}
+{"id": "B_IX_462_p0136_1", "key": "B_IX_462_p0136", "box": [177, 5820, 1520, 6437], "arten": ["rute"], "entry": "B_IX_462_e0075", "line": 13, "doppel": null}
+{"id": "B_IX_462_p0143_1", "key": "B_IX_462_p0143", "box": [33, 6577, 480, 7597], "arten": ["rute"], "entry": "B_IX_462_e0084", "line": 22, "doppel": null}
+{"id": "B_IX_462_p0143_2", "key": "B_IX_462_p0143", "box": [3677, 7193, 4333, 7667], "arten": ["hand"], "entry": "B_IX_462_e0083", "line": 21, "doppel": null}
+{"id": "B_IX_462_p0143_3", "key": "B_IX_462_p0143", "box": [6937, 7307, 7350, 7653], "arten": ["rute"], "entry": "B_IX_462_e0086", "line": 70, "doppel": null}
+{"id": "B_IX_462_p0143_4", "key": "B_IX_462_p0143", "box": [7333, 7337, 7787, 7637], "arten": ["hand"], "entry": "B_IX_462_e0086", "line": 68, "doppel": null}
+{"id": "B_IX_462_p0143_5", "key": "B_IX_462_p0143", "box": [5887, 7357, 6290, 7653], "arten": ["hand"], "entry": "B_IX_462_e0086", "line": 70, "doppel": null}
+{"id": "B_IX_462_p0145_1", "key": "B_IX_462_p0145", "box": [7307, 6893, 7570, 7243], "arten": ["rute"], "entry": "B_IX_462_e0087", "line": 68, "doppel": null}
+{"id": "B_IX_462_p0145_2", "key": "B_IX_462_p0145", "box": [7713, 7127, 8163, 7383], "arten": ["hand"], "entry": "B_IX_462_e0087", "line": 68, "doppel": null}
+{"id": "B_IX_462_p0146_1", "key": "B_IX_462_p0146", "box": [6457, 6887, 7100, 7503], "arten": ["rute"], "entry": "B_IX_462_e0088", "line": 58, "doppel": null}
+{"id": "B_IX_462_p0146_2", "key": "B_IX_462_p0146", "box": [7107, 7170, 7580, 7513], "arten": ["hand"], "entry": "B_IX_462_e0088", "line": 59, "doppel": null}
+{"id": "B_IX_462_p0154_1", "key": "B_IX_462_p0154", "box": [8920, 3747, 9567, 3947], "arten": ["rute"], "entry": "B_IX_462_e0092", "line": 42, "doppel": null}
+{"id": "B_IX_462_p0156_1", "key": "B_IX_462_p0156", "box": [3100, 3737, 4143, 4063], "arten": ["rute"], "entry": "B_IX_462_e0093", "line": 49, "doppel": null}
+{"id": "B_IX_462_p0157_1", "key": "B_IX_462_p0157", "box": [7723, 7137, 9120, 7787], "arten": ["hand", "rute"], "entry": "B_IX_462_e0095", "line": 64, "doppel": null}
+{"id": "B_IX_462_p0159_1", "key": "B_IX_462_p0159", "box": [1563, 3627, 2973, 4017], "arten": ["rute"], "entry": "B_IX_462_e0096", "line": 14, "doppel": null}
+{"id": "B_IX_462_p0161_1", "key": "B_IX_462_p0161", "box": [6317, 7007, 6880, 7357], "arten": ["hand"], "entry": "B_IX_462_e0100", "line": 62, "doppel": null}
+{"id": "B_IX_463_p0005_1", "key": "B_IX_463_p0005", "box": [505, 8205, 1089, 9598], "arten": ["hand", "rute"], "entry": "B_IX_463_e0000", "line": 0, "doppel": null}
+{"id": "B_IX_463_p0007_1", "key": "B_IX_463_p0007", "box": [6015, 9871, 6688, 11316], "arten": ["hand", "rute"], "entry": "B_IX_463_e0005", "line": 106, "doppel": null}
+{"id": "B_IX_463_p0008_1", "key": "B_IX_463_p0008", "box": [5478, 795, 5993, 3115], "arten": ["schwert"], "entry": "B_IX_463_e0006", "line": 2, "doppel": null}
+{"id": "B_IX_463_p0012_1", "key": "B_IX_463_p0012", "box": [5545, 9376, 5967, 10345], "arten": ["rute"], "entry": "B_IX_463_e0010", "line": 81, "doppel": null}
+{"id": "B_IX_463_p0013_1", "key": "B_IX_463_p0013", "box": [5520, 9252, 5920, 10180], "arten": ["rute"], "entry": "B_IX_463_e0010", "line": 75, "doppel": "B_IX_463_p0012_1"}
+{"id": "B_IX_463_p0017_1", "key": "B_IX_463_p0017", "box": [5402, 6869, 5915, 8424], "arten": ["hand", "rute"], "entry": "B_IX_463_e0012", "line": 70, "doppel": null}
+{"id": "B_IX_463_p0018_1", "key": "B_IX_463_p0018", "box": [5259, 579, 5733, 1065], "arten": ["rad"], "entry": "B_IX_463_e0015", "line": 59, "doppel": null}
+{"id": "B_IX_463_p0018_2", "key": "B_IX_463_p0018", "box": [944, 10169, 1270, 10695], "arten": ["hand"], "entry": "B_IX_463_e0012", "line": 1, "doppel": null}
+{"id": "B_IX_463_p0021_1", "key": "B_IX_463_p0021", "box": [7202, 7131, 7800, 7615], "arten": ["rad"], "entry": "B_IX_463_e0016", "line": 60, "doppel": null}
+{"id": "B_IX_463_p0024_1", "key": "B_IX_463_p0024", "box": [5265, 1183, 5958, 2650], "arten": ["rad", "feuer"], "entry": "B_IX_463_e0018", "line": 13, "doppel": null}
+{"id": "B_IX_463_p0029_1", "key": "B_IX_463_p0029", "box": [5408, 456, 5662, 769], "arten": ["andere"], "entry": "B_IX_463_e0018", "line": 48, "doppel": null}
+{"id": "B_IX_463_p0030_1", "key": "B_IX_463_p0030", "box": [4436, 9713, 4707, 10052], "arten": ["andere"], "entry": "B_IX_463_e0018", "line": 36, "doppel": null}
+{"id": "B_IX_463_p0040_1", "key": "B_IX_463_p0040", "box": [5040, 1743, 5496, 3578], "arten": ["schwert"], "entry": "B_IX_463_e0029", "line": 57, "doppel": null}
+{"id": "B_IX_463_p0040_2", "key": "B_IX_463_p0040", "box": [415, 8366, 997, 9095], "arten": ["hand"], "entry": "B_IX_463_e0026", "line": 31, "doppel": null}
+{"id": "B_IX_463_p0040_3", "key": "B_IX_463_p0040", "box": [469, 9426, 938, 10105], "arten": ["hand"], "entry": "B_IX_463_e0027", "line": 35, "doppel": null}
+{"id": "B_IX_463_p0040_4", "key": "B_IX_463_p0040", "box": [331, 10855, 842, 11588], "arten": ["hand"], "entry": "B_IX_463_e0028", "line": 40, "doppel": null}
+{"id": "B_IX_463_p0040_5", "key": "B_IX_463_p0040", "box": [377, 11454, 846, 12384], "arten": ["rute"], "entry": "B_IX_463_e0028", "line": 45, "doppel": null}
+{"id": "B_IX_463_p0041_1", "key": "B_IX_463_p0041", "box": [0, 1645, 835, 5964], "arten": ["schwert"], "entry": "B_IX_463_e0030", "line": 10, "doppel": null}
+{"id": "B_IX_463_p0042_1", "key": "B_IX_463_p0042", "box": [5483, 1064, 5810, 3485], "arten": ["schwert"], "entry": "B_IX_463_e0030", "line": 36, "doppel": null}
+{"id": "B_IX_463_p0049_1", "key": "B_IX_463_p0049", "box": [5242, 955, 5637, 3239], "arten": ["schwert"], "entry": "B_IX_463_e0035", "line": 48, "doppel": null}
+{"id": "B_IX_463_p0050_1", "key": "B_IX_463_p0050", "box": [5453, 898, 5824, 3034], "arten": ["schwert"], "entry": "B_IX_463_e0036", "line": 48, "doppel": "B_IX_463_p0049_1"}
+{"id": "B_IX_463_p0051_1", "key": "B_IX_463_p0051", "box": [5679, 5213, 6069, 5872], "arten": ["hand"], "entry": "B_IX_463_e0037", "line": 52, "doppel": null}
+{"id": "B_IX_463_p0053_1", "key": "B_IX_463_p0053", "box": [394, 4178, 818, 5013], "arten": ["hand"], "entry": "B_IX_463_e0037", "line": 16, "doppel": null}
+{"id": "B_IX_463_p0053_2", "key": "B_IX_463_p0053", "box": [461, 6590, 965, 8142], "arten": ["hand", "rute"], "entry": "B_IX_463_e0037", "line": 0, "doppel": null}
+{"id": "B_IX_463_p0054_1", "key": "B_IX_463_p0054", "box": [791, 7806, 1562, 10139], "arten": ["hand", "rute"], "entry": "B_IX_463_e0040", "line": 23, "doppel": null}
+{"id": "B_IX_463_p0055_1", "key": "B_IX_463_p0055", "box": [4743, 1551, 5460, 4089], "arten": ["schwert"], "entry": "B_IX_463_e0042", "line": 41, "doppel": null}
+{"id": "B_IX_463_p0056_1", "key": "B_IX_463_p0056", "box": [4956, 8408, 5349, 9244], "arten": ["hand"], "entry": "B_IX_463_e0042", "line": 37, "doppel": null}
+{"id": "B_IX_463_p0056_2", "key": "B_IX_463_p0056", "box": [999, 9181, 1872, 12202], "arten": ["schwert"], "entry": "B_IX_463_e0042", "line": 33, "doppel": null}
+{"id": "B_IX_463_p0056_3", "key": "B_IX_463_p0056", "box": [4898, 10384, 5249, 11178], "arten": ["hand"], "entry": "B_IX_463_e0042", "line": 36, "doppel": null}
+{"id": "B_IX_463_p0057_1", "key": "B_IX_463_p0057", "box": [4902, 8445, 5290, 9287], "arten": ["hand"], "entry": "B_IX_463_e0048", "line": 65, "doppel": "B_IX_463_p0056_1"}
+{"id": "B_IX_463_p0057_2", "key": "B_IX_463_p0057", "box": [996, 9287, 1767, 12201], "arten": ["schwert"], "entry": "B_IX_463_e0046", "line": 33, "doppel": "B_IX_463_p0056_2"}
+{"id": "B_IX_463_p0057_3", "key": "B_IX_463_p0057", "box": [4840, 10421, 5185, 11213], "arten": ["hand"], "entry": "B_IX_463_e0046", "line": 36, "doppel": "B_IX_463_p0056_3"}
+{"id": "B_IX_463_p0058_1", "key": "B_IX_463_p0058", "box": [426, 223, 881, 1580], "arten": ["rute"], "entry": "B_IX_463_e0049", "line": 4, "doppel": null}
+{"id": "B_IX_463_p0058_2", "key": "B_IX_463_p0058", "box": [4390, 443, 4750, 1129], "arten": ["hand"], "entry": "B_IX_463_e0049", "line": 2, "doppel": null}
+{"id": "B_IX_463_p0059_1", "key": "B_IX_463_p0059", "box": [414, 219, 868, 1563], "arten": ["rute"], "entry": "B_IX_463_e0051", "line": 5, "doppel": "B_IX_463_p0058_1"}
+{"id": "B_IX_463_p0059_2", "key": "B_IX_463_p0059", "box": [4371, 438, 4735, 1125], "arten": ["hand"], "entry": "B_IX_463_e0051", "line": 2, "doppel": "B_IX_463_p0058_2"}
+{"id": "B_IX_463_p0062_1", "key": "B_IX_463_p0062", "box": [5133, 6145, 5452, 6806], "arten": ["hand"], "entry": "B_IX_463_e0054", "line": 56, "doppel": null}
+{"id": "B_IX_463_p0062_2", "key": "B_IX_463_p0062", "box": [5000, 6871, 5456, 7790], "arten": ["halseisen"], "entry": "B_IX_463_e0054", "line": 60, "doppel": null}
+{"id": "B_IX_463_p0062_3", "key": "B_IX_463_p0062", "box": [5145, 8427, 5504, 9157], "arten": ["hand"], "entry": "B_IX_463_e0055", "line": 64, "doppel": null}
+{"id": "B_IX_463_p0062_4", "key": "B_IX_463_p0062", "box": [5032, 9988, 5496, 10766], "arten": ["hand"], "entry": "B_IX_463_e0056", "line": 72, "doppel": null}
+{"id": "B_IX_463_p0063_1", "key": "B_IX_463_p0063", "box": [4914, 7726, 5851, 11036], "arten": ["schwert", "feuer"], "entry": "B_IX_463_e0057", "line": 66, "doppel": null}
+{"id": "B_IX_463_p0064_1", "key": "B_IX_463_p0064", "box": [5042, 8103, 5827, 10805], "arten": ["schwert", "feuer"], "entry": "B_IX_463_e0058", "line": 74, "doppel": "B_IX_463_p0063_1"}
+{"id": "B_IX_463_p0069_1", "key": "B_IX_463_p0069", "box": [5320, 1441, 6025, 2228], "arten": ["galgen"], "entry": "B_IX_463_e0061", "line": 18, "doppel": null}
+{"id": "B_IX_463_p0069_2", "key": "B_IX_463_p0069", "box": [903, 2129, 1297, 3004], "arten": ["hand"], "entry": "B_IX_463_e0060", "line": 9, "doppel": null}
+{"id": "B_IX_463_p0073_1", "key": "B_IX_463_p0073", "box": [6618, 6970, 7951, 8158], "arten": ["galgen"], "entry": "B_IX_463_e0062", "line": 50, "doppel": null}
+{"id": "B_IX_463_p0073_2", "key": "B_IX_463_p0073", "box": [5277, 9135, 5700, 10108], "arten": ["hand"], "entry": "B_IX_463_e0062", "line": 55, "doppel": null}
+{"id": "B_IX_463_p0075_1", "key": "B_IX_463_p0075", "box": [1022, 150, 1744, 895], "arten": ["rad"], "entry": "B_IX_463_e0064", "line": 0, "doppel": null}
+{"id": "B_IX_463_p0076_1", "key": "B_IX_463_p0076", "box": [1024, 44, 1693, 762], "arten": ["rad"], "entry": "B_IX_463_e0065", "line": 0, "doppel": "B_IX_463_p0075_1"}
+{"id": "B_IX_463_p0077_1", "key": "B_IX_463_p0077", "box": [1014, 67, 1672, 758], "arten": ["rad"], "entry": "B_IX_463_e0066", "line": 0, "doppel": "B_IX_463_p0075_1"}
+{"id": "B_IX_463_p0111_1", "key": "B_IX_463_p0111", "box": [4947, 1511, 5228, 2360], "arten": ["halseisen"], "entry": "B_IX_463_e0097", "line": 44, "doppel": null}
+{"id": "B_IX_463_p0111_2", "key": "B_IX_463_p0111", "box": [337, 7627, 727, 8358], "arten": ["hand"], "entry": "B_IX_463_e0094", "line": 28, "doppel": null}
+{"id": "B_IX_463_p0111_3", "key": "B_IX_463_p0111", "box": [311, 9019, 736, 9934], "arten": ["hand"], "entry": "B_IX_463_e0095", "line": 32, "doppel": null}
+{"id": "B_IX_463_p0111_4", "key": "B_IX_463_p0111", "box": [206, 10569, 989, 12163], "arten": ["rute"], "entry": "B_IX_463_e0096", "line": 37, "doppel": null}
+{"id": "B_IX_463_p0112_1", "key": "B_IX_463_p0112", "box": [4830, 2994, 5291, 4994], "arten": ["hand", "rute"], "entry": "B_IX_463_e0098", "line": 35, "doppel": null}
+{"id": "B_IX_463_p0113_1", "key": "B_IX_463_p0113", "box": [4926, 2958, 5408, 4527], "arten": ["hand", "rute"], "entry": "B_IX_463_e0100", "line": 46, "doppel": "B_IX_463_p0112_1"}
+{"id": "B_IX_463_p0119_1", "key": "B_IX_463_p0119", "box": [2343, 3820, 2537, 4223], "arten": ["hand"], "entry": "B_IX_463_e0106", "line": 0, "doppel": null}
+{"id": "B_IX_463_p0120_1", "key": "B_IX_463_p0120", "box": [219, 6204, 582, 6913], "arten": ["hand"], "entry": "B_IX_463_e0107", "line": 25, "doppel": null}
+{"id": "B_IX_463_p0129_1", "key": "B_IX_463_p0129", "box": [317, 1623, 688, 2336], "arten": ["hand"], "entry": "B_IX_463_e0119", "line": 0, "doppel": null}
+{"id": "B_IX_463_p0130_1", "key": "B_IX_463_p0130", "box": [337, 332, 657, 993], "arten": ["hand"], "entry": "B_IX_463_e0120", "line": 2, "doppel": null}
+{"id": "B_IX_463_p0133_1", "key": "B_IX_463_p0133", "box": [6206, 9426, 7246, 10510], "arten": ["halseisen"], "entry": "B_IX_463_e0123", "line": 81, "doppel": null}
+{"id": "B_IX_463_p0133_2", "key": "B_IX_463_p0133", "box": [330, 9859, 814, 10651], "arten": ["hand"], "entry": "B_IX_463_e0122", "line": 32, "doppel": null}
+{"id": "B_IX_463_p0141_1", "key": "B_IX_463_p0141", "box": [4931, 7757, 5416, 8589], "arten": ["hand"], "entry": "B_IX_463_e0131", "line": 85, "doppel": null}
+{"id": "B_IX_463_p0143_1", "key": "B_IX_463_p0143", "box": [912, 8992, 3368, 10406], "arten": ["hand", "rute"], "entry": "B_IX_463_e0132", "line": 51, "doppel": null}
+{"id": "B_IX_463_p0144_1", "key": "B_IX_463_p0144", "box": [4935, 6038, 5383, 6960], "arten": ["hand"], "entry": "B_IX_463_e0134", "line": 76, "doppel": null}
+{"id": "B_IX_463_p0151_1", "key": "B_IX_463_p0151", "box": [5419, 8116, 5966, 10053], "arten": ["schwert", "feuer"], "entry": "B_IX_463_e0139", "line": 85, "doppel": null}
+{"id": "B_IX_463_p0152_1", "key": "B_IX_463_p0152", "box": [4894, 8124, 5499, 10579], "arten": ["schwert", "feuer"], "entry": "B_IX_463_e0139", "line": 89, "doppel": "B_IX_463_p0151_1"}
+{"id": "B_IX_463_p0167_1", "key": "B_IX_463_p0167", "box": [623, 4952, 2291, 6139], "arten": ["hand", "rute"], "entry": "B_IX_463_e0155", "line": 15, "doppel": null}
+{"id": "B_IX_463_p0168_1", "key": "B_IX_463_p0168", "box": [6540, 5753, 7601, 6721], "arten": ["hand"], "entry": "B_IX_463_e0157", "line": 64, "doppel": null}
+{"id": "B_IX_464_p0037_1", "key": "B_IX_464_p0037", "box": [5730, 4910, 6653, 5850], "arten": ["halseisen"], "entry": "B_IX_464_e0023", "line": 63, "doppel": null}
+{"id": "B_IX_465_p0137_1", "key": "B_IX_465_p0137", "box": [1165, 6730, 1997, 10025], "arten": ["hand", "rute"], "entry": "B_IX_465_e0092", "line": 3, "doppel": null}
+{"id": "B_IX_465_p0155_1", "key": "B_IX_465_p0155", "box": [1289, 21044, 5614, 23982], "arten": ["galgen"], "entry": "B_IX_465_e0097", "line": 33, "doppel": null}
+{"id": "B_IX_465_p0160_1", "key": "B_IX_465_p0160", "box": [4011, 10049, 9846, 13169], "arten": ["galgen"], "entry": "B_IX_465_e0098", "line": 15, "doppel": null}
+{"id": "B_IX_465_p0160_2", "key": "B_IX_465_p0160", "box": [1605, 13720, 2723, 16240], "arten": ["hand", "rute"], "entry": "B_IX_465_e0099", "line": 19, "doppel": null}
+{"id": "B_IX_465_p0160_3", "key": "B_IX_465_p0160", "box": [624, 14522, 1653, 16175], "arten": ["hand"], "entry": "B_IX_465_e0099", "line": 19, "doppel": null}
+{"id": "B_IX_466_p0020_1", "key": "B_IX_466_p0020", "box": [5164, 3973, 5680, 4640], "arten": ["hand"], "entry": "B_IX_466_e0013", "line": 33, "doppel": null}
+{"id": "B_IX_466_p0023_1", "key": "B_IX_466_p0023", "box": [1462, 2244, 2164, 2804], "arten": ["hand"], "entry": "B_IX_466_e0018", "line": 0, "doppel": null}
+{"id": "B_IX_466_p0023_2", "key": "B_IX_466_p0023", "box": [1364, 2924, 2182, 4018], "arten": ["rute"], "entry": "B_IX_466_e0018", "line": 6, "doppel": null}
+{"id": "B_IX_466_p0029_1", "key": "B_IX_466_p0029", "box": [5196, 4293, 5738, 6022], "arten": ["schwert"], "entry": "B_IX_466_e0020", "line": 12, "doppel": null}
+{"id": "B_IX_466_p0031_1", "key": "B_IX_466_p0031", "box": [1289, 2120, 2298, 4004], "arten": ["hand", "rute"], "entry": "B_IX_466_e0021", "line": 0, "doppel": null}
+{"id": "B_IX_466_p0033_1", "key": "B_IX_466_p0033", "box": [5396, 3151, 5587, 3569], "arten": ["hand"], "entry": "B_IX_466_e0022", "line": 51, "doppel": null}
+{"id": "B_IX_466_p0033_2", "key": "B_IX_466_p0033", "box": [5173, 3742, 5400, 4596], "arten": ["rute"], "entry": "B_IX_466_e0022", "line": 54, "doppel": null}
+{"id": "B_IX_466_p0040_1", "key": "B_IX_466_p0040", "box": [5151, 4209, 5582, 5382], "arten": ["rute"], "entry": "B_IX_466_e0031", "line": 55, "doppel": null}
+{"id": "B_IX_466_p0043_1", "key": "B_IX_466_p0043", "box": [1636, 3933, 2311, 5013], "arten": ["rute"], "entry": "B_IX_466_e0032", "line": 3, "doppel": null}
+{"id": "B_IX_466_p0043_2", "key": "B_IX_466_p0043", "box": [1578, 5067, 2089, 5667], "arten": ["hand"], "entry": "B_IX_466_e0032", "line": 3, "doppel": null}
+{"id": "B_IX_466_p0048_1", "key": "B_IX_466_p0048", "box": [5324, 6382, 5676, 7307], "arten": ["rute"], "entry": "B_IX_466_e0033", "line": 74, "doppel": null}
+{"id": "B_IX_466_p0048_2", "key": "B_IX_466_p0048", "box": [5524, 7018, 5836, 7720], "arten": ["hand"], "entry": "B_IX_466_e0033", "line": 76, "doppel": null}
+{"id": "B_IX_466_p0049_1", "key": "B_IX_466_p0049", "box": [1551, 6120, 2267, 7187], "arten": ["rute"], "entry": "B_IX_466_e0035", "line": 18, "doppel": null}
+{"id": "B_IX_466_p0051_1", "key": "B_IX_466_p0051", "box": [1400, 2636, 1844, 3276], "arten": ["hand"], "entry": "B_IX_466_e0039", "line": 2, "doppel": null}
+{"id": "B_IX_466_p0051_2", "key": "B_IX_466_p0051", "box": [1351, 3240, 2187, 4280], "arten": ["rute"], "entry": "B_IX_466_e0039", "line": 3, "doppel": null}
+{"id": "B_IX_466_p0052_1", "key": "B_IX_466_p0052", "box": [1413, 2622, 2040, 3560], "arten": ["spirale"], "entry": "B_IX_466_e0040", "line": 2, "doppel": null}
+{"id": "B_IX_466_p0052_2", "key": "B_IX_466_p0052", "box": [1756, 10196, 2480, 11151], "arten": ["rute"], "entry": "B_IX_466_e0041", "line": 30, "doppel": null}
+{"id": "B_IX_466_p0052_3", "key": "B_IX_466_p0052", "box": [1707, 11013, 2204, 11733], "arten": ["hand"], "entry": "B_IX_466_e0041", "line": 37, "doppel": null}
+{"id": "B_IX_468_p0089_1", "key": "B_IX_468_p0089", "box": [219, 23429, 531, 23892], "arten": ["hand"], "entry": "B_IX_468_e0106", "line": 48, "doppel": null}
+{"id": "B_IX_470_p0054_1", "key": "B_IX_470_p0054", "box": [996, 3556, 1716, 4578], "arten": ["galgen"], "entry": "B_IX_470_e0043", "line": 12, "doppel": null}
+{"id": "B_IX_471_p0007_1", "key": "B_IX_471_p0007", "box": [5480, 1698, 5760, 2720], "arten": ["halseisen", "hand"], "entry": "B_IX_471_e0004", "line": 35, "doppel": null}
+{"id": "B_IX_471_p0013_1", "key": "B_IX_471_p0013", "box": [5667, 1658, 5982, 2258], "arten": ["hand"], "entry": "B_IX_471_e0008", "line": 38, "doppel": null}
+{"id": "B_IX_471_p0023_1", "key": "B_IX_471_p0023", "box": [5360, 7849, 6138, 9653], "arten": ["schwert"], "entry": "B_IX_471_e0010", "line": 61, "doppel": null}
+{"id": "B_IX_471_p0031_1", "key": "B_IX_471_p0031", "box": [5756, 2969, 6458, 3969], "arten": ["rute"], "entry": "B_IX_471_e0012", "line": 47, "doppel": null}
+{"id": "B_IX_471_p0031_2", "key": "B_IX_471_p0031", "box": [5796, 4049, 6031, 4631], "arten": ["hand"], "entry": "B_IX_471_e0012", "line": 52, "doppel": null}
+{"id": "B_IX_471_p0031_3", "key": "B_IX_471_p0031", "box": [5591, 7324, 5898, 7769], "arten": ["hand"], "entry": "B_IX_471_e0013", "line": 60, "doppel": null}
+{"id": "B_IX_471_p0031_4", "key": "B_IX_471_p0031", "box": [1400, 8827, 1996, 11733], "arten": ["schwert"], "entry": "B_IX_471_e0011", "line": 39, "doppel": null}
+{"id": "B_IX_471_p0035_1", "key": "B_IX_471_p0035", "box": [5542, 9724, 5876, 11649], "arten": ["halseisen"], "entry": "B_IX_471_e0017", "line": 59, "doppel": null}
+{"id": "B_IX_471_p0046_1", "key": "B_IX_471_p0046", "box": [5142, 10387, 5373, 10880], "arten": ["hand"], "entry": "B_IX_471_e0020", "line": 35, "doppel": null}
+{"id": "B_IX_471_p0047_1", "key": "B_IX_471_p0047", "box": [1209, 2520, 1658, 4040], "arten": ["hand"], "entry": "B_IX_471_e0021", "line": 8, "doppel": null}
+{"id": "B_IX_471_p0047_2", "key": "B_IX_471_p0047", "box": [1222, 5489, 1747, 6156], "arten": ["hand"], "entry": "B_IX_471_e0021", "line": 1, "doppel": null}
+{"id": "B_IX_471_p0048_1", "key": "B_IX_471_p0048", "box": [5147, 7373, 5516, 7876], "arten": ["hand"], "entry": "B_IX_471_e0025", "line": 54, "doppel": null}
+{"id": "B_IX_471_p0048_2", "key": "B_IX_471_p0048", "box": [5102, 10382, 5396, 10827], "arten": ["hand"], "entry": "B_IX_471_e0026", "line": 65, "doppel": null}
+{"id": "B_IX_471_p0049_1", "key": "B_IX_471_p0049", "box": [1302, 1356, 1884, 2027], "arten": ["hand"], "entry": "B_IX_471_e0026", "line": 0, "doppel": null}
+{"id": "B_IX_471_p0049_2", "key": "B_IX_471_p0049", "box": [5329, 4009, 5791, 5449], "arten": ["hand", "rute"], "entry": "B_IX_471_e0028", "line": 48, "doppel": null}
+{"id": "B_IX_471_p0050_1", "key": "B_IX_471_p0050", "box": [5231, 7027, 5480, 7916], "arten": ["halseisen"], "entry": "B_IX_471_e0033", "line": 50, "doppel": null}
+{"id": "B_IX_471_p0050_2", "key": "B_IX_471_p0050", "box": [5147, 9582, 5480, 10627], "arten": ["rute"], "entry": "B_IX_471_e0034", "line": 56, "doppel": null}
+{"id": "B_IX_471_p0050_3", "key": "B_IX_471_p0050", "box": [1160, 10920, 1711, 11791], "arten": ["hand"], "entry": "B_IX_471_e0030", "line": 32, "doppel": null}
+{"id": "B_IX_471_p0051_1", "key": "B_IX_471_p0051", "box": [1409, 1116, 1831, 1738], "arten": ["hand"], "entry": "B_IX_471_e0034", "line": 0, "doppel": null}
+{"id": "B_IX_471_p0051_2", "key": "B_IX_471_p0051", "box": [1293, 5862, 1649, 6351], "arten": ["hand"], "entry": "B_IX_471_e0035", "line": 13, "doppel": null}
+{"id": "B_IX_471_p0054_1", "key": "B_IX_471_p0054", "box": [5324, 3142, 6142, 4444], "arten": ["hand", "rute"], "entry": "B_IX_471_e0041", "line": 46, "doppel": null}
+{"id": "B_IX_471_p0065_1", "key": "B_IX_471_p0065", "box": [5587, 2876, 5804, 3373], "arten": ["hand"], "entry": "B_IX_471_e0062", "line": 50, "doppel": null}
+{"id": "B_IX_471_p0065_2", "key": "B_IX_471_p0065", "box": [5480, 5489, 5680, 5920], "arten": ["hand"], "entry": "B_IX_471_e0063", "line": 56, "doppel": null}
+{"id": "B_IX_471_p0065_3", "key": "B_IX_471_p0065", "box": [5396, 8000, 5636, 8538], "arten": ["hand"], "entry": "B_IX_471_e0061", "line": 42, "doppel": null}
+{"id": "B_IX_471_p0075_1", "key": "B_IX_471_p0075", "box": [5427, 10062, 5720, 10493], "arten": ["hand"], "entry": "B_IX_471_e0072", "line": 70, "doppel": null}
+{"id": "B_IX_471_p0080_1", "key": "B_IX_471_p0080", "box": [5778, 4404, 6053, 5000], "arten": ["hand"], "entry": "B_IX_471_e0075", "line": 12, "doppel": null}
+{"id": "B_IX_472_p0025_1", "key": "B_IX_472_p0025", "box": [4667, 7333, 5511, 11733], "arten": ["schwert", "feuer"], "entry": "B_IX_472_e0000", "line": 27, "doppel": null}
+{"id": "B_IX_472_p0028_1", "key": "B_IX_472_p0028", "box": [636, 9751, 2093, 12791], "arten": ["schwert", "feuer"], "entry": "B_IX_472_e0001", "line": 31, "doppel": null}
+{"id": "B_IX_472_p0030_1", "key": "B_IX_472_p0030", "box": [4689, 3044, 5164, 5493], "arten": ["schwert"], "entry": "B_IX_472_e0002", "line": 41, "doppel": null}
+{"id": "B_IX_472_p0034_1", "key": "B_IX_472_p0034", "box": [4467, 3182, 4716, 3769], "arten": ["hand"], "entry": "B_IX_472_e0007", "line": 39, "doppel": null}
+{"id": "B_IX_472_p0034_2", "key": "B_IX_472_p0034", "box": [4467, 7676, 4773, 8076], "arten": ["hand"], "entry": "B_IX_472_e0008", "line": 51, "doppel": null}
+{"id": "B_IX_472_p0035_1", "key": "B_IX_472_p0035", "box": [4436, 6867, 4760, 7489], "arten": ["hand"], "entry": "B_IX_472_e0008", "line": 40, "doppel": null}
+{"id": "B_IX_472_p0036_1", "key": "B_IX_472_p0036", "box": [498, 9582, 933, 10071], "arten": ["hand"], "entry": "B_IX_472_e0010", "line": 32, "doppel": null}
+{"id": "B_IX_472_p0049_1", "key": "B_IX_472_p0049", "box": [5133, 3036, 5351, 3418], "arten": ["spirale"], "entry": "B_IX_472_e0023", "line": 39, "doppel": null}
+{"id": "B_IX_472_p0049_2", "key": "B_IX_472_p0049", "box": [5036, 5662, 5684, 6404], "arten": ["hand"], "entry": "B_IX_472_e0024", "line": 44, "doppel": null}
+{"id": "B_IX_472_p0049_3", "key": "B_IX_472_p0049", "box": [5013, 8631, 5280, 9324], "arten": ["spirale"], "entry": "B_IX_472_e0025", "line": 53, "doppel": null}
+{"id": "B_IX_472_p0049_4", "key": "B_IX_472_p0049", "box": [4938, 11058, 5147, 11418], "arten": ["hand"], "entry": "B_IX_472_e0022", "line": 32, "doppel": null}
+{"id": "B_IX_472_p0050_1", "key": "B_IX_472_p0050", "box": [1036, 1796, 1551, 2387], "arten": ["hand"], "entry": "B_IX_472_e0027", "line": 4, "doppel": null}
+{"id": "B_IX_472_p0050_2", "key": "B_IX_472_p0050", "box": [5027, 3000, 5360, 3782], "arten": ["hand"], "entry": "B_IX_472_e0030", "line": 41, "doppel": null}
+{"id": "B_IX_472_p0050_3", "key": "B_IX_472_p0050", "box": [751, 10529, 1156, 11444], "arten": ["spirale"], "entry": "B_IX_472_e0029", "line": 31, "doppel": null}
+{"id": "B_IX_472_p0052_1", "key": "B_IX_472_p0052", "box": [4978, 9436, 5164, 9978], "arten": ["hand"], "entry": "B_IX_472_e0033", "line": 67, "doppel": null}
+{"id": "B_IX_472_p0053_1", "key": "B_IX_472_p0053", "box": [893, 2040, 1520, 4556], "arten": ["schwert"], "entry": "B_IX_472_e0034", "line": 8, "doppel": null}
+{"id": "B_IX_472_p0054_1", "key": "B_IX_472_p0054", "box": [840, 11071, 1342, 11849], "arten": ["hand"], "entry": "B_IX_472_e0036", "line": 30, "doppel": null}
+{"id": "B_IX_472_p0055_1", "key": "B_IX_472_p0055", "box": [5227, 7916, 5498, 8720], "arten": ["hand"], "entry": "B_IX_472_e0038", "line": 57, "doppel": null}
+{"id": "B_IX_472_p0056_1", "key": "B_IX_472_p0056", "box": [5293, 2564, 5520, 3196], "arten": ["hand"], "entry": "B_IX_472_e0039", "line": 40, "doppel": null}
+{"id": "B_IX_472_p0056_2", "key": "B_IX_472_p0056", "box": [5258, 5920, 5609, 6809], "arten": ["rute"], "entry": "B_IX_472_e0039", "line": 48, "doppel": null}
+{"id": "B_IX_472_p0056_3", "key": "B_IX_472_p0056", "box": [5227, 7640, 5569, 9147], "arten": ["halseisen", "hand"], "entry": "B_IX_472_e0039", "line": 51, "doppel": null}
+{"id": "B_IX_472_p0056_4", "key": "B_IX_472_p0056", "box": [5231, 10307, 5564, 11084], "arten": ["brand", "rute"], "entry": "B_IX_472_e0039", "line": 63, "doppel": null}
+{"id": "B_IX_472_p0057_1", "key": "B_IX_472_p0057", "box": [1262, 2716, 2013, 3747], "arten": ["rute"], "entry": "B_IX_472_e0040", "line": 8, "doppel": null}
+{"id": "B_IX_472_p0057_2", "key": "B_IX_472_p0057", "box": [5236, 3502, 5502, 4151], "arten": ["hand"], "entry": "B_IX_472_e0042", "line": 49, "doppel": null}
+{"id": "B_IX_472_p0057_3", "key": "B_IX_472_p0057", "box": [1267, 3893, 1516, 4413], "arten": ["hand"], "entry": "B_IX_472_e0039", "line": 0, "doppel": null}
+{"id": "B_IX_472_p0057_4", "key": "B_IX_472_p0057", "box": [1173, 9489, 1978, 11378], "arten": ["hand", "rute"], "entry": "B_IX_472_e0041", "line": 30, "doppel": null}
+{"id": "B_IX_472_p0058_1", "key": "B_IX_472_p0058", "box": [5342, 2169, 5676, 3129], "arten": ["hand"], "entry": "B_IX_472_e0046", "line": 33, "doppel": null}
+{"id": "B_IX_472_p0058_2", "key": "B_IX_472_p0058", "box": [5302, 5973, 5533, 6556], "arten": ["hand"], "entry": "B_IX_472_e0047", "line": 41, "doppel": null}
+{"id": "B_IX_472_p0058_3", "key": "B_IX_472_p0058", "box": [1262, 9111, 1782, 10009], "arten": ["hand"], "entry": "B_IX_472_e0045", "line": 25, "doppel": null}
+{"id": "B_IX_472_p0061_1", "key": "B_IX_472_p0061", "box": [5200, 2911, 5684, 5084], "arten": ["schwert"], "entry": "B_IX_472_e0051", "line": 49, "doppel": null}
+{"id": "B_IX_472_p0065_1", "key": "B_IX_472_p0065", "box": [5191, 9404, 5422, 9951], "arten": ["hand"], "entry": "B_IX_472_e0052", "line": 52, "doppel": null}
+{"id": "B_IX_472_p0066_1", "key": "B_IX_472_p0066", "box": [1258, 2293, 1716, 2898], "arten": ["spirale"], "entry": "B_IX_472_e0053", "line": 6, "doppel": null}
+{"id": "B_IX_472_p0066_2", "key": "B_IX_472_p0066", "box": [5067, 3742, 5751, 4947], "arten": ["spirale"], "entry": "B_IX_472_e0056", "line": 44, "doppel": null}
+{"id": "B_IX_472_p0066_3", "key": "B_IX_472_p0066", "box": [1080, 5871, 1533, 6511], "arten": ["hand"], "entry": "B_IX_472_e0054", "line": 16, "doppel": null}
+{"id": "B_IX_472_p0067_1", "key": "B_IX_472_p0067", "box": [5191, 8533, 5400, 9204], "arten": ["hand"], "entry": "B_IX_472_e0057", "line": 57, "doppel": null}
+{"id": "B_IX_472_p0072_1", "key": "B_IX_472_p0072", "box": [5364, 9204, 5720, 9938], "arten": ["hand"], "entry": "B_IX_472_e0063", "line": 54, "doppel": null}
+{"id": "B_IX_472_p0074_1", "key": "B_IX_472_p0074", "box": [5320, 3409, 5862, 5791], "arten": ["schwert"], "entry": "B_IX_472_e0064", "line": 42, "doppel": null}
+{"id": "B_IX_472_p0076_1", "key": "B_IX_472_p0076", "box": [1129, 6987, 2000, 11151], "arten": ["schwert", "feuer"], "entry": "B_IX_472_e0065", "line": 30, "doppel": null}
+{"id": "B_IX_472_p0078_1", "key": "B_IX_472_p0078", "box": [1596, 4307, 2040, 5084], "arten": ["spirale"], "entry": "B_IX_472_e0067", "line": 10, "doppel": null}
+{"id": "B_IX_472_p0078_2", "key": "B_IX_472_p0078", "box": [1240, 9391, 1796, 10133], "arten": ["hand"], "entry": "B_IX_472_e0068", "line": 25, "doppel": null}
+{"id": "B_IX_472_p0079_1", "key": "B_IX_472_p0079", "box": [5453, 3293, 5729, 3760], "arten": ["hand"], "entry": "B_IX_472_e0072", "line": 31, "doppel": null}
+{"id": "B_IX_472_p0079_2", "key": "B_IX_472_p0079", "box": [1111, 9356, 1658, 10902], "arten": ["hand"], "entry": "B_IX_472_e0071", "line": 23, "doppel": null}
+{"id": "B_IX_472_p0083_1", "key": "B_IX_472_p0083", "box": [5604, 3933, 5964, 4627], "arten": ["hand"], "entry": "B_IX_472_e0075", "line": 46, "doppel": null}
+{"id": "B_IX_472_p0083_2", "key": "B_IX_472_p0083", "box": [5618, 9280, 5960, 9818], "arten": ["hand"], "entry": "B_IX_472_e0075", "line": 57, "doppel": null}
+{"id": "B_IX_472_p0084_1", "key": "B_IX_472_p0084", "box": [5502, 3471, 5902, 4231], "arten": ["hand"], "entry": "B_IX_472_e0077", "line": 41, "doppel": null}
+{"id": "B_IX_472_p0086_1", "key": "B_IX_472_p0086", "box": [1480, 1604, 1956, 2404], "arten": ["hand"], "entry": "B_IX_472_e0082", "line": 3, "doppel": null}
+{"id": "B_IX_472_p0086_2", "key": "B_IX_472_p0086", "box": [5511, 3058, 5893, 3889], "arten": ["hand"], "entry": "B_IX_472_e0085", "line": 36, "doppel": null}
+{"id": "B_IX_472_p0086_3", "key": "B_IX_472_p0086", "box": [1373, 4960, 1916, 5876], "arten": ["spirale"], "entry": "B_IX_472_e0083", "line": 12, "doppel": null}
+{"id": "B_IX_472_p0086_4", "key": "B_IX_472_p0086", "box": [5480, 5858, 5867, 6573], "arten": ["hand"], "entry": "B_IX_472_e0086", "line": 44, "doppel": null}
+{"id": "B_IX_472_p0086_5", "key": "B_IX_472_p0086", "box": [5458, 7582, 5764, 8236], "arten": ["hand"], "entry": "B_IX_472_e0084", "line": 28, "doppel": null}
+{"id": "B_IX_472_p0086_6", "key": "B_IX_472_p0086", "box": [1373, 9084, 1996, 10044], "arten": ["spirale"], "entry": "B_IX_472_e0084", "line": 25, "doppel": null}
+{"id": "B_IX_472_p0087_1", "key": "B_IX_472_p0087", "box": [1480, 3676, 2058, 4622], "arten": ["spirale"], "entry": "B_IX_472_e0088", "line": 13, "doppel": null}
+{"id": "B_IX_472_p0087_2", "key": "B_IX_472_p0087", "box": [1320, 10258, 2111, 11307], "arten": ["hand"], "entry": "B_IX_472_e0089", "line": 33, "doppel": null}
+{"id": "B_IX_472_p0088_1", "key": "B_IX_472_p0088", "box": [1276, 1267, 2364, 6347], "arten": ["schwert", "feuer"], "entry": "B_IX_472_e0090", "line": 3, "doppel": null}
+{"id": "B_IX_472_p0090_1", "key": "B_IX_472_p0090", "box": [5533, 6036, 5818, 6418], "arten": ["hand"], "entry": "B_IX_472_e0092", "line": 57, "doppel": null}
+{"id": "B_IX_472_p0093_1", "key": "B_IX_472_p0093", "box": [1369, 9418, 1867, 10329], "arten": ["spirale"], "entry": "B_IX_472_e0094", "line": 24, "doppel": null}
+{"id": "B_IX_472_p0096_1", "key": "B_IX_472_p0096", "box": [1644, 3262, 2738, 5013], "arten": ["spirale"], "entry": "B_IX_472_e0097", "line": 8, "doppel": null}
+{"id": "B_IX_472_p0100_1", "key": "B_IX_472_p0100", "box": [1582, 307, 2249, 4222], "arten": ["schwert"], "entry": "B_IX_472_e0099", "line": 3, "doppel": null}
+{"id": "B_IX_472_p0102_1", "key": "B_IX_472_p0102", "box": [5644, 3929, 6076, 4702], "arten": ["hand"], "entry": "B_IX_472_e0102", "line": 44, "doppel": null}
+{"id": "B_IX_472_p0102_2", "key": "B_IX_472_p0102", "box": [5578, 8004, 5960, 8636], "arten": ["hand"], "entry": "B_IX_472_e0103", "line": 52, "doppel": null}
+{"id": "B_IX_472_p0102_3", "key": "B_IX_472_p0102", "box": [1631, 9693, 2240, 10436], "arten": ["hand"], "entry": "B_IX_472_e0101", "line": 30, "doppel": null}
+{"id": "B_IX_474_p0082_1", "key": "B_IX_474_p0082", "box": [5333, 2622, 5911, 5467], "arten": ["schwert", "galgen"], "entry": "B_IX_474_e0110", "line": 64, "doppel": null}
+{"id": "B_IX_474_p0087_1", "key": "B_IX_474_p0087", "box": [5324, 6276, 5649, 7480], "arten": ["schwert"], "entry": "B_IX_474_e0112", "line": 73, "doppel": null}
+{"id": "B_IX_474_p0087_2", "key": "B_IX_474_p0087", "box": [5387, 7382, 5831, 8396], "arten": ["galgen"], "entry": "B_IX_474_e0112", "line": 76, "doppel": null}
+{"id": "B_IX_474_p0088_1", "key": "B_IX_474_p0088", "box": [5200, 4000, 5911, 5467], "arten": ["galgen"], "entry": "B_IX_474_e0113", "line": 51, "doppel": null}
+{"id": "B_IX_474_p0093_1", "key": "B_IX_474_p0093", "box": [1449, 8342, 2391, 12596], "arten": ["schwert", "galgen"], "entry": "B_IX_474_e0115", "line": 26, "doppel": null}
+{"id": "B_IX_474_p0095_1", "key": "B_IX_474_p0095", "box": [5582, 2547, 6124, 3933], "arten": ["schwert"], "entry": "B_IX_474_e0116", "line": 47, "doppel": null}
+{"id": "B_IX_474_p0095_2", "key": "B_IX_474_p0095", "box": [5356, 4213, 5991, 5324], "arten": ["galgen"], "entry": "B_IX_474_e0116", "line": 51, "doppel": null}
+{"id": "B_IX_474_p0098_1", "key": "B_IX_474_p0098", "box": [5764, 6929, 6160, 8138], "arten": ["schwert"], "entry": "B_IX_474_e0118", "line": 72, "doppel": null}
+{"id": "B_IX_474_p0098_2", "key": "B_IX_474_p0098", "box": [5542, 8276, 6138, 9556], "arten": ["galgen"], "entry": "B_IX_474_e0118", "line": 75, "doppel": null}
+{"id": "B_IX_475_p0013_1", "key": "B_IX_475_p0013", "box": [520, 2564, 1067, 3724], "arten": ["rute"], "entry": "B_IX_475_e0017", "line": 7, "doppel": null}
+{"id": "B_IX_475_p0021_1", "key": "B_IX_475_p0021", "box": [5200, 6716, 5676, 7978], "arten": ["schwert"], "entry": "B_IX_475_e0027", "line": 64, "doppel": null}
+{"id": "B_IX_475_p0021_2", "key": "B_IX_475_p0021", "box": [5000, 8111, 5404, 9307], "arten": ["galgen"], "entry": "B_IX_475_e0027", "line": 74, "doppel": null}
+{"id": "B_IX_475_p0031_1", "key": "B_IX_475_p0031", "box": [5111, 3244, 5733, 5911], "arten": ["schwert", "galgen"], "entry": "B_IX_475_e0037", "line": 38, "doppel": null}
+{"id": "B_IX_476_p0007_1", "key": "B_IX_476_p0007", "box": [5267, 4111, 5773, 5631], "arten": ["schwert"], "entry": "B_IX_476_e0003", "line": 60, "doppel": null}
+{"id": "B_IX_476_p0013_1", "key": "B_IX_476_p0013", "box": [1027, 4413, 1662, 5169], "arten": ["hand"], "entry": "B_IX_476_e0008", "line": 9, "doppel": null}
+{"id": "B_IX_476_p0016_1", "key": "B_IX_476_p0016", "box": [1062, 4902, 1511, 5973], "arten": ["schwert"], "entry": "B_IX_476_e0010", "line": 12, "doppel": null}
+{"id": "B_IX_476_p0016_2", "key": "B_IX_476_p0016", "box": [1120, 5867, 1813, 7062], "arten": ["galgen"], "entry": "B_IX_476_e0010", "line": 22, "doppel": null}
+{"id": "B_IX_476_p0023_1", "key": "B_IX_476_p0023", "box": [5173, 3578, 5747, 4982], "arten": ["schwert"], "entry": "B_IX_476_e0011", "line": 68, "doppel": null}
+{"id": "B_IX_476_p0023_2", "key": "B_IX_476_p0023", "box": [5307, 5004, 5747, 6102], "arten": ["galgen"], "entry": "B_IX_476_e0011", "line": 75, "doppel": null}
+{"id": "B_IX_476_p0025_1", "key": "B_IX_476_p0025", "box": [4996, 4173, 5653, 5071], "arten": ["hand"], "entry": "B_IX_476_e0012", "line": 70, "doppel": null}
+{"id": "B_IX_476_p0026_1", "key": "B_IX_476_p0026", "box": [1080, 3600, 1738, 4427], "arten": ["hand"], "entry": "B_IX_476_e0012", "line": 1, "doppel": null}
+{"id": "B_IX_476_p0028_1", "key": "B_IX_476_p0028", "box": [1142, 3702, 1889, 5200], "arten": ["galgen"], "entry": "B_IX_476_e0015", "line": 6, "doppel": null}
+{"id": "B_IX_476_p0051_1", "key": "B_IX_476_p0051", "box": [4844, 6840, 5373, 7702], "arten": ["hand"], "entry": "B_IX_476_e0033", "line": 53, "doppel": null}
+{"id": "B_IX_476_p0052_1", "key": "B_IX_476_p0052", "box": [4769, 3769, 5480, 4800], "arten": ["hand"], "entry": "B_IX_476_e0035", "line": 35, "doppel": null}
+{"id": "B_IX_476_p0055_1", "key": "B_IX_476_p0055", "box": [4827, 7378, 5942, 8524], "arten": ["hand"], "entry": "B_IX_476_e0043", "line": 71, "doppel": null}
+{"id": "B_IX_476_p0067_1", "key": "B_IX_476_p0067", "box": [924, 3729, 1591, 5222], "arten": ["galgen"], "entry": "B_IX_476_e0058", "line": 11, "doppel": null}
+{"id": "B_IX_476_p0076_1", "key": "B_IX_476_p0076", "box": [4573, 8676, 5453, 9800], "arten": ["galgen"], "entry": "B_IX_476_e0070", "line": 74, "doppel": null}
+{"id": "B_IX_476_p0099_1", "key": "B_IX_476_p0099", "box": [1436, 4227, 1920, 5573], "arten": ["schwert"], "entry": "B_IX_476_e0106", "line": 10, "doppel": null}
+{"id": "B_IX_476_p0100_1", "key": "B_IX_476_p0100", "box": [5093, 7582, 5662, 8498], "arten": ["hand"], "entry": "B_IX_476_e0109", "line": 65, "doppel": null}
+{"id": "B_IX_476_p0102_1", "key": "B_IX_476_p0102", "box": [1307, 6418, 1613, 6996], "arten": ["hand"], "entry": "B_IX_476_e0111", "line": 25, "doppel": null}
+{"id": "B_IX_476_p0102_2", "key": "B_IX_476_p0102", "box": [1307, 7933, 1649, 8449], "arten": ["hand"], "entry": "B_IX_476_e0112", "line": 33, "doppel": null}
+{"id": "B_IX_476_p0102_3", "key": "B_IX_476_p0102", "box": [1329, 8889, 1689, 9387], "arten": ["hand"], "entry": "B_IX_476_e0109", "line": 3, "doppel": null}
+{"id": "B_IX_476_p0103_1", "key": "B_IX_476_p0103", "box": [5231, 3276, 5520, 4369], "arten": ["rute"], "entry": "B_IX_476_e0117", "line": 42, "doppel": null}
+{"id": "B_IX_476_p0108_1", "key": "B_IX_476_p0108", "box": [1276, 7396, 1533, 8373], "arten": ["rute"], "entry": "B_IX_476_e0119", "line": 21, "doppel": null}
+{"id": "B_IX_476_p0108_2", "key": "B_IX_476_p0108", "box": [1258, 8427, 1524, 9000], "arten": ["hand"], "entry": "B_IX_476_e0119", "line": 21, "doppel": null}
+{"id": "B_IX_476_p0110_1", "key": "B_IX_476_p0110", "box": [5084, 3084, 5542, 4182], "arten": ["rute"], "entry": "B_IX_476_e0123", "line": 38, "doppel": null}
+{"id": "B_IX_476_p0110_2", "key": "B_IX_476_p0110", "box": [5173, 4218, 5507, 4884], "arten": ["hand"], "entry": "B_IX_476_e0124", "line": 49, "doppel": null}
+{"id": "B_IX_476_p0110_3", "key": "B_IX_476_p0110", "box": [1302, 7058, 1613, 7631], "arten": ["hand"], "entry": "B_IX_476_e0120", "line": 1, "doppel": null}
+{"id": "B_IX_476_p0110_4", "key": "B_IX_476_p0110", "box": [1267, 9049, 1631, 9711], "arten": ["hand"], "entry": "B_IX_476_e0123", "line": 31, "doppel": null}
+{"id": "B_IX_476_p0118_1", "key": "B_IX_476_p0118", "box": [1284, 3436, 1564, 4547], "arten": ["rute"], "entry": "B_IX_476_e0137", "line": 9, "doppel": null}
+{"id": "B_IX_476_p0118_2", "key": "B_IX_476_p0118", "box": [1209, 4600, 1564, 5351], "arten": ["hand"], "entry": "B_IX_476_e0137", "line": 9, "doppel": null}
+{"id": "B_IX_476_p0123_1", "key": "B_IX_476_p0123", "box": [1089, 8169, 1591, 9111], "arten": ["hand"], "entry": "B_IX_476_e0143", "line": 1, "doppel": null}
+{"id": "B_IX_476_p0124_1", "key": "B_IX_476_p0124", "box": [5044, 3044, 5547, 4813], "arten": ["rute"], "entry": "B_IX_476_e0147", "line": 35, "doppel": null}
+{"id": "B_IX_476_p0124_2", "key": "B_IX_476_p0124", "box": [5067, 4720, 5462, 5631], "arten": ["hand"], "entry": "B_IX_476_e0147", "line": 43, "doppel": null}
+{"id": "B_IX_476_p0126_1", "key": "B_IX_476_p0126", "box": [4898, 3729, 5382, 4827], "arten": ["rute"], "entry": "B_IX_476_e0149", "line": 26, "doppel": null}
+{"id": "B_IX_476_p0126_2", "key": "B_IX_476_p0126", "box": [5040, 4773, 5453, 5809], "arten": ["hand"], "entry": "B_IX_476_e0150", "line": 39, "doppel": null}
+{"id": "B_IX_476_p0130_1", "key": "B_IX_476_p0130", "box": [5018, 3782, 5320, 5080], "arten": ["schwert"], "entry": "B_IX_476_e0154", "line": 62, "doppel": null}
+{"id": "B_IX_477_p0004_1", "key": "B_IX_477_p0004", "box": [5156, 2662, 6071, 4822], "arten": ["schwert"], "entry": "B_IX_477_e0003", "line": 43, "doppel": null}
+{"id": "B_IX_477_p0009_1", "key": "B_IX_477_p0009", "box": [2098, 4333, 2458, 5369], "arten": ["rute"], "entry": "B_IX_477_e0007", "line": 15, "doppel": null}
+{"id": "B_IX_477_p0009_2", "key": "B_IX_477_p0009", "box": [1742, 4373, 2027, 4898], "arten": ["hand"], "entry": "B_IX_477_e0007", "line": 8, "doppel": null}
+{"id": "B_IX_477_p0012_1", "key": "B_IX_477_p0012", "box": [5289, 3200, 6000, 4667], "arten": ["galgen", "andere"], "entry": "B_IX_477_e0011", "line": 42, "doppel": null}
+{"id": "B_IX_477_p0024_1", "key": "B_IX_477_p0024", "box": [5067, 4329, 5924, 6782], "arten": ["schwert"], "entry": "B_IX_477_e0014", "line": 0, "doppel": null}
+{"id": "B_IX_477_p0026_1", "key": "B_IX_477_p0026", "box": [5018, 4938, 5587, 6760], "arten": ["schwert"], "entry": "B_IX_477_e0016", "line": 42, "doppel": null}
+{"id": "B_IX_477_p0027_1", "key": "B_IX_477_p0027", "box": [5178, 9431, 5858, 9969], "arten": ["spirale"], "entry": "B_IX_477_e0017", "line": 91, "doppel": null}
+{"id": "B_IX_477_p0030_1", "key": "B_IX_477_p0030", "box": [1582, 4502, 2249, 5133], "arten": ["spirale"], "entry": "B_IX_477_e0018", "line": 7, "doppel": null}
+{"id": "B_IX_477_p0035_1", "key": "B_IX_477_p0035", "box": [5049, 4600, 5382, 5204], "arten": ["hand"], "entry": "B_IX_477_e0020", "line": 48, "doppel": null}
+{"id": "B_IX_477_p0051_1", "key": "B_IX_477_p0051", "box": [1742, 5933, 2067, 7582], "arten": ["schwert"], "entry": "B_IX_477_e0026", "line": 16, "doppel": null}
+{"id": "B_IX_478_p0003_1", "key": "B_IX_478_p0003", "box": [1293, 7911, 1889, 8964], "arten": ["hand"], "entry": "B_IX_478_e0001", "line": 8, "doppel": null}
+{"id": "B_IX_478_p0016_1", "key": "B_IX_478_p0016", "box": [5298, 9276, 6382, 10267], "arten": ["pranger"], "entry": "B_IX_478_e0012", "line": 100, "doppel": null}
+{"id": "B_IX_478_p0017_1", "key": "B_IX_478_p0017", "box": [5227, 2342, 6596, 5502], "arten": ["schwert"], "entry": "B_IX_478_e0012", "line": 1, "doppel": null}
+{"id": "B_IX_478_p0017_2", "key": "B_IX_478_p0017", "box": [1293, 3418, 1836, 4102], "arten": ["spirale"], "entry": "B_IX_478_e0012", "line": 52, "doppel": null}
+{"id": "B_IX_478_p0017_3", "key": "B_IX_478_p0017", "box": [1449, 4907, 1689, 5618], "arten": ["rute"], "entry": "B_IX_478_e0013", "line": 61, "doppel": null}
+{"id": "B_IX_478_p0017_4", "key": "B_IX_478_p0017", "box": [1338, 9862, 1916, 10524], "arten": ["spirale"], "entry": "B_IX_478_e0014", "line": 86, "doppel": null}
+{"id": "B_IX_478_p0023_1", "key": "B_IX_478_p0023", "box": [5658, 2604, 6169, 3436], "arten": ["hand"], "entry": "B_IX_478_e0017", "line": 49, "doppel": null}
+{"id": "B_IX_478_p0023_2", "key": "B_IX_478_p0023", "box": [5733, 3636, 6098, 4844], "arten": ["rute"], "entry": "B_IX_478_e0017", "line": 54, "doppel": null}
+{"id": "B_IX_478_p0030_1", "key": "B_IX_478_p0030", "box": [1724, 2227, 2169, 3862], "arten": ["hand", "rute", "brand"], "entry": "B_IX_478_e0024", "line": 0, "doppel": null}
+{"id": "B_IX_478_p0030_2", "key": "B_IX_478_p0030", "box": [5644, 3307, 6058, 4027], "arten": ["hand"], "entry": "B_IX_478_e0028", "line": 41, "doppel": null}
+{"id": "B_IX_478_p0030_3", "key": "B_IX_478_p0030", "box": [5467, 6036, 5831, 6582], "arten": ["hand"], "entry": "B_IX_478_e0029", "line": 50, "doppel": null}
+{"id": "B_IX_478_p0030_4", "key": "B_IX_478_p0030", "box": [1467, 7267, 2036, 7942], "arten": ["hand"], "entry": "B_IX_478_e0026", "line": 18, "doppel": null}
+{"id": "B_IX_478_p0030_5", "key": "B_IX_478_p0030", "box": [5449, 9169, 5827, 9693], "arten": ["hand"], "entry": "B_IX_478_e0030", "line": 60, "doppel": null}
+{"id": "B_IX_478_p0031_1", "key": "B_IX_478_p0031", "box": [1609, 2022, 2178, 3182], "arten": ["hand"], "entry": "B_IX_478_e0031", "line": 7, "doppel": null}
+{"id": "B_IX_478_p0032_1", "key": "B_IX_478_p0032", "box": [1658, 6564, 2196, 7627], "arten": ["hand"], "entry": "B_IX_478_e0034", "line": 32, "doppel": null}
+{"id": "B_IX_478_p0032_2", "key": "B_IX_478_p0032", "box": [5738, 10413, 6218, 11431], "arten": ["hand"], "entry": "B_IX_478_e0036", "line": 98, "doppel": null}
+{"id": "B_IX_478_p0033_1", "key": "B_IX_478_p0033", "box": [1338, 907, 3400, 3151], "arten": ["pranger"], "entry": "B_IX_478_e0037", "line": 1, "doppel": null}
+{"id": "B_IX_478_p0033_2", "key": "B_IX_478_p0033", "box": [5587, 2800, 6120, 3849], "arten": ["hand"], "entry": "B_IX_478_e0039", "line": 49, "doppel": null}
+{"id": "B_IX_478_p0033_3", "key": "B_IX_478_p0033", "box": [5493, 5040, 6076, 5791], "arten": ["spirale"], "entry": "B_IX_478_e0039", "line": 58, "doppel": null}
+{"id": "B_IX_478_p0033_4", "key": "B_IX_478_p0033", "box": [1542, 5120, 2049, 6218], "arten": ["hand"], "entry": "B_IX_478_e0038", "line": 22, "doppel": null}
+{"id": "B_IX_478_p0034_1", "key": "B_IX_478_p0034", "box": [1787, 7627, 2889, 8911], "arten": ["hand"], "entry": "B_IX_478_e0040", "line": 28, "doppel": null}
+{"id": "B_IX_478_p0042_1", "key": "B_IX_478_p0042", "box": [5471, 1947, 6009, 2733], "arten": ["spirale"], "entry": "B_IX_478_e0053", "line": 41, "doppel": null}
+{"id": "B_IX_478_p0042_2", "key": "B_IX_478_p0042", "box": [5449, 9742, 6062, 10844], "arten": ["hand"], "entry": "B_IX_478_e0055", "line": 88, "doppel": null}
+{"id": "B_IX_478_p0043_1", "key": "B_IX_478_p0043", "box": [1356, 1831, 2138, 3987], "arten": ["schwert"], "entry": "B_IX_478_e0056", "line": 3, "doppel": null}
+{"id": "B_IX_478_p0044_1", "key": "B_IX_478_p0044", "box": [5520, 5982, 6093, 7933], "arten": ["hand", "rute", "brand"], "entry": "B_IX_478_e0058", "line": 78, "doppel": null}
+{"id": "B_IX_478_p0061_1", "key": "B_IX_478_p0061", "box": [1738, 3138, 2311, 4311], "arten": ["hand"], "entry": "B_IX_478_e0075", "line": 9, "doppel": null}
+{"id": "B_IX_478_p0061_2", "key": "B_IX_478_p0061", "box": [5724, 3400, 6293, 4449], "arten": ["hand"], "entry": "B_IX_478_e0076", "line": 45, "doppel": null}
+{"id": "B_IX_478_p0061_3", "key": "B_IX_478_p0061", "box": [5804, 4462, 6209, 5378], "arten": ["rute"], "entry": "B_IX_478_e0076", "line": 51, "doppel": null}
+{"id": "B_IX_478_p0061_4", "key": "B_IX_478_p0061", "box": [5360, 9533, 5991, 10720], "arten": ["hand"], "entry": "B_IX_478_e0077", "line": 69, "doppel": null}
+{"id": "B_IX_478_p0064_1", "key": "B_IX_478_p0064", "box": [5427, 3756, 6200, 6124], "arten": ["schwert"], "entry": "B_IX_478_e0079", "line": 66, "doppel": null}
+{"id": "B_IX_478_p0088_1", "key": "B_IX_478_p0088", "box": [1258, 5796, 1662, 6396], "arten": ["hand"], "entry": "B_IX_478_e0102", "line": 50, "doppel": null}
+{"id": "B_IX_479_p0006_1", "key": "B_IX_479_p0006", "box": [902, 9827, 1564, 11658], "arten": ["schwert"], "entry": "B_IX_479_e0002", "line": 32, "doppel": null}
+{"id": "B_IX_479_p0010_1", "key": "B_IX_479_p0010", "box": [1267, 4676, 1751, 5600], "arten": ["hand"], "entry": "B_IX_479_e0004", "line": 10, "doppel": null}
+{"id": "B_IX_479_p0010_2", "key": "B_IX_479_p0010", "box": [1151, 5836, 1813, 6618], "arten": ["spirale"], "entry": "B_IX_479_e0004", "line": 17, "doppel": null}
+{"id": "B_IX_479_p0010_3", "key": "B_IX_479_p0010", "box": [5369, 6267, 5787, 7244], "arten": ["hand"], "entry": "B_IX_479_e0005", "line": 34, "doppel": null}
+{"id": "B_IX_479_p0010_4", "key": "B_IX_479_p0010", "box": [5249, 8196, 5849, 8893], "arten": ["hand"], "entry": "B_IX_479_e0007", "line": 61, "doppel": null}
+{"id": "B_IX_479_p0010_5", "key": "B_IX_479_p0010", "box": [1169, 8542, 2151, 10018], "arten": ["hand"], "entry": "B_IX_479_e0005", "line": 29, "doppel": null}
+{"id": "B_IX_479_p0011_1", "key": "B_IX_479_p0011", "box": [1280, 4600, 1796, 5631], "arten": ["hand"], "entry": "B_IX_479_e0007", "line": 2, "doppel": null}
+{"id": "B_IX_479_p0011_2", "key": "B_IX_479_p0011", "box": [1213, 5480, 1929, 6418], "arten": ["rute", "brand"], "entry": "B_IX_479_e0007", "line": 4, "doppel": null}
+{"id": "B_IX_479_p0019_1", "key": "B_IX_479_p0019", "box": [1324, 7627, 1813, 8382], "arten": ["hand"], "entry": "B_IX_479_e0013", "line": 34, "doppel": null}
+{"id": "B_IX_479_p0026_1", "key": "B_IX_479_p0026", "box": [1227, 1511, 1969, 4276], "arten": ["schwert", "rad"], "entry": "B_IX_479_e0015", "line": 7, "doppel": null}
+{"id": "B_IX_479_p0028_1", "key": "B_IX_479_p0028", "box": [1231, 2436, 1813, 3858], "arten": ["halseisen", "pranger"], "entry": "B_IX_479_e0015", "line": 7, "doppel": null}
+{"id": "B_IX_479_p0028_2", "key": "B_IX_479_p0028", "box": [1533, 7356, 2231, 8631], "arten": ["halseisen"], "entry": "B_IX_479_e0015", "line": 28, "doppel": null}
+{"id": "B_IX_482_p0003_1", "key": "B_IX_482_p0003", "box": [4849, 6422, 5138, 6916], "arten": ["hand"], "entry": "B_IX_482_e0000", "line": 16, "doppel": null}
+{"id": "B_IX_482_p0004_1", "key": "B_IX_482_p0004", "box": [4849, 7382, 5596, 8507], "arten": ["spirale"], "entry": "B_IX_482_e0001", "line": 91, "doppel": null}
+{"id": "B_IX_482_p0007_1", "key": "B_IX_482_p0007", "box": [4876, 6200, 5164, 6756], "arten": ["hand"], "entry": "B_IX_482_e0003", "line": 70, "doppel": null}
+{"id": "B_IX_482_p0007_2", "key": "B_IX_482_p0007", "box": [4809, 8947, 5267, 9747], "arten": ["hand"], "entry": "B_IX_482_e0004", "line": 79, "doppel": null}
+{"id": "B_IX_482_p0008_1", "key": "B_IX_482_p0008", "box": [4831, 5324, 5693, 7529], "arten": ["schwert"], "entry": "B_IX_482_e0005", "line": 61, "doppel": null}
+{"id": "B_IX_482_p0011_1", "key": "B_IX_482_p0011", "box": [4791, 7973, 5436, 10227], "arten": ["schwert"], "entry": "B_IX_482_e0006", "line": 59, "doppel": null}
+{"id": "B_IX_482_p0016_1", "key": "B_IX_482_p0016", "box": [1093, 3196, 1622, 4049], "arten": ["hand"], "entry": "B_IX_482_e0008", "line": 3, "doppel": null}
+{"id": "B_IX_482_p0016_2", "key": "B_IX_482_p0016", "box": [4693, 7693, 5738, 9889], "arten": ["schwert"], "entry": "B_IX_482_e0008", "line": 64, "doppel": null}
+{"id": "B_IX_482_p0019_1", "key": "B_IX_482_p0019", "box": [4938, 3022, 5378, 4031], "arten": ["halseisen"], "entry": "B_IX_482_e0010", "line": 31, "doppel": null}
+{"id": "B_IX_482_p0019_2", "key": "B_IX_482_p0019", "box": [933, 6969, 1489, 7862], "arten": ["hand"], "entry": "B_IX_482_e0009", "line": 14, "doppel": null}
+{"id": "B_IX_482_p0019_3", "key": "B_IX_482_p0019", "box": [4876, 7582, 5280, 8222], "arten": ["hand"], "entry": "B_IX_482_e0011", "line": 48, "doppel": null}
+{"id": "B_IX_482_p0020_1", "key": "B_IX_482_p0020", "box": [1147, 2916, 1582, 3484], "arten": ["spirale"], "entry": "B_IX_482_e0012", "line": 9, "doppel": null}
+{"id": "B_IX_482_p0024_1", "key": "B_IX_482_p0024", "box": [4831, 7587, 5342, 8969], "arten": ["hand", "rute"], "entry": "B_IX_482_e0018", "line": 79, "doppel": null}
+{"id": "B_IX_482_p0025_1", "key": "B_IX_482_p0025", "box": [4858, 1618, 5316, 2493], "arten": ["hand"], "entry": "B_IX_482_e0019", "line": 46, "doppel": null}
+{"id": "B_IX_482_p0025_2", "key": "B_IX_482_p0025", "box": [4978, 2804, 5249, 3693], "arten": ["rute"], "entry": "B_IX_482_e0019", "line": 54, "doppel": null}
+{"id": "B_IX_482_p0026_1", "key": "B_IX_482_p0026", "box": [4942, 1716, 5418, 2427], "arten": ["hand"], "entry": "B_IX_482_e0020", "line": 44, "doppel": null}
+{"id": "B_IX_482_p0027_1", "key": "B_IX_482_p0027", "box": [4982, 4076, 5364, 4956], "arten": ["hand"], "entry": "B_IX_482_e0021", "line": 56, "doppel": null}
+{"id": "B_IX_482_p0027_2", "key": "B_IX_482_p0027", "box": [4916, 7293, 5333, 8040], "arten": ["hand"], "entry": "B_IX_482_e0022", "line": 69, "doppel": null}
+{"id": "B_IX_482_p0028_1", "key": "B_IX_482_p0028", "box": [1036, 2356, 1609, 2987], "arten": ["spirale"], "entry": "B_IX_482_e0023", "line": 5, "doppel": null}
+{"id": "B_IX_482_p0030_1", "key": "B_IX_482_p0030", "box": [1009, 3253, 1671, 5004], "arten": ["schwert"], "entry": "B_IX_482_e0025", "line": 13, "doppel": null}
+{"id": "B_IX_482_p0032_1", "key": "B_IX_482_p0032", "box": [4907, 2800, 5178, 3391], "arten": ["rute"], "entry": "B_IX_482_e0027", "line": 33, "doppel": null}
+{"id": "B_IX_482_p0032_2", "key": "B_IX_482_p0032", "box": [4889, 3458, 5258, 4178], "arten": ["hand"], "entry": "B_IX_482_e0027", "line": 35, "doppel": null}
+{"id": "B_IX_482_p0032_3", "key": "B_IX_482_p0032", "box": [4818, 5347, 5711, 6542], "arten": ["hand"], "entry": "B_IX_482_e0028", "line": 55, "doppel": null}
+{"id": "B_IX_482_p0033_1", "key": "B_IX_482_p0033", "box": [1196, 2178, 1631, 3142], "arten": ["hand"], "entry": "B_IX_482_e0028", "line": 2, "doppel": null}
+{"id": "B_IX_482_p0033_2", "key": "B_IX_482_p0033", "box": [4871, 2729, 5124, 3520], "arten": ["hand"], "entry": "B_IX_482_e0030", "line": 26, "doppel": null}
+{"id": "B_IX_482_p0033_3", "key": "B_IX_482_p0033", "box": [4849, 4444, 5156, 5382], "arten": ["hand"], "entry": "B_IX_482_e0030", "line": 27, "doppel": null}
+{"id": "B_IX_482_p0033_4", "key": "B_IX_482_p0033", "box": [1124, 6524, 1747, 7498], "arten": ["halseisen"], "entry": "B_IX_482_e0030", "line": 16, "doppel": null}
+{"id": "B_IX_482_p0033_5", "key": "B_IX_482_p0033", "box": [4782, 7182, 5133, 7969], "arten": ["hand"], "entry": "B_IX_482_e0032", "line": 57, "doppel": null}
+{"id": "B_IX_482_p0034_1", "key": "B_IX_482_p0034", "box": [1129, 2413, 1698, 3311], "arten": ["hand"], "entry": "B_IX_482_e0033", "line": 6, "doppel": null}
+{"id": "B_IX_482_p0034_2", "key": "B_IX_482_p0034", "box": [1093, 6342, 1582, 7133], "arten": ["rute"], "entry": "B_IX_482_e0034", "line": 21, "doppel": null}
+{"id": "B_IX_482_p0034_3", "key": "B_IX_482_p0034", "box": [1027, 7156, 1489, 7933], "arten": ["hand"], "entry": "B_IX_482_e0034", "line": 23, "doppel": null}
+{"id": "B_IX_482_p0039_1", "key": "B_IX_482_p0039", "box": [4756, 2507, 5142, 3316], "arten": ["rute"], "entry": "B_IX_482_e0039", "line": 54, "doppel": null}
+{"id": "B_IX_482_p0039_2", "key": "B_IX_482_p0039", "box": [871, 7724, 1387, 8751], "arten": ["hand"], "entry": "B_IX_482_e0038", "line": 0, "doppel": null}
+{"id": "B_IX_482_p0040_1", "key": "B_IX_482_p0040", "box": [4853, 2560, 5213, 3178], "arten": ["halseisen"], "entry": "B_IX_482_e0042", "line": 53, "doppel": null}
+{"id": "B_IX_482_p0040_2", "key": "B_IX_482_p0040", "box": [4716, 5502, 5218, 6373], "arten": ["spirale"], "entry": "B_IX_482_e0043", "line": 64, "doppel": null}
+{"id": "B_IX_482_p0046_1", "key": "B_IX_482_p0046", "box": [938, 2204, 1404, 3000], "arten": ["hand"], "entry": "B_IX_482_e0049", "line": 1, "doppel": null}
+{"id": "B_IX_482_p0053_1", "key": "B_IX_482_p0053", "box": [4676, 8413, 5022, 9053], "arten": ["hand"], "entry": "B_IX_482_e0057", "line": 82, "doppel": null}
+{"id": "B_IX_482_p0054_1", "key": "B_IX_482_p0054", "box": [1058, 2613, 1516, 3324], "arten": ["hand"], "entry": "B_IX_482_e0058", "line": 7, "doppel": null}
+{"id": "B_IX_482_p0057_1", "key": "B_IX_482_p0057", "box": [4893, 1738, 5200, 2422], "arten": ["rute"], "entry": "B_IX_482_e0061", "line": 45, "doppel": null}
+{"id": "B_IX_482_p0059_1", "key": "B_IX_482_p0059", "box": [1031, 2831, 1476, 3893], "arten": ["schwert"], "entry": "B_IX_482_e0062", "line": 13, "doppel": null}
+{"id": "B_IX_482_p0063_1", "key": "B_IX_482_p0063", "box": [4711, 2667, 5160, 3453], "arten": ["hand"], "entry": "B_IX_482_e0066", "line": 40, "doppel": null}
+{"id": "B_IX_482_p0063_2", "key": "B_IX_482_p0063", "box": [4636, 4627, 5609, 5822], "arten": ["hand"], "entry": "B_IX_482_e0066", "line": 49, "doppel": null}
+{"id": "B_IX_482_p0063_3", "key": "B_IX_482_p0063", "box": [898, 5436, 1533, 6373], "arten": ["hand"], "entry": "B_IX_482_e0065", "line": 19, "doppel": null}
+{"id": "B_IX_482_p0063_4", "key": "B_IX_482_p0063", "box": [4547, 6480, 5342, 8173], "arten": ["hand", "rute"], "entry": "B_IX_482_e0068", "line": 57, "doppel": null}
+{"id": "B_IX_483_p0076_1", "key": "B_IX_483_p0076", "box": [369, 2200, 1018, 4773], "arten": ["schwert"], "entry": "B_IX_483_e0072", "line": 7, "doppel": null}

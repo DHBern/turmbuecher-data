@@ -73,6 +73,10 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
   gegen TEI-All: Einträge mit Text, Zeilenverweisen ins Bild, den Auszeichnungen aus Transkribus
   und der maschinellen Erschliessung (`@resp`, `@cert`); Herausgebende und Mitarbeitende aus
   `taxonomy/verantwortliche.json`. Der Viewer bietet den Download je Band und je Eintrag.
+- **Bild und Strafe** (`scripts/zeichnungen.py`, `zeichnungen/`, im Viewer «Bild und Strafe»): 410 Zeichnungen am Rand
+  der Urteile (Schwurhand, Rute, Schwert, Galgen …) aus 20 Bänden, ausgeschnitten und mit der Strafe im Text daneben
+  verglichen. Allein aus der Lesung stimmen 245 von 265 Urteilen überein, nach Kontrolle am Bild 347 von 352. Verfahren,
+  Lücken und Abweichungen: [zeichnungen/README.md](zeichnungen/README.md).
 - **Fälle** (`scripts/faelle.py`, `entries/faelle.jsonl`): Ein Verfahren steht oft in mehreren Einträgen,
   und ein Eintrag kann mehrere Verfahren enthalten. Claude Opus 5.6 hat darum 668 Sammeleinträge anhand der
   besten Lesung in ihre Verfahren zerlegt (`entries/teile.jsonl`) und danach die Teile anhand der Regesten

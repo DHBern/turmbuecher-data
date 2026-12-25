@@ -56,6 +56,8 @@ from pathlib import Path
 
 from rapidfuzz.distance import Levenshtein
 
+import zeichnungen
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import line_links  # noqa: E402
@@ -458,6 +460,7 @@ def main() -> None:
         v["gt"] += p.get("status") in ("GT", "DONE", "FINAL")
         v["text"] += int(p.get("text_lines") or 0) > 0
     write_analysis()
+    zeichnungen.build(OUT)      # the drawings beside the sentences (scripts/zeichnungen.py)
     if (ROOT / "entries" / "entries.jsonl").exists():      # TEI, one file per volume (scripts/tei_export.py)
         import subprocess
         subprocess.run([sys.executable, str(ROOT / "scripts" / "tei_export.py"), "--out", str(OUT / "tei")], check=True)

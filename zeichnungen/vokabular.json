@@ -1,0 +1,35 @@
+{
+ "arten": [
+  {"id": "hand", "label": "Schwurhand", "sinn": "Verweisung mit dem Eid", "strafen": ["verweisung"]},
+  {"id": "rute", "label": "Rute", "sinn": "Auspeitschen", "strafen": ["ruten"]},
+  {"id": "brand", "label": "«B»", "sinn": "Brandzeichen", "strafen": ["brandmarken"]},
+  {"id": "halseisen", "label": "Halseisen, Kette, Ring", "sinn": "Halseisen oder Pranger", "strafen": ["pranger"]},
+  {"id": "pranger", "label": "Säule", "sinn": "Pranger", "strafen": ["pranger"]},
+  {"id": "schwert", "label": "Schwert", "sinn": "Enthaupten", "strafen": ["enthaupten"]},
+  {"id": "galgen", "label": "Galgen", "sinn": "Hängen", "strafen": ["haengen", "ausstellen"]},
+  {"id": "rad", "label": "Rad", "sinn": "Rädern", "strafen": ["raedern", "ausstellen"]},
+  {"id": "feuer", "label": "Feuer, Scheiterhaufen", "sinn": "Verbrennen", "strafen": ["verbrennen"]},
+  {"id": "spirale", "label": "Kettenring", "sinn": "Schellenwerk", "strafen": ["schellenwerk"]},
+  {"id": "andere", "label": "Anderes", "sinn": "Wappen, Zeigehand", "strafen": []}
+ ],
+ "strafen": [
+  {"id": "verweisung", "label": "Verweisung", "grob": "verweisung"},
+  {"id": "ruten", "label": "Ruten", "grob": "leibstrafe"},
+  {"id": "brandmarken", "label": "Brandmarken", "grob": "leibstrafe"},
+  {"id": "pranger", "label": "Pranger, Halseisen", "grob": "leibstrafe"},
+  {"id": "verstuemmeln", "label": "Verstümmeln", "grob": "leibstrafe"},
+  {"id": "enthaupten", "label": "Enthaupten", "grob": "todesstrafe"},
+  {"id": "haengen", "label": "Hängen", "grob": "todesstrafe"},
+  {"id": "raedern", "label": "Rädern", "grob": "todesstrafe"},
+  {"id": "verbrennen", "label": "Verbrennen", "grob": "todesstrafe"},
+  {"id": "ertraenken", "label": "Ertränken", "grob": "todesstrafe"},
+  {"id": "ausstellen", "label": "Kopf oder Körper ausgestellt", "grob": "todesstrafe"},
+  {"id": "schellenwerk", "label": "Schellenwerk", "grob": "haft"},
+  {"id": "kriegsdienst", "label": "Kriegsdienst, Galeere", "grob": "verweisung"},
+  {"id": "haft", "label": "Haft", "grob": "haft"},
+  {"id": "busse", "label": "Busse, Kosten", "grob": "busse"},
+  {"id": "abbitte", "label": "Widerruf, Abbitte", "grob": ""},
+  {"id": "freilassung", "label": "Freilassung", "grob": "freilassung"},
+  {"id": "andere", "label": "Andere", "grob": ""}
+ ]
+}

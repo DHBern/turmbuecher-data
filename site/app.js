@@ -110,6 +110,7 @@
     if (parts[0] === "register") { setNav("register"); return window.TBRegister.show(app, { t, esc, num, json, store }, parts[1], parts[2]); }
     if (parts[0] === "karte") { setNav("map"); return window.TBMap.show(app, { t, esc, num, json, store }); }
     if (parts[0] === "auswertung") { setNav("analysis"); return window.TBAnalysis.show(app, { t, esc, num, json, store }, qs); }
+    if (parts[0] === "zeichen") { setNav("signs"); return window.TBSigns.show(app, { t, esc, num, json, store }, qs); }
     return showList(parts[0] === "band" ? parts[1] : null);
   }
 

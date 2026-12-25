@@ -544,3 +544,35 @@ details.regrow .rn { font-weight: 600; }
 #pr-year { width: 6em; margin-left: 6px; }
 
 .badge.serie { background: var(--chip); color: var(--ink); font-weight: 600; }
+
+/* Bild und Strafe (zeichen.js) */
+.zmx td a { display: block; min-width: 46px; padding: 4px 6px; text-align: center; color: inherit; text-decoration: none; font-variant-numeric: tabular-nums; }
+.zmx td a span { display: block; font-size: .75rem; line-height: 1.1; }
+.zmx td a:hover, .zmx td a:focus-visible { outline: 2px solid var(--ink); border-radius: 3px; }
+.zmx td { text-align: center; }
+.zmx td:not([class*="h"]) { color: var(--muted); }
+#nav a, header nav a { white-space: nowrap; }
+.zmx td.soll { box-shadow: inset 0 0 0 1.5px var(--ink); border-radius: 3px; }
+.zmx tbody th span { display: block; line-height: 1.2; }
+.tbz table.zmx thead th { white-space: normal; max-width: 76px; line-height: 1.15; hyphens: auto; text-align: center; }
+.zrev { border-collapse: collapse; font-size: .85rem; min-width: 520px; width: 100%; }
+.zrev th { text-align: left; font-weight: 400; padding: 3px 12px 3px 0; white-space: nowrap; }
+.zrev thead th { color: var(--muted); }
+.zrev td { padding: 3px 14px 3px 0; width: 28%; white-space: nowrap; }
+.zbar { display: inline-block; width: calc(100% - 80px); height: 8px; border-radius: 4px; background: var(--chip); vertical-align: middle; overflow: hidden; }
+.zbar i { display: block; height: 100%; background: var(--c1); border-radius: 0 4px 4px 0; }
+.zval { display: inline-block; width: 72px; text-align: right; font-variant-numeric: tabular-nums; }
+.zgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; margin-top: 12px; }
+.zcard { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--bg); display: flex; flex-direction: column; }
+.zpics { display: flex; justify-content: center; gap: 4px; background: #d9d5cc; height: 190px; }
+.zpics a { flex: 0 1 auto; min-width: 0; }
+.zpics img { height: 100%; width: auto; max-width: 100%; object-fit: contain; display: block; }
+.zbody { padding: 10px 12px 12px; }
+.zbody .who { font-weight: 600; }
+.zbody p { margin: 6px 0; }
+.zrow { margin-top: 4px; }
+.zq { font-family: var(--text-font); color: var(--muted); }
+.badge.zart { background: var(--chip); color: var(--ink); }
+.badge.zsan { background: transparent; border: 1px solid var(--line); color: var(--ink); font-weight: 500; }
+.badge.zst-gleich { background: var(--ins-bg); color: var(--ins); } .badge.zst-mehr { background: var(--chip); color: var(--muted); }
+.badge.zst-anders { background: var(--warn-bg); color: var(--warn-ink); } .badge.zst-ohne { background: transparent; border: 1px dashed var(--muted); color: var(--muted); font-weight: normal; }
