@@ -109,7 +109,7 @@
     if (parts[0] === "pruefen") { setNav("about"); return window.TBCheck.show(app, { t, esc, num, json, store }, parts[1], parts[2]); }
     if (parts[0] === "register") { setNav("register"); return window.TBRegister.show(app, { t, esc, num, json, store }, parts[1], parts[2]); }
     if (parts[0] === "karte") { setNav("map"); return window.TBMap.show(app, { t, esc, num, json, store }); }
-    if (parts[0] === "auswertung") { setNav("analysis"); return window.TBAnalysis.show(app, { t, esc, num, json, store }); }
+    if (parts[0] === "auswertung") { setNav("analysis"); return window.TBAnalysis.show(app, { t, esc, num, json, store }, qs); }
     return showList(parts[0] === "band" ? parts[1] : null);
   }
 
@@ -481,7 +481,7 @@
           <div class="muted small">${esc(t("unit.tkpage"))} ${esc(page.key)} ${Object.keys(page.readings).length ? statusBadge(page.st) : `<span class="badge st-NEW">${esc(t("status.none"))}</span>`}</div>
           <h1>${esc((unit.draft && unit.draft.heading) || unit.title || titleOf(unit))}</h1>
           ${unit.draft && unit.draft.heading ? `<div class="muted small">${esc(titleOf(unit))} ${draftMark()}</div>` : ""}
-          ${draftBlock(unit.draft)}
+          ${draftBlock(unit.draft, unit.id)}
           ${unit.p ? "" : `<p class="small teilinks">TEI: <button type="button" class="linkish" id="tei-entry">${esc(t("tei.entry"))}</button> · <a href="data/tei/${encodeURIComponent(teiFile(unit.shelf))}" download>${esc(t("tei.volume", { vol: unit.shelf }))}</a> <span id="tei-msg" class="muted"></span></p>`}
           <div class="pages">${pages.length > 1 ? `<span class="lbl">${esc(t("unit.pages"))}</span>${pages.map(pgBtn).join("")}` : ""}
             ${state.cfg.images ? `<button type="button" class="linkish imgtoggle" id="imgtoggle" aria-pressed="${showImg}">${esc(t(showImg ? "img.hide" : "img.show"))}</button>` : ""}
@@ -570,7 +570,13 @@
   window.TBTei = { entry: downloadEntryTei };
 
   /* A heading and regest drafted by a language model: always marked as such. */
-  function draftBlock(d) {
+  const entryNr = (id) => +id.split("_e").pop();
+  /* the other entries of the same case (entries/faelle.jsonl); long cases: the ten nearest */
+  function caseLine(ids, id) {
+    const at = ids.indexOf(id), a = Math.max(0, Math.min(at - 5, ids.length - 11)), near = ids.slice(a, a + 11);
+    return `<p class="small">${esc(t("draft.case", { n: num(ids.length) }))} ${a ? "… " : ""}${near.map((x) => (x === id ? `<b>${entryNr(x)}</b>` : `<a href="#/e/${encodeURIComponent(x)}/1">${entryNr(x)}</a>`)).join(", ")}${a + 11 < ids.length ? " …" : ""}</p>`;
+  }
+  function draftBlock(d, id) {
     if (!d) return "";
     const when = [d.place, d.date_text].filter(Boolean).map(esc).join(", ");
     return `<details class="regest draft" ${store.get("regest", true) ? "open" : ""}>
@@ -580,6 +586,7 @@
       ${d.year_note ? `<p class="caveat small">${esc(t("draft.yearnote"))} ${esc(d.year_note)}</p>` : ""}
       <p lang="de">${esc(d.regest)}</p>
       ${d.correction ? `<p class="small muted">${esc(t("draft.correction"))} ${esc(d.correction)}</p>` : ""}
+      ${(d.cases || []).map((c) => caseLine(c, id)).join("")}
       <p class="small muted">${esc(t("draft.note", { model: d.model || t("draft.amodel"), reader: readerLabel(d.reader) }))}</p>
     </details>`;
   }

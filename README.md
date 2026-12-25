@@ -73,8 +73,16 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
   gegen TEI-All: Einträge mit Text, Zeilenverweisen ins Bild, den Auszeichnungen aus Transkribus
   und der maschinellen Erschliessung (`@resp`, `@cert`); Herausgebende und Mitarbeitende aus
   `taxonomy/verantwortliche.json`. Der Viewer bietet den Download je Band und je Eintrag.
-- **Auswertung:** Sankey Zeitraum → Delikt → zusammen genannte Delikte bzw. Ausgang, Delikte über
-  die Zeit, Häufigkeit der Delikte (`site/analysis.js`).
+- **Fälle** (`scripts/faelle.py`, `entries/faelle.jsonl`): Ein Verfahren steht oft in mehreren Einträgen,
+  und ein Eintrag kann mehrere Verfahren enthalten. Claude Opus 5.6 hat darum 668 Sammeleinträge anhand der
+  besten Lesung in ihre Verfahren zerlegt (`entries/teile.jsonl`) und danach die Teile anhand der Regesten
+  verbunden (`entries/faelle_antworten.jsonl`); wo Seiten mit Ground Truth beteiligt sind, entscheidet eine
+  Namensregel. Aus 9 273 Einträgen werden so 5 001 Fälle, 3 400 davon mit einem einzigen Eintrag oder Teil.
+  Fälle reichen nicht über einen Band hinaus. Ungeprüft; in einer gelesenen Stichprobe waren die
+  Verbindungen fast durchweg richtig. Neu bauen: `scripts/faelle.py split`, `ask`, `build`.
+- **Auswertung** (`site/analysis.js`): fünf Fragen (Überlieferung, Vorwürfe, Beschuldigte, Verfahren, Ausgang),
+  gezählt nach Fällen, auf Wunsch nach Einträgen; Anteile mit Grundlage und 95-%-Bereich, Filter in der
+  Adresse, Tabellen und CSV. Berufe sind nach Stichwörtern gruppiert (`taxonomy/berufe.json`).
 - **Nur Maschinenlesung bis 1. Juli 2027:** Die Ground Truth (von Hand geprüfte Transkriptionen
   aus «The Flow» und den Lehrveranstaltungen) wird am 1. Juli 2027 veröffentlicht. Bis dahin wird
   von Transkribus nur Text übernommen, der die unveränderte Ausgabe eines Erkennungsmodells ist

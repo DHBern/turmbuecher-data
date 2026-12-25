@@ -1,0 +1,60 @@
+{
+ "_": "Gruppen für Berufs- und Standesangaben der Beschuldigten (Auswertung). Die erste Gruppe, deren Muster (regulärer Ausdruck, Gross-/Kleinschreibung egal) passt, gilt. Vorläufig; was keinem Muster entspricht, zählt als «Übrige Angaben».",
+ "gruppen": [
+  {
+   "id": "familie",
+   "label": "Nur über Familie bezeichnet",
+   "muster": "^(gewesene |ehemalige |zweite |angebliche )?(ehe?frau|frau (des|von|eines)|witwe|witwer|tochter|sohn|stief|mutter|vater|bruder|schwester|ehemann|ledig|unverheiratet|verheiratet|verlobt|braut)"
+  },
+  {
+   "id": "haft",
+   "label": "Sträflinge (Schallenwerk)",
+   "muster": "schallen|sträfling|häftling|gefangener|zuchthaus"
+  },
+  {
+   "id": "militaer",
+   "label": "Militär und Solddienst",
+   "muster": "soldat|söldner|kriegs|lieutenant|leutnant|hauptmann|wachtmeister|korporal|corporal|trompeter|trommler|tambour|spiess|halbardier|hellebardier|major|oberst|grenadier|dragoner|stadtwacht|reisläufer|fähnrich|feldwebel|sergeant"
+  },
+  {
+   "id": "bettel",
+   "label": "Bettel und Landfahrende",
+   "muster": "bettle?r|bettel(?!vogt)|landstreich|almosen|jakobsbruder|zigeuner|heide|vagant|vagabund|sondersiech|landfahr|dirne|hure"
+  },
+  {
+   "id": "wandergewerbe",
+   "label": "Handel und Wandergewerbe",
+   "muster": "kessler|krämer|marchand|kaufmann|händler|hausier|korber|korbmacher|scherenschleifer|harzer|glasträger|träger|geiger|spielmann|pfeifer|fuhrmann|karrer|säumer|negotiant|fabrikant|handelsmann"
+  },
+  {
+   "id": "gesinde",
+   "label": "Gesinde und Taglohn",
+   "muster": "magd|^((ehemaliger|gewesener|entlassener) )?(dienst)?knecht|diener|köchin|koch\\b|lakai|taglöhn|tagwerk|tauner|drescher|schnitter|mäher|arbeiter|näherin|spinnerin|wäscherin|bleicherin|strickerin|stallknecht|kutscher|haushälterin|jungfrau|in diensten|dienstbote"
+  },
+  {
+   "id": "land",
+   "label": "Landwirtschaft",
+   "muster": "bauer|küher|hirt|senn|landmann|lehen|gärtner|reb(mann|arbeiter)|landwirt|pächter|melker"
+  },
+  {
+   "id": "handwerk",
+   "label": "Handwerk und Gewerbe",
+   "muster": "schneider|metzger|schuh?mach|schuster|weber|schloss|müller|mahl|pfister|bäck|brotbeck|zimmer|schmied|sattler|küfer|gerber|maurer|schleifer|wagner|stein|glaser|hafner|macher|giess|öhler|buch|drucker|seiler|ziegler|nagler|hechler|decker|dreher|drechsler|färber|gürtler|kürschner|säckler|tischler|schreiner|schindel|bohrer|wirt|bildhauer|maler|gipser|walker|sieder|bader|scherer|schärer|chirurg|handwerk|geselle|lehr(ling|junge|knabe)|meister$|wasenmeister|metzg|strumpf|lismer|hutm"
+  },
+  {
+   "id": "amt",
+   "label": "Amt, Kirche und Bildung",
+   "muster": "weibel|vogt|ammann|statthalter|schreiber|sekretär|notar|kastlan|schaffner|venner|seckelmeister|schultheiss|prädikant|pfarrer|helfer|vikar|candidat|student|studios|schulmeister|lehrer|priester|mönch|bannwart|bot[e]?\\b|zubott|läufer|einzieher|doktor|dr\\.|advokat|prokurator|richter|gerichts|wächter|hebamme|deputiert|ratsherr|junker|herr (von|zu)|adel|amtmann|landjäger|harschier|zoll"
+  },
+  {
+   "id": "burger",
+   "label": "Nur als Burger bezeichnet",
+   "muster": "burger"
+  },
+  {
+   "id": "kinder",
+   "label": "Kinder und Jugendliche",
+   "muster": "knabe|bub|mädchen|kind|jüngling|findling"
+  }
+ ]
+}

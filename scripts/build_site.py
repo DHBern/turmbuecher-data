@@ -47,6 +47,7 @@ import gzip
 import itertools
 import json
 import os
+import re
 import shutil
 import sys
 from collections import defaultdict
@@ -275,10 +276,23 @@ def load_units(pages: dict[str, dict]) -> list[dict]:
     return units
 
 
+def cases_of_entries() -> dict[str, list[list[str]]]:
+    """entry -> its cases of several entries (entries/faelle.jsonl, scripts/faelle.py)"""
+    path, out = ROOT / "entries" / "faelle.jsonl", defaultdict(list)
+    for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
+        ids = list(dict.fromkeys(i.split("#")[0] for i in json.loads(line)["parts"]))
+        if len(ids) > 1:
+            for i in ids:
+                out[i].append(ids)
+    return out
+
+
 def write_analysis() -> None:
     """site/data/analysis.json for the charts: the vocabulary and, per described
-    entry, [id, year, offences, sanctions, continuation, volume, title] with the
-    vocabulary as indexes; and ``totals``, [year, volume, n] for every dated entry
+    entry, [id, year, offences, sanctions, continuation, volume, title, procedure,
+    accused, first] with the vocabulary as indexes (procedure: 1 torture, 2 without; accused:
+    [sex, group of occupation or -1, age or 0, offences]; first: still described by qwen3.8 alone); ``cases``
+    (entries/faelle.jsonl): [rows of its entries, year, offences, outcomes, procedure, accused]; and ``totals``, [year, volume, n] for every dated entry
     of the books, described or not (no registers, blank or title pages), so that
     the charts can show what is handed down at all. Nothing is written while
     there are no entries."""
@@ -288,6 +302,14 @@ def write_analysis() -> None:
     tax = json.loads((ROOT / "taxonomy" / "delikte.json").read_text(encoding="utf-8"))
     off = [d["id"] for d in tax["delikte"]]
     san = [d["id"] for d in tax["sanktionen"]]
+    jobs = json.loads((ROOT / "taxonomy" / "berufe.json").read_text(encoding="utf-8"))["gruppen"]
+    jobs_re = [re.compile(g["muster"], re.I) for g in jobs]
+
+    def person(p: dict, offences: list[str]) -> list:
+        b = (p.get("beruf") or "").strip()
+        return [p["geschlecht"], next((i for i, g in enumerate(jobs_re) if g.search(b)), len(jobs)) if b else -1, p.get("alter") or 0,
+                [off.index(o) for o in offences if o in off]]
+
     rows, vols, totals = [], [], defaultdict(int)
     for line in path.read_text(encoding="utf-8").splitlines():
         e = json.loads(line)
@@ -301,7 +323,17 @@ def write_analysis() -> None:
             vols.append(e["volume"])
         rows.append([e["id"], e.get("year"), [off.index(o) for o in e["delikte"] if o in off],
                      [san.index(x) for x in e["sanktionen"]], 1 if e.get("fortsetzung") else 0,
-                     vols.index(e["volume"]), e.get("title", "")])
+                     vols.index(e["volume"]), e.get("title", ""),
+                     ("peinlich" in e["verfahren"]) + 2 * ("guetlich" in e["verfahren"]),
+                     [person(p, e["delikte"]) for p in e["personen"] if p["rolle"] == "beschuldigt" and p["name"]],
+                     0 if e.get("revision") else 1])
+    at, cases = {r[0]: i for i, r in enumerate(rows)}, []
+    faelle = ROOT / "entries" / "faelle.jsonl"
+    for line in faelle.read_text(encoding="utf-8").splitlines() if faelle.exists() else []:
+        c = json.loads(line)
+        cases.append([sorted({at[i.split("#")[0]] for i in c["parts"]}), c["year"], [off.index(o) for o in c["delikte"]],
+                      [san.index(x) for x in c["sanktionen"]], ("peinlich" in c["verfahren"]) + 2 * ("guetlich" in c["verfahren"]),
+                      [person(p, p["delikte"]) for p in c["accused"]]])
     known = [g["id"] for g in tax.get("gruppen") or []]
     groups = [dict(g) for g in tax.get("gruppen") or []]
     for d in tax["delikte"]:            # a group named only on a category: listed, neutral colour
@@ -311,7 +343,7 @@ def write_analysis() -> None:
     out = {"version": tax.get("version", 1), "groups": groups,
            "offences": [{"id": d["id"], "label": d["label"], "group": d["gruppe"], "hint": d.get("hinweis", "")} for d in tax["delikte"]],
            "sanctions": [{"id": d["id"], "label": d["label"]} for d in tax["sanktionen"]],
-           "volumes": vols, "entries": rows, "totals": [[y, v, n] for (y, v), n in sorted(totals.items())],
+           "jobs": [g["label"] for g in jobs] + ["Übrige Angaben"], "volumes": vols, "entries": rows, "cases": cases, "totals": [[y, v, n] for (y, v), n in sorted(totals.items())],
            "model": sorted({json.loads(x)["model"] for x in path.read_text(encoding="utf-8").splitlines() if json.loads(x).get("model")})}
     (OUT / "analysis.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
@@ -332,6 +364,7 @@ def main() -> None:
     readers = [r for r in listed if readings.get(r["id"])]
     ids = [r["id"] for r in readers]
     drafts = load_drafts({r["id"] for r in letters})
+    together = cases_of_entries()
     seen = {k for lt in letters for k in lt["keys"]}
 
     if OUT.exists():
@@ -381,6 +414,8 @@ def main() -> None:
                     rec.setdefault("ents", {})[r] = ents[key]
             recs.append(rec)
         d = drafts.get(lt["id"])
+        if d and lt["id"] in together:
+            d = d | {"cases": together[lt["id"]]}
         full = {"id": lt["id"], "shelf": lt["shelf"], "nr": lt["nr"], "title": lt.get("title", ""), "pages": recs}
         if d:
             full["draft"] = d

@@ -1,7 +1,7 @@
 # Deliktvokabular erweitern
 
 `delikte.json` ist die einzige Stelle, an der das Vokabular steht. Die Anweisung an das Sprachmodell,
-die Titel, die Facetten der Suche und die Auswertung (Sankey, Zeitverlauf, Häufigkeiten) lesen es
+die Titel, die Facetten der Suche und die Auswertung lesen es
 von dort; im Code steht keine Kategorie und keine Gruppe.
 
 ## Eine Kategorie hinzufügen
