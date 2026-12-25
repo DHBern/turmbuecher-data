@@ -204,7 +204,6 @@ def load_drafts(letter_ids: set[str]) -> dict[str, dict]:
             "year": year if isinstance(year, int) else None,
             "year_source": d.get("year_source") or "",
             "year_note": d.get("year_note") or "",
-            **({"correction": d["correction"]} if d.get("correction") else {}),
             "regest": d["regest"].strip(),
         }
     return out

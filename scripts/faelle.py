@@ -162,6 +162,7 @@ def split(parallel: int, limit: int) -> None:
 def entries() -> dict[str, list[dict]]:
     """The parts of the entries per volume: an entry of one proceeding is one part."""
     parts = {r["id"]: r["teile"] for r in E.jsonl(PARTS)} if PARTS.exists() else {}
+    new = E.latest(E.ENT / "nachlabel.jsonl", "id")
     vols = defaultdict(list)
     for e in E.jsonl(ROOT / "entries" / "entries.jsonl"):
         if not e.get("regest") or e["kind"] in ("register", "leer", "titel"):
@@ -176,7 +177,18 @@ def entries() -> dict[str, list[dict]]:
                 "id": f"{e['id']}#{k}", "entry": e["id"], "parted": True, "year": year, "datum": z.get("datum"), "delikte": z["delikte"], "sanktionen": z["sanktionen"],
                 "verfahren": z["verfahren"], "fortsetzung": z.get("fortsetzung"), "regest": z["kurz"],
                 "personen": [e["personen"][n - 1] | {"rolle": "beschuldigt"} for n in dict.fromkeys(z["personen"])]})
+    for es in vols.values():
+        for e in es:                    # an entry has its new labels from entries.py, a part gets them here
+            r = new.get(e["id"])
+            if r and r["digest"] == E.sha(e["regest"]):
+                e["vorher"], e["delikte"] = r["vorher"], r["delikte"]
     return vols
+
+
+def before(e: dict) -> list[str]:
+    """The offences as they stood before categories were added (scripts/nachlabeln.py): the links rest on them,
+    so a larger vocabulary does not ask for the links again."""
+    return e["vorher"] if "vorher" in e else e["delikte"]
 
 
 def accused(e: dict) -> list[dict]:
@@ -189,7 +201,7 @@ def line(e: dict) -> str:
     note = ", ".join(x for x in ("Fortsetzung" if e.get("fortsetzung") else "",
                                  {"bruchstueck": "Bruchstück", "mehrere": "" if e["parted"] else "enthält mehrere Fälle"}.get(cut, "")) if x) or "–"
     when = e.get("datum") or (f"{e['year']}?" if e.get("year") else "–")
-    return " | ".join([when, e["kind"], who, ", ".join(e["delikte"]) or "–", ", ".join(e["sanktionen"]) or "–", note,
+    return " | ".join([when, e["kind"], who, ", ".join(before(e)) or "–", ", ".join(e["sanktionen"]) or "–", note,
                        e["regest"][:330].replace("\n", " ")])
 
 

@@ -528,6 +528,7 @@ def build(args) -> None:
     ext = {k: r for k, r in latest(ENT / "extract.jsonl", "id").items() if r.get("reader") in readers_of(args.reader)}
     rev = {k: r for k, r in latest(ENT / "revision.jsonl", "id").items()}
     docs = {p["volume"]: p["doc"] for p in pages()}
+    more = latest(ENT / "nachlabel.jsonl", "id")        # categories added since (scripts/nachlabeln.py)
     by_vol: dict[str, list[dict]] = {}
     labels = by_text(ENT / "labels.jsonl")
     ext_text = {k: r for k, r in by_text(ENT / "extract.jsonl").items() if r.get("reader") in readers_of(args.reader)}
@@ -547,6 +548,9 @@ def build(args) -> None:
             e["x"]["delikte"] = clean({"delikte": lab["delikte"]})["delikte"]
             e["x"]["delikt_vorschlag"] = str(lab.get("vorschlag") or "").strip()
             e["tax"] = int(lab.get("tax") or 1)
+        m = more.get(e["id"])
+        if e.get("revision") and m and m["digest"] == sha(e["x"]["regest"]):
+            e["x"]["delikte"], e["tax"] = [ALIAS.get(o, o) for o in m["delikte"]], m["tax"]
         e["model"] = r["model"] if r else ""
         e["reader"] = "beste" if e.get("revision") else SOURCE.get(e["spans"][0][0], args.reader)    # what the description rests on
         by_vol.setdefault(e["volume"], []).append(e)
@@ -572,7 +576,6 @@ def build(args) -> None:
                            "draft": {"regest": x["regest"], "year": e.get("year"), "year_source": e.get("year_source", ""),
                                      "year_note": e.get("year_note", ""),
                                      "date_text": x["datum_text"],
-                                     **({"correction": e["revision"]["korrektur"]} if (e.get("revision") or {}).get("korrektur") else {}),
                                      "persons": x["personen"], "offences": x["delikte"], "place": ""}})
     for path, rows in ((ENT / "entries.jsonl", rec), (ROOT / "regests" / "drafts.jsonl", drafts)):
         tmp = path.with_suffix(".part")
@@ -582,7 +585,7 @@ def build(args) -> None:
         w = csv.DictWriter(fh, fieldnames=list(units[0]), delimiter="\t", lineterminator="\n")
         w.writeheader()
         w.writerows(units)
-    old = sum(1 for e in entries if e["x"] and e["tax"] < VERSION)
+    old = sum(1 for e in entries if e["x"] and e["tax"] < VERSION and not e.get("revision"))
     print(f"{len(rec)} entries, {len(drafts)} with a regest; vocabulary version {VERSION}"
           + (f", {old} entries still labelled under an older version (run: entries.py relabel)" if old else ""))
     print("\n".join(report))

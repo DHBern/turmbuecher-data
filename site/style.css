@@ -457,6 +457,10 @@ details.about-reader p { margin: 6px 0; }
 .tban svg text { font-size: 12px; fill: var(--muted); }
 .tban svg .ptitle { font-size: 13px; font-weight: 600; fill: var(--ink); }
 .tban svg .blabel { fill: var(--ink); }
+.tban .sk svg { max-width: none; } .tban .sk .blabel { paint-order: stroke; stroke: var(--panel); stroke-width: 3px; stroke-linejoin: round; }
+.slink { stroke-opacity: .36; cursor: pointer; }
+.slink:hover { stroke-opacity: .7; }
+.slink.dim { stroke-opacity: .08; }
 .tban .grid line { stroke: var(--line); }
 .tban .c1 { fill: var(--c1); } .tban .c2 { fill: var(--c2); } .tban .c3 { fill: var(--c3); }
 .tban rect.few { opacity: .45; }

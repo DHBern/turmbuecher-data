@@ -6,14 +6,14 @@
    Everything counted here was labelled by language models on a machine reading. */
 window.TBAnalysis = (() => {
   "use strict";
-  const LIB = "https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js";
+  const LIBS = ["https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js", "https://cdnjs.cloudflare.com/ajax/libs/d3-sankey/0.12.3/d3-sankey.min.js"];
   const BIN = 25;               // years per period
   const MIN = 20;               // no line point for a share on fewer cases; bars and cells are marked
   let data = null, lib = null;
 
   const load = (src) => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); });
   async function ready(json) {
-    if (!lib) lib = load(LIB);
+    if (!lib) lib = (async () => { for (const l of LIBS) await load(l); })();
     if (!data) data = json("data/analysis.json");
     await lib;
     return data;
@@ -47,7 +47,7 @@ window.TBAnalysis = (() => {
     const offId = (v) => D.offences.findIndex((o) => o.id === v);
     const ui = { von: int(q.get("von"), yMin), bis: int(q.get("bis"), yMax), reihe: ["0", "1", "2"].includes(q.get("reihe")) ? q.get("reihe") : "",
                  delikt: offId(q.get("delikt")) >= 0 ? q.get("delikt") : "", sex: ["m", "w"].includes(q.get("sex")) ? q.get("sex") : "",
-                 einheit: q.get("einheit") === "e" ? "e" : "f", neu: q.get("neu") === "1", allein: q.get("allein") !== "0", gruppe: D.groups.some((g) => g.id === q.get("gruppe")) ? q.get("gruppe") : "" };
+                 einheit: q.get("einheit") === "e" ? "e" : "f", neu: q.get("neu") === "1", allein: q.get("allein") !== "0", rechts: q.get("rechts") === "aus" ? "aus" : "co", gruppe: D.groups.some((g) => g.id === q.get("gruppe")) ? q.get("gruppe") : "" };
     const opt = (v, label, cur) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(label)}</option>`;
     const card = (k, extra = "") => `<section class="an-card" id="an-${k}">
         <h2>${esc(t(`an.${k}.h2`))}</h2><p class="small muted">${esc(t(`an.${k}.note`))}</p>${extra}
@@ -72,6 +72,7 @@ window.TBAnalysis = (() => {
       <p class="small"><span id="an-n" aria-live="polite"></span> <button type="button" class="linkish" id="an-reset">${esc(t("an.reset"))}</button> <button type="button" class="linkish" id="an-csv">${esc(t("an.csv"))}</button></p>
       <div class="an-tiles" id="an-tiles"></div>
       ${card("ueb")}
+      ${card("fluss", `<div class="anbar"><label>${esc(t("an.fluss.right"))} <select id="an-rechts">${opt("co", t("an.fluss.co"), ui.rechts)}${opt("aus", t("an.fluss.aus"), ui.rechts)}</select></label></div>`)}
       ${card("was", `<div class="anbar"><label>${esc(t("an.was.show"))} <select id="an-gruppe">${opt("", t("an.was.groups"), ui.gruppe)}${D.groups.map((g) => opt(g.id, g.id, ui.gruppe)).join("")}</select></label></div>`)}
       ${card("co")}
       ${card("wer")}
@@ -209,6 +210,47 @@ window.TBAnalysis = (() => {
     }
     const named = (u) => u.off.some((o) => o !== UNCLEAR);
 
+    /* ---------- overview: period -> offence -> offence named with it, or outcome (Sankey) ---------- */
+    function flow(us) {
+      const base = us.filter(named), el = $("an-fluss-c"), co = ui.rechts === "co";
+      if (!base.length) return empty("fluss");
+      el.innerHTML = `<div class="legend">${D.groups.map((g) => `<span><i style="background:${g.farbe}"></i>${esc(g.id)}</span>`).join("")}</div><div class="scroll"><div class="sk"></div></div>`;
+      $("an-fluss-base").textContent = t("an.was.base", { n: nU(base.length), all: num(us.length) });
+      const GREY = "#898781", hue = (o) => (D.groups.find((g) => g.id === D.offences[o].group) || {}).farbe || GREY;
+      const nodes = new Map(), links = new Map();
+      const node = (key, label, color, col, u) => { if (!nodes.has(key)) nodes.set(key, { key, label, color, col, es: new Set() }); nodes.get(key).es.add(u); return key; };
+      const link = (source, target, color, u) => { const k = source + ">" + target; if (!links.has(k)) links.set(k, { source, target, color, value: 0, es: [] }); const l = links.get(k); l.value += 1; l.es.push(u); };
+      for (const u of base) {
+        const s = Math.floor(u.year / BIN) * BIN, off = u.off.filter((o) => o !== UNCLEAR);
+        const left = node("t" + s, `${s}–${s + BIN - 1}`, GREY, 0, u);
+        for (const o of off) {
+          const mid = node("o" + o, D.offences[o].label, hue(o), 1, u);
+          link(left, mid, GREY, u);
+          const others = co ? off.filter((x) => x !== o).map((x) => ["c" + x, D.offences[x].label, hue(x)]) : u.san.map((x) => ["s" + x, D.sanctions[x].label, GREY]);
+          for (const [k, label, color] of others.length ? others : [["-", t(co ? "an.fluss.alone" : "an.fluss.none"), GREY]]) link(mid, node(k, label, color, 2, u), hue(o), u);
+        }
+      }
+      const all = [...nodes.values()], W = Math.max(760, width(el)), H = Math.max(360, 30 * Math.max(...[0, 1, 2].map((c) => all.filter((n) => n.col === c).length)) + 40), l = 110, r = 235;
+      const g = d3.sankey().nodeId((d) => d.key).nodeAlign((n) => n.col).nodeSort((a, b) => (a.col === 0 ? d3.ascending(a.key, b.key) : d3.descending(a.value, b.value)))
+        .nodeWidth(12).nodePadding(15).extent([[l, 24], [W - r, H - 8]])({ nodes: all, links: [...links.values()] });
+      const svg = svgIn(el.querySelector(".sk"), W, H, t("an.fluss.h2"));
+      [[l + 12, "end", t("an.col.time")], [g.nodes.find((n) => n.col === 1).x0, "start", t("an.col.off")], [W - r - 12, "start", t(co ? "an.co.b" : "an.fluss.aus")]]
+        .forEach(([x, a, s]) => svg.append("text").attr("class", "ptitle").attr("x", x).attr("y", 13).attr("text-anchor", a).text(s));
+      const lk = svg.append("g").attr("fill", "none").selectAll("path").data(g.links).join("path").attr("class", "slink").attr("d", d3.sankeyLinkHorizontal()).attr("stroke", (d) => d.color).attr("stroke-width", (d) => Math.max(1, d.width))
+        .on("mousemove", (ev, d) => showTip(ev, `<b>${esc(d.source.label)} → ${esc(d.target.label)}</b><div>${nU(d.value)}</div>`))
+        .on("mouseenter", (ev, d) => lk.classed("dim", (x) => x !== d)).on("mouseleave", () => { hideTip(); lk.classed("dim", false); })
+        .on("click", (ev, d) => { hideTip(); pick("fluss", `${d.source.label} → ${d.target.label}`, d.es); });
+      const nd = svg.append("g").selectAll("g").data(g.nodes).join("g");
+      nd.append("rect").attr("x", (d) => d.x0).attr("y", (d) => d.y0).attr("width", 12).attr("height", (d) => Math.max(1, d.y1 - d.y0)).attr("rx", 2).attr("fill", (d) => d.color);
+      nd.append("text").attr("class", "blabel").attr("x", (d) => (d.col === 0 ? d.x0 - 6 : d.x1 + 6)).attr("y", (d) => (d.y0 + d.y1) / 2).attr("dy", "0.35em").attr("text-anchor", (d) => (d.col === 0 ? "end" : "start")).text((d) => `${d.label} · ${num(d.es.size)}`);
+      act(nd.append("rect").attr("class", "hit").attr("x", (d) => d.x0 - 4).attr("y", (d) => (d.y0 + d.y1) / 2 - Math.max(20, d.y1 - d.y0) / 2).attr("width", 20).attr("height", (d) => Math.max(20, d.y1 - d.y0)),
+        (d) => `<b>${esc(d.label)}</b><div>${nU(d.es.size)}</div>`, (d) => `${d.label}: ${nU(d.es.size)}`, (d) => pick("fluss", d.label, [...d.es]));
+      nd.on("mouseenter", (ev, d) => lk.classed("dim", (x) => x.source !== d && x.target !== d)).on("mouseleave", () => lk.classed("dim", false));
+      const right = g.nodes.filter((n) => n.col === 2).sort((a, b) => b.value - a.value);
+      table("an-fluss-t", [t("an.col.off"), t("an.n.col"), ...right.map((n) => n.label)], g.nodes.filter((n) => n.col === 1).sort((a, b) => b.es.size - a.es.size).map((n) =>
+        [n.label, num(n.es.size), ...right.map((m) => num((links.get(n.key + ">" + m.key) || { value: 0 }).value))]));
+    }
+
     /* ---------- 2 what is alleged ---------- */
     function alleged(us) {
       const base = us.filter(named), el = $("an-was-c");
@@ -297,8 +339,8 @@ window.TBAnalysis = (() => {
       $("an-tiles").innerHTML = [[num(us.length), word(us.length)], [num(d3.sum(us, (u) => accOf(u).length)), t("an.persons")], [share(named), t("an.tile.off")], [share((u) => u.san.length), t("an.tile.san")]]
         .map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
       app.querySelectorAll(".an-pick").forEach((x) => { x.innerHTML = ""; });
-      if (!us.length) return ["ueb", "was", "co", "wer", "wie", "aus"].forEach((k) => empty(k));
-      handedDown(us); alleged(us); together(us); who(us); conducted(us); ends(us);
+      if (!us.length) return ["ueb", "fluss", "was", "co", "wer", "wie", "aus"].forEach((k) => empty(k));
+      handedDown(us); flow(us); alleged(us); together(us); who(us); conducted(us); ends(us);
     }
     const toUrl = () => {
       const u = new URLSearchParams();
@@ -308,6 +350,7 @@ window.TBAnalysis = (() => {
       for (const k of ["reihe", "delikt", "sex", "gruppe"]) if (ui[k]) u.set(k, ui[k]);
       if (ui.neu) u.set("neu", "1");
       if (!ui.allein) u.set("allein", "0");
+      if (ui.rechts !== "co") u.set("rechts", ui.rechts);
       history.replaceState(null, "", location.pathname + location.search + "#/auswertung" + (u.toString() ? "?" + u : ""));
     };
     app.querySelectorAll("[data-ui]").forEach((el) => el.addEventListener("change", () => {
@@ -318,6 +361,7 @@ window.TBAnalysis = (() => {
       toUrl(); draw();
     }));
     $("an-gruppe").addEventListener("change", () => { ui.gruppe = $("an-gruppe").value; toUrl(); draw(); });
+    $("an-rechts").addEventListener("change", () => { ui.rechts = $("an-rechts").value; toUrl(); draw(); });
     $("an-allein").addEventListener("change", () => { ui.allein = $("an-allein").checked; toUrl(); draw(); });
     $("an-reset").addEventListener("click", () => { history.replaceState(null, "", location.pathname + location.search + "#/auswertung"); show(app, ctx, ""); });
     $("an-csv").addEventListener("click", () => {

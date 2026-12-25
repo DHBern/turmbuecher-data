@@ -33,6 +33,10 @@ von dort; im Code steht keine Kategorie und keine Gruppe.
    stehen in `entries/labels.jsonl`; `build` nimmt je Eintrag das neueste. Einträge ohne Delikt
    (Register, Notizen) werden nicht angefasst.
 
+Einträge, die mit der besten Lesung verglichen sind, bekommen neue Kategorien mit
+`python scripts/nachlabeln.py` (Claude Opus 5.6, nur aus dem Regest); danach `entries.py build` und
+`faelle.py build`. Die Stichwörter in `HINT` müssen zu den neuen Kategorien passen.
+
 Im Test (15.11.2026, B IX 467, eine Probekategorie) änderten sich so 12 von 143 Einträgen. Fragt man
 die Delikte dagegen ohne die bisherige Zuordnung neu ab, ändern sich 60 von 143: Das Modell
 entscheidet bei Grenzfällen nicht jedes Mal gleich. Deshalb ändert `relabel` so wenig wie möglich.

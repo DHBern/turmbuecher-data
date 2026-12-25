@@ -1,6 +1,6 @@
 {
  "_": "Kontrolliertes Vokabular für die automatische Erschliessung der Turmbuch-Einträge. Vorläufig, noch nicht mit dem Projekt «The Flow» abgestimmt. Erweiterbar: siehe taxonomy/README.md. Ein Eintrag kann mehrere Delikte, Verfahrensschritte und Sanktionen tragen.",
- "version": 1,
+ "version": 2,
  "gruppen": [
   {
    "id": "Eigentum",
@@ -69,6 +69,13 @@
    "hinweis": "nicht bezahlte Schulden, veruntreutes Amts- oder Mündelgut"
   },
   {
+   "id": "sachbeschaedigung",
+   "label": "Sachbeschädigung",
+   "gruppe": "Eigentum",
+   "hinweis": "fremde Sachen, Gebäude, Pflanzungen oder Tiere absichtlich beschädigen oder zerstören",
+   "seit": 2
+  },
+  {
    "id": "toetung",
    "label": "Tötung",
    "gruppe": "Gewalt",
@@ -78,7 +85,14 @@
    "id": "kindstoetung",
    "label": "Kindstötung",
    "gruppe": "Gewalt",
-   "hinweis": "Tötung oder Aussetzung eines Neugeborenen, Abtreibung"
+   "hinweis": "Tötung eines Neugeborenen, Abtreibung"
+  },
+  {
+   "id": "kindesaussetzung",
+   "label": "Kindesaussetzung",
+   "gruppe": "Gewalt",
+   "hinweis": "ein Kind aussetzen oder hilflos zurücklassen",
+   "seit": 2
   },
   {
    "id": "koerperverletzung",
@@ -91,6 +105,13 @@
    "label": "Brandstiftung",
    "gruppe": "Gewalt",
    "hinweis": "Brand legen, Branddrohung"
+  },
+  {
+   "id": "suizid",
+   "label": "Suizid und Suizidversuch",
+   "gruppe": "Gewalt",
+   "hinweis": "sich das Leben nehmen, es versuchen oder ernsthaft damit drohen",
+   "seit": 2
   },
   {
    "id": "ehebruch",
@@ -175,6 +196,20 @@
    "label": "Urfehde- und Eidbruch",
    "gruppe": "Obrigkeit",
    "hinweis": "gebrochene Urfehde, Rückkehr trotz Verweisung, Meineid"
+  },
+  {
+   "id": "flucht",
+   "label": "Flucht und Gefangenenbefreiung",
+   "gruppe": "Obrigkeit",
+   "hinweis": "Ausbruch oder Entweichen aus Gefängnis, Schallenwerk oder Gewahrsam, auch versucht; Hilfe dazu",
+   "seit": 2
+  },
+  {
+   "id": "falschzeugnis",
+   "label": "Falsches Zeugnis",
+   "gruppe": "Obrigkeit",
+   "hinweis": "falsche Aussage als Zeuge, falsche Anzeige oder Anschuldigung, Anstiftung dazu, Beeinflussung von Zeugen",
+   "seit": 2
   },
   {
    "id": "reislauf",

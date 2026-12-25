@@ -31,7 +31,7 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
     Erschliessung von 8 674 Einträgen mit der besten Lesung verglichen und neu gefasst
     (`scripts/regest_opus.py`, `entries/revision.jsonl`; die erste Fassung bleibt in
     `entries/extract.jsonl`). Nach seinem Urteil war sie bei 28 % im Kern falsch (Person, Vorwurf oder
-    Hergang), bei 70 % in einzelnen Angaben; was falsch war, steht beim Regest. Neu sind Beruf und Alter
+    Hergang), bei 70 % in einzelnen Angaben; was falsch war, steht in `revision.jsonl`, nicht beim Regest. Neu sind Beruf und Alter
     der Personen. 586 Einträge ganz auf Seiten mit Ground Truth behalten die erste Fassung, weil diese
     Seiten nicht an Claude gehen; bei 229 fehlten ihm einzelne Seiten. `schnitt` nennt 669 Einträge mit
     mehreren Fällen und 960 Bruchstücke: Die Eintragsgrenzen selbst sind nicht überarbeitet.
@@ -80,7 +80,13 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
   Namensregel. Aus 9 273 Einträgen werden so 5 001 Fälle, 3 400 davon mit einem einzigen Eintrag oder Teil.
   Fälle reichen nicht über einen Band hinaus. Ungeprüft; in einer gelesenen Stichprobe waren die
   Verbindungen fast durchweg richtig. Neu bauen: `scripts/faelle.py split`, `ask`, `build`.
-- **Auswertung** (`site/analysis.js`): fünf Fragen (Überlieferung, Vorwürfe, Beschuldigte, Verfahren, Ausgang),
+- **Deliktvokabular, Version 2** (25.12.2026, `taxonomy/delikte.json`): neu sind Sachbeschädigung,
+  Kindesaussetzung, Suizid und Suizidversuch, Flucht und Gefangenenbefreiung, falsches Zeugnis. Claude Opus 5.6
+  hat sie anhand der Regesten nachgetragen (`scripts/nachlabeln.py`, `entries/nachlabel.jsonl`), in 560 Einträgen.
+  Gefragt wurde nur, wo das Regest ein passendes Stichwort enthält oder «Sonstiges» stand; in einer Probe der
+  übrigen fehlte eine neue Kategorie bei 3 von 360. Die 669 Einträge ohne Vergleich mit der besten Lesung
+  (meist Ground Truth) tragen noch Version 1.
+- **Auswertung** (`site/analysis.js`): ein Sankey-Diagramm (Zeitraum, Vorwurf, weitere Vorwürfe oder Ausgang) und fünf Fragen (Überlieferung, Vorwürfe, Beschuldigte, Verfahren, Ausgang),
   gezählt nach Fällen, auf Wunsch nach Einträgen; Anteile mit Grundlage und 95-%-Bereich, Filter in der
   Adresse, Tabellen und CSV. Berufe sind nach Stichwörtern gruppiert (`taxonomy/berufe.json`).
 - **Nur Maschinenlesung bis 1. Juli 2027:** Die Ground Truth (von Hand geprüfte Transkriptionen
