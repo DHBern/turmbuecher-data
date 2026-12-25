@@ -39,6 +39,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from rapidfuzz.distance import Levenshtein
 
+import dittlingerturm
 import entries as E
 from ner_opus import digest
 
@@ -175,7 +176,7 @@ def entries() -> dict[str, list[dict]]:
             year = int(z["datum"][:4]) if re.match(r"1[5-7]\d\d", str(z.get("datum") or "")) and abs(int(z["datum"][:4]) - (e["year"] or 0)) <= 3 else e["year"]
             vols[e["volume"]].append(e | {
                 "id": f"{e['id']}#{k}", "entry": e["id"], "parted": True, "year": year, "datum": z.get("datum"), "delikte": z["delikte"], "sanktionen": z["sanktionen"],
-                "verfahren": z["verfahren"], "fortsetzung": z.get("fortsetzung"), "regest": z["kurz"],
+                "verfahren": z["verfahren"], "fortsetzung": z.get("fortsetzung"), "regest": dittlingerturm.text(z["kurz"]),
                 "personen": [e["personen"][n - 1] | {"rolle": "beschuldigt"} for n in dict.fromkeys(z["personen"])]})
     for es in vols.values():
         for e in es:                    # an entry has its new labels from entries.py, a part gets them here

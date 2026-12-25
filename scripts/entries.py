@@ -58,6 +58,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+import dittlingerturm  # noqa: E402
 import llm  # noqa: E402
 
 ENT = ROOT / "entries"
@@ -548,6 +549,8 @@ def build(args) -> None:
             e["x"]["delikte"] = clean({"delikte": lab["delikte"]})["delikte"]
             e["x"]["delikt_vorschlag"] = str(lab.get("vorschlag") or "").strip()
             e["tax"] = int(lab.get("tax") or 1)
+        if e["x"]:
+            dittlingerturm.entry(e["id"], e["x"])       # one name for the tower, however the page spells it
         m = more.get(e["id"])
         if e.get("revision") and m and m["digest"] == sha(e["x"]["regest"]):
             e["x"]["delikte"], e["tax"] = [ALIAS.get(o, o) for o in m["delikte"]], m["tax"]

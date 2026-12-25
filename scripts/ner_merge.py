@@ -26,6 +26,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import dittlingerturm
 from ner_repair import repair
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -193,6 +194,8 @@ def build() -> None:
                 ents = [{**e, "by": "tagger"} for e in f]
             st["men's or women's prison, not a place"] += sum(prison(e, text) for e in ents)
             ents = [e for e in ents if not prison(e, text)]
+            ents = [{**e, "n": dittlingerturm.NAME} if e["t"] == "LOC" and dittlingerturm.on_page(words(text, e), e["n"] or "") else e
+                    for e in ents]
             rows.append({"key": key, "entities": [
                 {"start": e["start"], "end": e["end"], "type": TYPE[e["t"]], "text": text[e["start"]:e["end"]],
                  **({"norm": e["n"]} if e["n"] else {}), "by": e["by"]} for e in ents]})

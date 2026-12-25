@@ -14,11 +14,11 @@
 {"id": "B_IX_432_e0085", "digest": "ce379405f532", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_433_e0003", "digest": "39e8cf2deef1", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_433_e0006", "digest": "5d056ef362da", "vorher": ["schmaehung", "ehrverletzung"], "delikte": ["schmaehung", "ehrverletzung"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_433_e0008", "digest": "5a12954998ec", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_433_e0008", "digest": "2739669819e5", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_433_e0009", "digest": "0879983ba3a5", "vorher": ["ungehorsam", "ehrverletzung"], "delikte": ["ungehorsam", "ehrverletzung"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_433_e0013", "digest": "1edbd9f7da57", "vorher": ["gotteslaesterung", "schmaehung", "ehrverletzung"], "delikte": ["gotteslaesterung", "schmaehung", "ehrverletzung"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_433_e0013", "digest": "a63b1cfd2383", "vorher": ["gotteslaesterung", "schmaehung", "ehrverletzung"], "delikte": ["gotteslaesterung", "schmaehung", "ehrverletzung"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_433_e0015", "digest": "4711abe99679", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_433_e0019", "digest": "bbd246c61598", "vorher": ["ehebruch", "betrug", "bettel", "bigamie"], "delikte": ["ehebruch", "betrug", "bettel", "bigamie"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_433_e0019", "digest": "1c7830f2ae85", "vorher": ["ehebruch", "betrug", "bettel", "bigamie"], "delikte": ["ehebruch", "betrug", "bettel", "bigamie"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_433_e0020", "digest": "3abfb4f222da", "vorher": ["betrug", "ehebruch", "bettel"], "delikte": ["betrug", "ehebruch", "bettel"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_433_e0021", "digest": "dfb9658e1182", "vorher": ["urfehdebruch", "schulden", "ungehorsam", "koerperverletzung"], "delikte": ["urfehdebruch", "schulden", "ungehorsam", "koerperverletzung"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_433_e0022", "digest": "bab44e5e8dec", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
@@ -77,13 +77,13 @@
 {"id": "B_IX_438_e0081", "digest": "63a1f9631b90", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_438_e0082", "digest": "09972f3e9d4e", "vorher": ["sonstiges"], "delikte": ["falschzeugnis"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_438_e0087", "digest": "e0799c4f4586", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_438_e0090", "digest": "bacb329429b0", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_438_e0090", "digest": "44fb1870fe74", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_438_e0091", "digest": "75e5730fe229", "vorher": ["hexerei"], "delikte": ["hexerei"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_438_e0094", "digest": "cc81f55fe6b9", "vorher": ["diebstahl"], "delikte": ["diebstahl", "flucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_438_e0095", "digest": "4947c764f149", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_438_e0101", "digest": "fdca4639e260", "vorher": ["betrug", "schulden", "ehebruch", "bigamie"], "delikte": ["betrug", "schulden", "ehebruch", "bigamie"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_438_e0105", "digest": "094a39631abb", "vorher": ["schulden", "sonstiges"], "delikte": ["schulden", "sonstiges", "falschzeugnis"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_438_e0106", "digest": "cd7a0af81ebc", "vorher": ["schulden"], "delikte": ["schulden"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_438_e0106", "digest": "e7b8a569902d", "vorher": ["schulden"], "delikte": ["schulden"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_439_e0002", "digest": "e86f4ec49330", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_439_e0003", "digest": "da954007f8fb", "vorher": ["ehebruch", "liederlichkeit", "koerperverletzung"], "delikte": ["ehebruch", "liederlichkeit", "koerperverletzung", "suizid"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_439_e0004", "digest": "aae11cc3e849", "vorher": ["ehebruch", "toetung", "koerperverletzung"], "delikte": ["ehebruch", "toetung", "koerperverletzung"], "tax": 2, "model": "claude-opus-5-6"}
@@ -125,7 +125,7 @@
 {"id": "B_IX_450_e0025", "digest": "262af090ce1a", "vorher": ["schmaehung", "diebstahl", "betrug", "koerperverletzung"], "delikte": ["schmaehung", "diebstahl", "betrug", "koerperverletzung", "falschzeugnis"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_450_e0027", "digest": "3d9960955fab", "vorher": ["sonstiges", "diebstahl"], "delikte": ["falschzeugnis", "sonstiges", "diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_450_e0033", "digest": "d0d7f622b89e", "vorher": ["aufruhr", "diebstahl"], "delikte": ["aufruhr", "diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_450_e0045", "digest": "e6614909aa81", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_450_e0045", "digest": "73ddfcb0ae70", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_450_e0050", "digest": "13d17b1a9093", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_450_e0051", "digest": "cb21bd1b475e", "vorher": ["diebstahl", "urfehdebruch"], "delikte": ["diebstahl", "urfehdebruch"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_450_e0055", "digest": "f92bb81c4a8b", "vorher": ["diebstahl", "urfehdebruch"], "delikte": ["diebstahl", "urfehdebruch"], "tax": 2, "model": "claude-opus-5-6"}
@@ -149,7 +149,7 @@
 {"id": "B_IX_437_e0129", "digest": "ea385ed47a7a", "vorher": ["hexerei", "betrug", "diebstahl"], "delikte": ["hexerei", "betrug", "diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_437_e0130", "digest": "3f5022b5295d", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_437_e0131", "digest": "4cfa0fbb1014", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_437_e0142", "digest": "4c7d53dfbd7f", "vorher": ["schulden", "ehrverletzung"], "delikte": ["schulden", "ehrverletzung"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_437_e0142", "digest": "205bf93b19bc", "vorher": ["schulden", "ehrverletzung"], "delikte": ["schulden", "ehrverletzung"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_437_e0143", "digest": "90ec5fa9c4cd", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_437_e0145", "digest": "0a76366cb95b", "vorher": ["sonstiges"], "delikte": ["sonstiges"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_437_e0156", "digest": "d5eed5c9de3c", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
@@ -240,17 +240,17 @@
 {"id": "B_IX_429_e0138", "digest": "0ecede2baa67", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_429_e0139", "digest": "37707e149a45", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_429_e0143", "digest": "c42a67638461", "vorher": ["sodomie"], "delikte": ["sodomie"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_429_e0145", "digest": "54d31ce5c812", "vorher": ["sonstiges"], "delikte": ["sonstiges"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_429_e0145", "digest": "b10513f0a747", "vorher": ["sonstiges"], "delikte": ["sonstiges"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_429_e0150", "digest": "dc42747e82f3", "vorher": ["diebstahl", "ehrverletzung"], "delikte": ["diebstahl", "falschzeugnis"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_429_e0161", "digest": "d198b23f3af9", "vorher": ["notzucht", "koerperverletzung", "ungehorsam", "diebstahl"], "delikte": ["notzucht", "koerperverletzung", "ungehorsam", "diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_430_e0001", "digest": "6379246f5c7a", "vorher": ["diebstahl", "schulden"], "delikte": ["diebstahl", "schulden"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_430_e0003", "digest": "5918999828af", "vorher": ["unzucht", "kindstoetung"], "delikte": ["unzucht", "kindstoetung", "falschzeugnis"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_430_e0003", "digest": "3288885ef258", "vorher": ["unzucht", "kindstoetung"], "delikte": ["unzucht", "kindstoetung", "falschzeugnis"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_430_e0007", "digest": "ebb07d65f943", "vorher": ["schulden"], "delikte": ["schulden"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_430_e0010", "digest": "e9f237c57d4e", "vorher": ["ungehorsam", "schulden"], "delikte": ["ungehorsam", "schulden"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_430_e0012", "digest": "d7b69e555548", "vorher": ["ungehorsam", "hehlerei"], "delikte": ["ungehorsam", "hehlerei"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_430_e0016", "digest": "bd8a048ebc33", "vorher": ["urfehdebruch", "ungehorsam", "liederlichkeit"], "delikte": ["urfehdebruch", "ungehorsam", "liederlichkeit"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_430_e0017", "digest": "183d94398a19", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_430_e0022", "digest": "05e7068b334d", "vorher": ["sonstiges"], "delikte": ["sonstiges"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_430_e0022", "digest": "cd580977f785", "vorher": ["sonstiges"], "delikte": ["sonstiges"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_430_e0023", "digest": "e7962b73232f", "vorher": ["sonstiges", "taeufertum", "diebstahl"], "delikte": ["sonstiges", "taeufertum", "diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_430_e0024", "digest": "b8804a1153fb", "vorher": ["koerperverletzung", "brandstiftung", "ungehorsam"], "delikte": ["koerperverletzung", "brandstiftung", "flucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_430_e0025", "digest": "b2127c320e50", "vorher": ["sonstiges", "diebstahl"], "delikte": ["sonstiges", "diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
@@ -275,13 +275,13 @@
 {"id": "B_IX_436_e0054", "digest": "c818efc57542", "vorher": ["koerperverletzung", "gotteslaesterung", "ehrverletzung"], "delikte": ["koerperverletzung", "gotteslaesterung", "ehrverletzung"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_436_e0061", "digest": "9043d1d226a8", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_436_e0062", "digest": "9e98cc4ecd62", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_436_e0064", "digest": "0ec5814acd5d", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_436_e0065", "digest": "20864d33fe4b", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_436_e0064", "digest": "aa05b12935aa", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_436_e0065", "digest": "ee904c9f360f", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_436_e0067", "digest": "37cf15eec08a", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_436_e0071", "digest": "6bc941dd2e83", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_436_e0073", "digest": "253885535847", "vorher": ["hehlerei"], "delikte": ["hehlerei"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_436_e0074", "digest": "7431a1d8861b", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_436_e0075", "digest": "73a4bba9c8a0", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_436_e0075", "digest": "b83fdcab15ce", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_436_e0079", "digest": "967dafaefabe", "vorher": ["diebstahl", "ungehorsam", "bettel"], "delikte": ["diebstahl", "ungehorsam", "bettel"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_436_e0081", "digest": "f68116d8dff2", "vorher": ["sonstiges"], "delikte": ["flucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_436_e0083", "digest": "74e7146035a0", "vorher": ["ungehorsam"], "delikte": ["ungehorsam"], "tax": 2, "model": "claude-opus-5-6"}
@@ -295,7 +295,7 @@
 {"id": "B_IX_437_e0004", "digest": "ef7c867a7ad7", "vorher": ["notzucht"], "delikte": ["notzucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_437_e0005", "digest": "bde2c48fecfe", "vorher": ["schulden"], "delikte": ["schulden"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_437_e0006", "digest": "f64249f97b51", "vorher": ["schulden"], "delikte": ["schulden"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_437_e0010", "digest": "5c6f016a3b4a", "vorher": ["gotteslaesterung", "ehrverletzung", "koerperverletzung", "ungehorsam"], "delikte": ["gotteslaesterung", "ehrverletzung", "koerperverletzung", "ungehorsam"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_437_e0010", "digest": "2a1825130a4d", "vorher": ["gotteslaesterung", "ehrverletzung", "koerperverletzung", "ungehorsam"], "delikte": ["gotteslaesterung", "ehrverletzung", "koerperverletzung", "ungehorsam"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_437_e0032", "digest": "c6c9f9f3583a", "vorher": ["bettel"], "delikte": ["bettel"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_437_e0037", "digest": "bd1b503bdb69", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_437_e0047", "digest": "ef5c9983c014", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
@@ -338,12 +338,12 @@
 {"id": "B_IX_434_e0087", "digest": "f85056462e3a", "vorher": ["ungehorsam", "liederlichkeit"], "delikte": ["ungehorsam", "liederlichkeit", "flucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_434_e0088", "digest": "411a85e78412", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_434_e0093", "digest": "abad7c33ad1a", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_434_e0094", "digest": "15b8a08f5249", "vorher": ["toetung", "diebstahl", "sonstiges"], "delikte": ["toetung", "diebstahl", "suizid"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_434_e0094", "digest": "2f9462dd1c3e", "vorher": ["toetung", "diebstahl", "sonstiges"], "delikte": ["toetung", "diebstahl", "suizid"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_434_e0103", "digest": "72fac2b86969", "vorher": ["schulden"], "delikte": ["schulden"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_434_e0106", "digest": "1e3e2ddcf7a8", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_434_e0112", "digest": "ba554862db18", "vorher": ["toetung"], "delikte": ["toetung"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_434_e0115", "digest": "ce74d71abd0f", "vorher": ["toetung", "bettel"], "delikte": ["toetung", "bettel"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_434_e0116", "digest": "e4a7787067b8", "vorher": ["bettel"], "delikte": ["bettel"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_434_e0116", "digest": "64441777bbf5", "vorher": ["bettel"], "delikte": ["bettel"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_434_e0117", "digest": "ac0e43c020b9", "vorher": ["unzucht", "bigamie", "bettel"], "delikte": ["unzucht", "bigamie", "bettel"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_434_e0118", "digest": "142c5cd8b31c", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_434_e0119", "digest": "a927633be8ce", "vorher": ["unzucht", "betrug"], "delikte": ["unzucht", "betrug", "flucht"], "tax": 2, "model": "claude-opus-5-6"}
@@ -387,7 +387,7 @@
 {"id": "B_IX_429_e0034", "digest": "6734ef8a47a8", "vorher": ["sonstiges"], "delikte": ["sonstiges"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_429_e0037", "digest": "23a8819905bf", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_429_e0038", "digest": "c0175cd9e482", "vorher": ["taeufertum", "urfehdebruch", "diebstahl"], "delikte": ["taeufertum", "urfehdebruch", "diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_429_e0041", "digest": "3e98011f88dc", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_429_e0041", "digest": "3b7dd32505eb", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_429_e0050", "digest": "4656376ef784", "vorher": ["unzucht"], "delikte": ["unzucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_429_e0052", "digest": "9c7021cc7368", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_429_e0055", "digest": "5afe8020dd39", "vorher": ["diebstahl", "schulden"], "delikte": ["diebstahl", "schulden"], "tax": 2, "model": "claude-opus-5-6"}
@@ -530,7 +530,7 @@
 {"id": "B_IX_439_e0108", "digest": "a4891de6766c", "vorher": ["diebstahl", "bettel"], "delikte": ["diebstahl", "bettel"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_439_e0109", "digest": "a1f0825292ac", "vorher": ["diebstahl", "bettel"], "delikte": ["diebstahl", "bettel"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_439_e0110", "digest": "13cd4ec4b35a", "vorher": ["ehrverletzung", "unzucht", "diebstahl", "brandstiftung"], "delikte": ["kindesaussetzung", "falschzeugnis", "unzucht", "diebstahl", "brandstiftung"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_439_e0114", "digest": "218cc33b4b19", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_439_e0114", "digest": "75ef1dad3ffb", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_440_e0006", "digest": "ff613aac5484", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_440_e0010", "digest": "313a64ef5ddc", "vorher": ["sodomie"], "delikte": ["sodomie"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_440_e0013", "digest": "f7684cbf2908", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
@@ -663,10 +663,10 @@
 {"id": "B_IX_442_e0036", "digest": "8525e878ea3a", "vorher": ["schulden"], "delikte": ["schulden"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_442_e0038", "digest": "52ec977fc797", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_442_e0041", "digest": "a18e066f4d47", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_442_e0042", "digest": "437982a134dd", "vorher": ["brandstiftung"], "delikte": ["brandstiftung"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_442_e0042", "digest": "cb7095031b17", "vorher": ["brandstiftung"], "delikte": ["brandstiftung"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_442_e0045", "digest": "9f4fa3745b0d", "vorher": ["koerperverletzung", "ehrverletzung", "schmaehung"], "delikte": ["koerperverletzung", "ehrverletzung", "schmaehung"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_442_e0046", "digest": "5845ec231c0a", "vorher": ["koerperverletzung", "ehrverletzung"], "delikte": ["koerperverletzung", "ehrverletzung"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_442_e0048", "digest": "6a4e294b5b2e", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_442_e0048", "digest": "ba68b8d2b443", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_442_e0049", "digest": "c1b8cff735a1", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_442_e0051", "digest": "1dda16f9b781", "vorher": ["unzucht"], "delikte": ["unzucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_442_e0058", "digest": "fa3f5b52dd98", "vorher": ["schmaehung", "bettel"], "delikte": ["schmaehung", "bettel"], "tax": 2, "model": "claude-opus-5-6"}
@@ -746,7 +746,7 @@
 {"id": "B_IX_431_e0094", "digest": "7f7c9c53cb60", "vorher": ["ehebruch", "reislauf", "ungehorsam"], "delikte": ["ehebruch", "reislauf", "ungehorsam", "flucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_431_e0095", "digest": "5f88a22bbc48", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_431_e0096", "digest": "e8c553329f3b", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_431_e0098", "digest": "35a54b04b7ce", "vorher": ["liederlichkeit", "schmaehung", "hehlerei", "ehrverletzung"], "delikte": ["liederlichkeit", "schmaehung", "hehlerei", "ehrverletzung"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_431_e0098", "digest": "5f8db9aa60e7", "vorher": ["liederlichkeit", "schmaehung", "hehlerei", "ehrverletzung"], "delikte": ["liederlichkeit", "schmaehung", "hehlerei", "ehrverletzung"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_431_e0109", "digest": "b758f9f5cc5f", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_431_e0113", "digest": "7371941d4150", "vorher": ["koerperverletzung", "reislauf", "ungehorsam"], "delikte": ["koerperverletzung", "reislauf", "ungehorsam"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_431_e0119", "digest": "b5b8d538bcd0", "vorher": ["koerperverletzung", "reislauf", "urfehdebruch", "ungehorsam"], "delikte": ["koerperverletzung", "reislauf", "urfehdebruch", "ungehorsam"], "tax": 2, "model": "claude-opus-5-6"}
@@ -798,7 +798,7 @@
 {"id": "B_IX_428_e0025", "digest": "2bc81d7c8c30", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_428_e0026", "digest": "af079ec91e7f", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_428_e0030", "digest": "2083a5c8af58", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_428_e0033", "digest": "6e9361a9b702", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_428_e0033", "digest": "358bca5a0532", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_428_e0034", "digest": "82e478488525", "vorher": ["diebstahl"], "delikte": ["diebstahl", "falschzeugnis"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_428_e0039", "digest": "99e156949b6c", "vorher": ["diebstahl", "falschmuenzerei", "gotteslaesterung"], "delikte": ["diebstahl", "falschmuenzerei", "gotteslaesterung"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_428_e0040", "digest": "5392c35621f6", "vorher": ["diebstahl", "falschmuenzerei", "gotteslaesterung"], "delikte": ["diebstahl", "falschmuenzerei", "gotteslaesterung"], "tax": 2, "model": "claude-opus-5-6"}
@@ -1200,7 +1200,7 @@
 {"id": "B_IX_457_e0084", "digest": "08222a7bc0c1", "vorher": ["diebstahl", "ehebruch"], "delikte": ["diebstahl", "ehebruch", "flucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_457_e0088", "digest": "005d1f427245", "vorher": ["diebstahl", "betrug", "urfehdebruch", "schulden"], "delikte": ["diebstahl", "betrug", "urfehdebruch", "schulden", "flucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_457_e0089", "digest": "4bf2f9ecaf3e", "vorher": ["diebstahl", "ehebruch"], "delikte": ["diebstahl", "ehebruch", "flucht"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_458_e0002", "digest": "faafea9efbcc", "vorher": ["diebstahl", "betrug", "bettel"], "delikte": ["diebstahl", "betrug", "bettel"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_458_e0002", "digest": "8d349832dfef", "vorher": ["diebstahl", "betrug", "bettel"], "delikte": ["diebstahl", "betrug", "bettel"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_458_e0003", "digest": "f79d32e34087", "vorher": ["diebstahl", "betrug", "bettel"], "delikte": ["diebstahl", "betrug", "bettel"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_458_e0007", "digest": "b0c3f3623069", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_458_e0020", "digest": "7e844686326d", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
@@ -1851,7 +1851,7 @@
 {"id": "B_IX_469_e0084", "digest": "e854ed2857ee", "vorher": ["ungehorsam", "sonstiges"], "delikte": ["ungehorsam", "sonstiges"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_469_e0097", "digest": "7faad1c772ad", "vorher": ["ehrverletzung", "ehebruch", "urfehdebruch", "diebstahl"], "delikte": ["ehrverletzung", "ehebruch", "urfehdebruch", "diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_469_e0101", "digest": "9492dd699ab9", "vorher": ["ehrverletzung", "ehebruch", "urfehdebruch", "diebstahl"], "delikte": ["ehrverletzung", "ehebruch", "urfehdebruch", "diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_469_e0104", "digest": "8fc814fda904", "vorher": ["diebstahl", "ungehorsam"], "delikte": ["diebstahl", "flucht"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_469_e0104", "digest": "15a4cee02674", "vorher": ["diebstahl", "ungehorsam"], "delikte": ["diebstahl", "flucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_469_e0112", "digest": "59cae1544f14", "vorher": ["unzucht", "betrug"], "delikte": ["unzucht", "falschzeugnis"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_469_e0127", "digest": "27590ea553ec", "vorher": ["ehrverletzung", "unzucht"], "delikte": ["falschzeugnis", "unzucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_469_e0130", "digest": "0023dc7b7af4", "vorher": ["ehrverletzung", "unzucht"], "delikte": ["falschzeugnis", "unzucht"], "tax": 2, "model": "claude-opus-5-6"}
@@ -2669,7 +2669,7 @@
 {"id": "B_IX_489_e0004", "digest": "1f522d7847b7", "vorher": ["schmaehung", "aufruhr", "betrug", "schulden"], "delikte": ["schmaehung", "aufruhr", "betrug", "schulden"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_489_e0005", "digest": "6897ae9ca56f", "vorher": ["toetung", "sonstiges", "ungehorsam"], "delikte": ["toetung", "sonstiges", "ungehorsam"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_489_e0006", "digest": "5d7c22c4cb86", "vorher": ["toetung", "betrug", "unzucht", "gotteslaesterung"], "delikte": ["toetung", "betrug", "unzucht", "gotteslaesterung"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_489_e0007", "digest": "ca86ba943ac0", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_489_e0007", "digest": "c1f111b3e7c8", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_489_e0009", "digest": "d6b3c58ea4ff", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_489_e0010", "digest": "33fe8ec4572d", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_489_e0013", "digest": "62984f79d614", "vorher": ["kindstoetung"], "delikte": ["kindstoetung"], "tax": 2, "model": "claude-opus-5-6"}
@@ -3053,7 +3053,7 @@
 {"id": "B_IX_506_e0053", "digest": "8511d47f87db", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_506_e0054", "digest": "1668af080e4a", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_506_e0056", "digest": "b493229e6b15", "vorher": ["diebstahl", "hehlerei"], "delikte": ["diebstahl", "hehlerei"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_506_e0057", "digest": "fb867248a2e4", "vorher": ["ehebruch", "diebstahl", "kindstoetung", "brandstiftung"], "delikte": ["flucht", "ehebruch", "diebstahl", "kindstoetung", "brandstiftung"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_506_e0057", "digest": "ad84046769a2", "vorher": ["ehebruch", "diebstahl", "kindstoetung", "brandstiftung"], "delikte": ["flucht", "ehebruch", "diebstahl", "kindstoetung", "brandstiftung"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_506_e0058", "digest": "48a5dda3b1d6", "vorher": ["unklar"], "delikte": ["unklar"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_506_e0060", "digest": "a78917e4633f", "vorher": ["sonstiges"], "delikte": ["flucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_506_e0061", "digest": "25ce18103496", "vorher": ["sonstiges"], "delikte": ["flucht"], "tax": 2, "model": "claude-opus-5-6"}
@@ -3062,7 +3062,7 @@
 {"id": "B_IX_506_e0066", "digest": "5998a6b9388a", "vorher": ["unzucht"], "delikte": ["unzucht", "falschzeugnis"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_506_e0068", "digest": "a7140d2cc4d7", "vorher": ["unzucht", "ungehorsam"], "delikte": ["unzucht", "flucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_506_e0069", "digest": "fcc9b439afe2", "vorher": ["unzucht", "ungehorsam"], "delikte": ["unzucht", "flucht"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_506_e0070", "digest": "de582d382f5e", "vorher": ["unzucht", "ungehorsam"], "delikte": ["unzucht", "flucht"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_506_e0070", "digest": "396b7665ad45", "vorher": ["unzucht", "ungehorsam"], "delikte": ["unzucht", "flucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_506_e0071", "digest": "14577fe793e1", "vorher": ["unzucht", "ehrverletzung", "ungehorsam"], "delikte": ["unzucht", "ehrverletzung", "flucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_506_e0073", "digest": "b9aafcdc0abd", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_507_e0001", "digest": "852921751f71", "vorher": ["diebstahl", "hexerei", "unzucht", "ungehorsam"], "delikte": ["diebstahl", "hexerei", "unzucht", "flucht"], "tax": 2, "model": "claude-opus-5-6"}
@@ -3371,8 +3371,8 @@
 {"id": "B_IX_432_e0030", "digest": "a249c84c9a44", "vorher": ["sodomie", "unzucht"], "delikte": ["sodomie", "unzucht"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_432_e0047", "digest": "4838ee8875ff", "vorher": ["diebstahl", "betrug", "schulden", "koerperverletzung"], "delikte": ["diebstahl", "betrug", "schulden", "koerperverletzung"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_432_e0056", "digest": "6083ccbf2863", "vorher": ["schmaehung"], "delikte": ["schmaehung"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_433_e0040", "digest": "f87d3734a0bd", "vorher": ["betrug", "schulden"], "delikte": ["betrug", "schulden"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_433_e0047", "digest": "463d16a1db6f", "vorher": ["schmaehung"], "delikte": ["schmaehung"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_433_e0040", "digest": "cd8181636271", "vorher": ["betrug", "schulden"], "delikte": ["betrug", "schulden"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_433_e0047", "digest": "86e5857aa9a6", "vorher": ["schmaehung"], "delikte": ["schmaehung"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_433_e0062", "digest": "85aac1b5b3e4", "vorher": ["unzucht", "gotteslaesterung"], "delikte": ["unzucht", "gotteslaesterung"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_434_e0047", "digest": "04bb70325e79", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_434_e0053", "digest": "ae963ea84111", "vorher": ["ehrverletzung"], "delikte": ["falschzeugnis"], "tax": 2, "model": "claude-opus-5-6"}
@@ -3666,7 +3666,7 @@
 {"id": "B_IX_437_e0041", "digest": "07db6160b90d", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_437_e0044", "digest": "0086baa67bee", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_437_e0051", "digest": "672c565f2961", "vorher": ["diebstahl", "schulden"], "delikte": ["diebstahl", "schulden"], "tax": 2, "model": "claude-opus-5-6"}
-{"id": "B_IX_437_e0053", "digest": "186347a900f0", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
+{"id": "B_IX_437_e0053", "digest": "8f29fa70ad90", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_437_e0054", "digest": "939fd6d7e679", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_437_e0117", "digest": "9aa01ea65790", "vorher": ["diebstahl"], "delikte": ["diebstahl"], "tax": 2, "model": "claude-opus-5-6"}
 {"id": "B_IX_437_e0146", "digest": "e12d1a8592e0", "vorher": ["ungehorsam"], "delikte": ["ungehorsam"], "tax": 2, "model": "claude-opus-5-6"}

@@ -191,7 +191,7 @@ def build(args) -> None:
     places: dict[str, dict] = {}      # key: place identity -> record
     of_name: dict[str, str] = {}
     unlinked = collections.Counter()
-    for name, count in n.items():
+    for name, count in sorted(n.items(), key=lambda x: (-x[1], x[0])):      # the most frequent form names the place
         q = ALIAS.get(name, name)
         hit = decide(q, have[q]) if q in have else None
         if not hit:
