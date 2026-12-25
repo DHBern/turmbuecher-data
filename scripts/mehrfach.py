@@ -15,9 +15,8 @@ and bailiffs recur on every page.
 
 **Judgement.** The model gets the two descriptions (date, persons, offences, outcome, regest; never page text) and says
 ``fall`` (the same proceeding: second record, continuation, judgement of an interrogation), ``person`` (the same person in
-another matter), ``offen`` or ``verschieden``, and whether it is sure. Descriptions of entries wholly on pages with Ground
-Truth (without ``revision``) are never sent: there a rule decides, and it says no more than ``offen`` unless name, origin,
-offence and year (at most one apart) agree.
+another matter), ``offen`` or ``verschieden``, and whether it is sure. Entries wholly on pages with Ground Truth (without
+``revision``) are compared too, by the same published description (decided 25.12.2026); their page text is never sent.
 
 **Result.** Persons are joined over sure answers only; a group in which a pair was judged ``verschieden`` is marked
 ``widerspruch``. Everything is a machine's proposal, unchecked. The cases themselves stay as they are.
@@ -154,7 +153,7 @@ def message(x: dict) -> str:
 
 def ask(parallel: int, limit: int) -> None:
     done = {r["id"]: r["digest"] for r in E.jsonl(ANSWERS)} if ANSWERS.exists() else {}
-    todo = [x | {"msg": message(x)} for x in pairs() if x["a"]["open"] and x["b"]["open"]]
+    todo = [x | {"msg": message(x)} for x in pairs()]
     todo = [x for x in todo if done.get(x["id"]) != digest(x["msg"])]
     jobs = [todo[i:i + BATCH] for i in range(0, len(todo), BATCH)]
     if limit:
@@ -170,13 +169,6 @@ def ask(parallel: int, limit: int) -> None:
                  "grund": str(got[n]["grund"]).strip()} for n, x in enumerate(xs, 1)], ANSWERS, d["total_cost_usd"]
 
     F.run(jobs, work, parallel)
-
-
-def rule(x: dict) -> dict:
-    """For descriptions that are not sent: the same name, origin and offence within a year, or no more than a possibility."""
-    if x["family"] >= 0.85 and x["origin"] and x["years"] <= 1 and x["same"] and x["a"]["role"] == x["b"]["role"]:
-        return {"urteil": "fall", "sicher": False, "grund": "gleicher Name, gleiche Herkunft, gleiches Delikt, höchstens ein Jahr auseinander", "by": "regel"}
-    return {"urteil": "offen", "sicher": False, "grund": "ähnlicher Name" + (", gleiche Herkunft" if x["origin"] else ""), "by": "regel"}
 
 
 def build() -> None:
@@ -198,12 +190,8 @@ def build() -> None:
             node.setdefault(k, p)
             root.setdefault(k, k)
             ks.append(k)
-        if x["a"]["open"] and x["b"]["open"]:
-            r = said.get(x["id"])
-            assert r and r["digest"] == digest(message(x)), f"not asked yet: {x['id']}"
-            r = r | {"by": "opus"}
-        else:
-            r = rule(x)
+        r = said.get(x["id"])
+        assert r and r["digest"] == digest(message(x)), f"not asked yet: {x['id']}"
         links.append((ks[0], ks[1], r))
     for a, b, r in links:
         if r["sicher"] and r["urteil"] in ("fall", "person"):
@@ -233,7 +221,7 @@ def build() -> None:
         if r["urteil"] in ("fall", "person") and not r["sicher"] and find(a) != find(b):
             x, y = sorted((a, b), key=lambda k: (node[k]["year"], str(node[k]["home"][0].get("datum") or ""), k))
             out.append({"grad": "wahrscheinlich", "auftritte": [stop(x), stop(y)],
-                        "belege": [{"a": 0, "b": 1, "urteil": r["urteil"], "sicher": False, "grund": r["grund"]}], "widerspruch": [], "by": r["by"]})
+                        "belege": [{"a": 0, "b": 1, "urteil": r["urteil"], "sicher": False, "grund": r["grund"]}], "widerspruch": []})
     for p in out:           # proceedings: appearances joined by «fall»
         f = list(range(len(p["auftritte"])))
         for x in p["belege"]:
@@ -260,7 +248,7 @@ def build() -> None:
     for c in twin:
         sets[top(c)].append(c)
     double = sorted(sorted(v) for v in sets.values() if len(v) > 1)
-    n = Counter(r["urteil"] + (" sicher" if r["sicher"] else "") + (" (Regel)" if r["by"] == "regel" else "") for *_, r in links)
+    n = Counter(r["urteil"] + (" sicher" if r["sicher"] else "") for *_, r in links)
     sure = [p for p in out if p["grad"] == "sicher"]
     z = {"paare": len(links), "sicher": len(sure), "wahrscheinlich": len(out) - len(sure),
          "wieder_vor_gericht": sum(p["angeklagt"] > 1 for p in sure), "doppelt": len(double), "doppelt_faelle": sum(map(len, double))}
@@ -270,12 +258,12 @@ def build() -> None:
 
 def count() -> None:
     xs = pairs()
-    c = Counter(("zu fragen" if x["a"]["open"] and x["b"]["open"] else "Regel", "beide beschuldigt" if x["a"]["role"] == x["b"]["role"] else "andere Rolle",
+    c = Counter(("mit GT-Eintrag" if not (x["a"]["open"] and x["b"]["open"]) else "übrige", "beide beschuldigt" if x["a"]["role"] == x["b"]["role"] else "andere Rolle",
                  "bis 1 Jahr" if x["years"] <= 1 else "bis 5" if x["years"] <= 5 else "später") for x in xs)
     print(len(xs), "pairs")
     for k, v in sorted(c.items()):
         print("  ", *k, v)
-    print("characters to send:", sum(len(message(x)) for x in xs if x["a"]["open"] and x["b"]["open"]))
+    print("characters to send:", sum(len(message(x)) for x in xs))
 
 
 if __name__ == "__main__":

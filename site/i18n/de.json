@@ -273,7 +273,7 @@
   "reg.tab.personen": "Personen",
   "reg.tab.mehrfach": "Mehrfach",
   "reg.intro.mehrfach": "Menschen, die in mehr als einem Fall der Turmbücher vorkommen: wieder vor Gericht, zuerst Zeugin oder Opfer und später beschuldigt, oder mit demselben Verfahren in zwei Bänden, weil die Bände zeitlich nebeneinander laufen.",
-  "reg.caveat.mehrfach": "Maschinell und ungeprüft. Kandidaten mit ähnlichem Namen hat Claude Opus 5.6 (geschlossenes Modell) anhand der Erschliessung verglichen, nicht am Bild. «Sicher» heisst: Einzelheiten beider Seiten belegen es nach seinem Urteil. Verglichen sind Beschuldigte mit Vor- und Familiennamen, höchstens 40 Jahre auseinander; Amtsleute fehlen. Einträge ganz auf Seiten mit Ground Truth verbindet nur eine Regel, höchstens als «wahrscheinlich».",
+  "reg.caveat.mehrfach": "Maschinell und ungeprüft. Kandidaten mit ähnlichem Namen hat Claude Opus 5.6 (geschlossenes Modell) anhand der Erschliessung verglichen, nicht am Bild. «Sicher» heisst: Einzelheiten beider Seiten belegen es nach seinem Urteil. Verglichen sind Beschuldigte mit Vor- und Familiennamen, höchstens 40 Jahre auseinander; Amtsleute fehlen. Einträge auf Seiten mit Ground Truth sind dabei; ihr Seitentext ging nicht an das Modell.",
   "reg.m.stats": "{s} Personen sicher in mehreren Fällen, davon {w} mindestens zweimal selbst angeklagt. {d} Verfahren sind mehrfach überliefert. Dazu {p} wahrscheinliche Verbindungen.",
   "reg.m.kind": "Zeigen",
   "reg.m.kind.alle": "alle",
