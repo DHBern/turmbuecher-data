@@ -343,8 +343,16 @@ def write_analysis() -> None:
                      0 if e.get("revision") else 1])
     at, cases = {r[0]: i for i, r in enumerate(rows)}, []
     faelle = ROOT / "entries" / "faelle.jsonl"
-    for line in faelle.read_text(encoding="utf-8").splitlines() if faelle.exists() else []:
-        c = json.loads(line)
+    records = [json.loads(x) for x in faelle.read_text(encoding="utf-8").splitlines()] if faelle.exists() else []
+    twice = ROOT / "register" / "verfahren.jsonl"       # one proceeding in several cases: counted once (scripts/mehrfach.py)
+    joined = [json.loads(x) for x in twice.read_text(encoding="utf-8").splitlines()] if twice.exists() else []
+    first, gone = {v["id"]: v for v in joined}, {i for v in joined for i in v["faelle"]}
+    assert gone <= {c["id"] for c in records}, "register/verfahren.jsonl is older than entries/faelle.jsonl: run mehrfach.py build"
+    for c in records:
+        if c["id"] in first:
+            c = first[c["id"]]
+        elif c["id"] in gone:
+            continue
         cases.append([sorted({at[i.split("#")[0]] for i in c["parts"]}), c["year"], [off.index(o) for o in c["delikte"]],
                       [san.index(x) for x in c["sanktionen"]], ("peinlich" in c["verfahren"]) + 2 * ("guetlich" in c["verfahren"]),
                       [person(p, p["delikte"]) for p in c["accused"]]])
@@ -357,7 +365,7 @@ def write_analysis() -> None:
     out = {"version": tax.get("version", 1), "groups": groups,
            "offences": [{"id": d["id"], "label": d["label"], "group": d["gruppe"], "hint": d.get("hinweis", "")} for d in tax["delikte"]],
            "sanctions": [{"id": d["id"], "label": d["label"]} for d in tax["sanktionen"]],
-           "jobs": [g["label"] for g in jobs] + ["Übrige Angaben"], "volumes": vols, "entries": rows, "cases": cases, "totals": [[y, v, n] for (y, v), n in sorted(totals.items())],
+           "jobs": [g["label"] for g in jobs] + ["Übrige Angaben"], "volumes": vols, "entries": rows, "cases": cases, "joined": [len(joined), len(gone)], "totals": [[y, v, n] for (y, v), n in sorted(totals.items())],
            "model": sorted({json.loads(x)["model"] for x in path.read_text(encoding="utf-8").splitlines() if json.loads(x).get("model")})}
     (OUT / "analysis.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 

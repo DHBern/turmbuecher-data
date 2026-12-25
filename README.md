@@ -74,9 +74,11 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
   auseinander, hat Claude Opus 5.6 anhand der Erschliessung verglichen (Name, Herkunft, Delikt, Regest; nicht
   am Bild und ohne Seitentext, auch bei Einträgen auf Seiten mit Ground Truth). 493 Personen sind
   sicher verbunden, 177 davon standen in mindestens zwei Verfahren als Beschuldigte vor
-  Gericht; 173 Verbindungen sind wahrscheinlich. 204 Verfahren sind mehrfach
-  überliefert (443 Fälle, vor allem in B IX 473 und 474). Die Fälle selbst bleiben getrennt:
-  In der Auswertung zählen solche Verfahren mehrfach. Ungeprüfte Vorschläge, keine Identifizierungen.
+  Gericht; 173 Verbindungen sind wahrscheinlich. 173 Verfahren sind in 363 Fällen mehrfach
+  überliefert, vor allem in B IX 473 und 474 (`register/verfahren.jsonl`): Die Auswertung zählt sie einmal, also
+  4 811 statt 5 001 Fälle; `entries/faelle.jsonl` bleibt unverändert. Zusammengelegt wird nur, wo die gemeinsame
+  Person beide Male beschuldigt ist und auch die übrigen Beschuldigten und die Delikte zusammenpassen.
+  Ungeprüfte Vorschläge, keine Identifizierungen.
 - **Dittlingerturm** (`scripts/dittlingerturm.py`): Der Turm heisst in Regesten und Ortsregister einheitlich
   so; die Lesungen behalten die Schreibung der Quelle (Bittlingers, Pittlingers, Tittlingers …).
 - **TEI:** eine Datei pro Band (`scripts/tei_export.py`, beim Bau nach `site/data/tei/`), gültig

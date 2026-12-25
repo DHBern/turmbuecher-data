@@ -57,7 +57,7 @@ window.TBAnalysis = (() => {
     app.innerHTML = `<div class="tban">
       <section class="intro">
         <h1>${esc(t("an.h1"))} <span class="badge proto">${esc(t("proto"))}</span></h1>
-        <p>${esc(t("an.intro", { cases: num(D.cases.length), n: num(D.entries.length), vols: num(D.volumes.length) }))}</p>
+        <p>${esc(t("an.intro", { cases: num(D.cases.length), n: num(D.entries.length), vols: num(D.volumes.length), joined: num(D.joined[0]) }))}</p>
         <details class="caveat"><summary>${esc(t("an.caveat.short"))}</summary><p>${esc(t("an.caveat", { model: D.model.join(", ") || "–" }))}</p></details>
       </section>
       <div class="anbar an-filters" role="group" aria-label="${esc(t("an.filters"))}">

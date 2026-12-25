@@ -297,6 +297,17 @@ def people(es: list[dict]) -> list[dict]:
     return out
 
 
+def summary(es: list[dict]) -> dict:
+    """What the parts of one case say together: year, offences (the most frequent first), outcomes, procedure, accused."""
+    offences = [o for o, _ in Counter(o for e in es for o in e["delikte"]).most_common()]
+    ends = sorted({x for e in es for x in e["sanktionen"]} - {"unbekannt"})
+    who = people(es)
+    for p in who:
+        p["delikte"] = [o for o in p["delikte"] if o != "unklar"] or ["unklar"]
+    return {"year": next((e["year"] for e in es if e["year"]), None), "delikte": [o for o in offences if o != "unklar"] or ["unklar"],
+            "sanktionen": ends or ["unbekannt"], "verfahren": sorted({x for e in es for x in e["verfahren"]}), "accused": who}
+
+
 def build() -> None:
     at = {e["id"]: e for es in entries().values() for e in es}
     root, cases, by = {}, defaultdict(list), {}
@@ -306,15 +317,7 @@ def build() -> None:
         by[i] = who
     with OUT.open("w", encoding="utf-8") as fh:
         for k, v in cases.items():
-            es = [at[i] for i in v]
-            offences = [o for o, _ in Counter(o for e in es for o in e["delikte"]).most_common()]
-            ends = sorted({x for e in es for x in e["sanktionen"]} - {"unbekannt"})
-            who = people(es)
-            for p in who:
-                p["delikte"] = [o for o in p["delikte"] if o != "unklar"] or ["unklar"]
-            fh.write(json.dumps({"id": k, "parts": v, "by": {i: by[i] for i in v[1:]}, "year": next((e["year"] for e in es if e["year"]), None),
-                                 "delikte": [o for o in offences if o != "unklar"] or ["unklar"], "sanktionen": ends or ["unbekannt"],
-                                 "verfahren": sorted({x for e in es for x in e["verfahren"]}), "accused": who}, ensure_ascii=False) + "\n")
+            fh.write(json.dumps({"id": k, "parts": v, "by": {i: by[i] for i in v[1:]}} | summary([at[i] for i in v]), ensure_ascii=False) + "\n")
     print(f"{len(root)} parts of {len({e["entry"] for e in at.values()})} entries in {len(cases)} cases; size:", sorted(Counter(min(len(v), 10) for v in cases.values()).items()),
           "; links:", Counter(by[i] for v in cases.values() for i in v[1:]))
 

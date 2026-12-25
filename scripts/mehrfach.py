@@ -19,7 +19,8 @@ another matter), ``offen`` or ``verschieden``, and whether it is sure. Entries w
 ``revision``) are compared too, by the same published description (decided 25.12.2026); their page text is never sent.
 
 **Result.** Persons are joined over sure answers only; a group in which a pair was judged ``verschieden`` is marked
-``widerspruch``. Everything is a machine's proposal, unchecked. The cases themselves stay as they are.
+``widerspruch``. Everything is a machine's proposal, unchecked. The cases themselves stay as they are;
+register/verfahren.jsonl names those that are one proceeding, which the charts count once.
 
 register/mehrfach_antworten.jsonl: {"id": pair, "digest", "model", "urteil", "sicher", "grund"}; the latest per id wins.
 """
@@ -41,6 +42,7 @@ from ner_opus import digest
 
 ROOT = Path(__file__).resolve().parent.parent
 ANSWERS, OUT = ROOT / "register" / "mehrfach_antworten.jsonl", ROOT / "register" / "mehrfach.json"
+JOINED = ROOT / "register" / "verfahren.jsonl"
 YEARS, BATCH = 40, 12
 URTEILE = ("fall", "person", "offen", "verschieden")
 sim = Levenshtein.normalized_similarity
@@ -171,6 +173,57 @@ def ask(parallel: int, limit: int) -> None:
     F.run(jobs, work, parallel)
 
 
+def one(a: dict, b: dict, known: list[tuple[str, str]]) -> bool:
+    """Are two cases with a surely common accused one proceeding? An accomplice named in passing, or an entry that collects
+    several matters, is not enough: every accused of the smaller case stands in the other one too (half of them, if the cases
+    are of one year in two volumes), and an offence is common, unless the cases differ by one accused at most."""
+    def alike(x: str, y: str) -> bool:
+        return (x, y) in known or (y, x) in known or F.same(x, y) or sim(R.name_key(x)[0], R.name_key(y)[0]) >= 0.7
+    s, l = sorted((a, b), key=lambda c: len(c["accused"]))
+    hit = sum(any(alike(p["name"], q["name"]) for q in l["accused"]) for p in s["accused"])
+    parallel = a["year"] == b["year"] and a["id"].split("_e")[0] != b["id"].split("_e")[0]
+    if hit < len(s["accused"]) * (0.5 if parallel else 1):
+        return False
+    x, y = set(a["delikte"]) - {"unklar"}, set(b["delikte"]) - {"unklar"}
+    return bool(x & y) or not x or not y or len(l["accused"]) - len(s["accused"]) <= 1
+
+
+def proceedings(same: list[tuple[dict, dict]]) -> list[list[str]]:
+    """Cases that are one proceeding (:func:`one`) → register/verfahren.jsonl, each with what its cases say together.
+    The charts count these once (build_site.py); entries/faelle.jsonl stays as it is."""
+    met, case, parts = defaultdict(list), {}, {}
+    for p, q in same:
+        for x in (p, q):
+            case[x["case"]["id"]], parts[x["case"]["id"]] = x["case"], x["parts"]
+        if p["role"] == q["role"] == "beschuldigt":
+            met[p["case"]["id"], q["case"]["id"]].append((p["name"], q["name"]))
+    root = {c: c for c in case}
+
+    def top(c: str) -> str:
+        while root[c] != c:
+            c = root[c]
+        return c
+
+    names = defaultdict(list)
+    for (i, j), known in met.items():
+        if one(case[i], case[j], known):
+            root[top(j)] = top(i)
+            for x, y in known:
+                names[j].append((y, x))
+    sets = defaultdict(list)
+    for c in sorted(case, key=lambda c: (case[c]["year"] or 0, c)):
+        sets[top(c)].append(c)
+    out = [v for v in sets.values() if len(v) > 1]
+    with JOINED.open("w", encoding="utf-8") as fh:
+        for v in out:
+            es = []
+            for c in v:         # one spelling per person, so that nobody is counted twice
+                to = dict(names[c])
+                es += [e | {"personen": [x | {"name": to.get(x["name"], x["name"])} for x in e["personen"]]} for e in parts[c]]
+            fh.write(json.dumps({"id": v[0], "faelle": v, "parts": [e["id"] for e in es]} | F.summary(es), ensure_ascii=False) + "\n")
+    return out
+
+
 def build() -> None:
     said = {r["id"]: r for r in E.jsonl(ANSWERS)} if ANSWERS.exists() else {}
     register = json.loads((ROOT / "register" / "personen_register.json").read_text(encoding="utf-8"))["persons"]
@@ -235,19 +288,7 @@ def build() -> None:
     out.sort(key=lambda p: (p["grad"] != "sicher", R.name_key(p["name"])[0].split(" ")[-1], p["name"], p["jahre"]))
     for n, p in enumerate(out, 1):
         p["id"] = f"m-{digest('|'.join(x['fall'] + x['name'] for x in p['auftritte']))[:8]}"
-    # the same proceeding recorded twice: cases joined by sure «fall»
-    twin: dict[str, str] = {}
-    def top(c):
-        while twin.setdefault(c, c) != c:
-            c = twin[c]
-        return c
-    for a, b, r in links:
-        if r["sicher"] and r["urteil"] == "fall":
-            twin[top(a[0])] = top(b[0])
-    sets = defaultdict(list)
-    for c in twin:
-        sets[top(c)].append(c)
-    double = sorted(sorted(v) for v in sets.values() if len(v) > 1)
+    double = proceedings([(node[a], node[b]) for a, b, r in links if r["sicher"] and r["urteil"] == "fall"])
     n = Counter(r["urteil"] + (" sicher" if r["sicher"] else "") for *_, r in links)
     sure = [p for p in out if p["grad"] == "sicher"]
     z = {"paare": len(links), "sicher": len(sure), "wahrscheinlich": len(out) - len(sure),
