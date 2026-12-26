@@ -73,11 +73,14 @@ Viewer: <https://dhbern.github.io/turmbuecher-data/> (abgeleitet aus dem der
   in mehr als einem Fall vor? 1 346 Paare von Beschuldigten mit ähnlichem Namen, höchstens 40 Jahre
   auseinander, hat Claude Opus 5.6 anhand der Erschliessung verglichen (Name, Herkunft, Delikt, Regest; nicht
   am Bild und ohne Seitentext, auch bei Einträgen auf Seiten mit Ground Truth). 493 Personen sind
-  sicher verbunden, 177 davon standen in mindestens zwei Verfahren als Beschuldigte vor
-  Gericht; 173 Verbindungen sind wahrscheinlich. 173 Verfahren sind in 363 Fällen mehrfach
+  sicher verbunden, 180 davon standen in mindestens zwei Verfahren als Beschuldigte vor
+  Gericht; 173 Verbindungen sind wahrscheinlich. 164 Verfahren sind in 341 Fällen mehrfach
   überliefert, vor allem in B IX 473 und 474 (`register/verfahren.jsonl`): Die Auswertung zählt sie einmal, also
-  4 811 statt 5 001 Fälle; `entries/faelle.jsonl` bleibt unverändert. Zusammengelegt wird nur, wo die gemeinsame
+  4 824 statt 5 001 Fälle; `entries/faelle.jsonl` bleibt unverändert. Zusammengelegt wird nur, wo die gemeinsame
   Person beide Male beschuldigt ist und auch die übrigen Beschuldigten und die Delikte zusammenpassen.
+  Alle 173 Zusammenlegungen hat Claude am 26.12.2026 nochmals einzeln anhand der Regesten gelesen, im Zweifel
+  am Seitentext (nicht am Bild, nicht von einem Menschen geprüft): 160 blieben unverändert, bei 8 ist offen, ob es dasselbe
+  Verfahren ist, bei 5 ist es ein eigenes (`register/verfahren_pruefung.jsonl`). Diese 13 Fälle zählen getrennt.
   Ungeprüfte Vorschläge, keine Identifizierungen.
 - **Dittlingerturm** (`scripts/dittlingerturm.py`): Der Turm heisst in Regesten und Ortsregister einheitlich
   so; die Lesungen behalten die Schreibung der Quelle (Bittlingers, Pittlingers, Tittlingers …).

@@ -276,11 +276,11 @@ window.TBRegister = (() => {
     const KINDS = ["alle", "wieder", "doppelt", "wahrscheinlich"];
     const ui = { q: "", kind: only ? "alle" : store.get("reg.m.kind", "alle"), shown: 50 };
     const time = timebar(ctx, "mehrfach", "alt"), z = D.zaehlung, hay = new Map();
-    const several = (p) => new Set(p.verfahren).size > 1;
+    const several = (p) => new Set(p.vielleicht || p.verfahren).size > 1;      // what is open does not count as another proceeding
     const twice_ = (p) => new Set(p.verfahren).size < p.verfahren.length;
     const is = { alle: () => true, wieder: (p) => p.grad === "sicher" && several(p), doppelt: (p) => p.grad === "sicher" && twice_(p), wahrscheinlich: (p) => p.grad !== "sicher" };
     box.innerHTML = `
-      <p class="small muted">${esc(t("reg.m.stats", { s: num(z.sicher), w: num(z.wieder_vor_gericht), d: num(z.doppelt), p: num(z.wahrscheinlich) }))}</p>
+      <p class="small muted">${esc(t("reg.m.stats", { s: num(z.sicher), w: num(z.wieder_vor_gericht), d: num(z.doppelt), o: num(z.offen), p: num(z.wahrscheinlich) }))}</p>
       <div class="anbar">
         <input id="rg-q" type="search" placeholder="${esc(t("reg.p.filter"))}" aria-label="${esc(t("reg.p.filter"))}">
         <label>${esc(t("reg.m.kind"))} <select id="rg-kind">${KINDS.map((k) => `<option value="${k}" ${k === ui.kind ? "selected" : ""}>${esc(t("reg.m.kind." + k))} (${num(D.personen.filter(is[k]).length)})</option>`).join("")}</select></label>
@@ -294,9 +294,9 @@ window.TBRegister = (() => {
         <b>${esc(day(x))}</b> <span class="muted small">${esc(x.band)}</span> ${x.eintraege.map((e) => `<a href="#/e/${encodeURIComponent(e)}/1">${esc(t("reg.m.nr", { n: +e.split("_e").pop() }))}</a>`).join(", ")}
         <span class="small">${esc(x.name)}${x.herkunft ? `, ${esc(x.herkunft)}` : ""} · ${esc(t("reg.role." + x.rolle))}</span>
         <span class="small">${esc(names(x.delikte, off))}${names(x.sanktionen, san) ? " → " + esc(names(x.sanktionen, san)) : ""}</span>
-        ${p.verfahren.indexOf(p.verfahren[i]) < i ? `<span class="badge st-NEW">${esc(t("reg.m.same"))}</span>` : ""}</li>`;
+        ${p.verfahren.indexOf(p.verfahren[i]) < i ? `<span class="badge st-NEW">${esc(t("reg.m.same"))}</span>` : p.vielleicht && p.vielleicht.indexOf(p.vielleicht[i]) < i ? `<span class="badge st-NEW">${esc(t("reg.m.maybe"))}</span>` : ""}</li>`;
     const row = (p) => `<details class="regrow" ${only === p ? "open" : ""}>
-        <summary><span class="rn">${esc(p.name)}</span> <span class="muted small">${yrs(p.jahre)} · ${esc(t("reg.m.n", { v: num(new Set(p.verfahren).size), a: num(p.auftritte.length) }))}${p.auftritte.find((x) => x.herkunft) ? " · " + esc(p.auftritte.find((x) => x.herkunft).herkunft) : ""}</span>
+        <summary><span class="rn">${esc(p.name)}</span> <span class="muted small">${yrs(p.jahre)} · ${esc(t("reg.m.n", { v: p.vielleicht ? `${num(new Set(p.vielleicht).size)}–${num(new Set(p.verfahren).size)}` : num(new Set(p.verfahren).size), a: num(p.auftritte.length) }))}${p.auftritte.find((x) => x.herkunft) ? " · " + esc(p.auftritte.find((x) => x.herkunft).herkunft) : ""}</span>
           <span class="badge ${p.grad === "sicher" ? "sure" : "st-NEW"}">${esc(t("reg.m.grad." + p.grad))}</span></summary>
         <div class="regbody"><ol class="stops">${p.auftritte.map((x, i) => stop(p, x, i)).join("")}</ol>
           <p class="small muted">${esc(t("reg.m.why"))}</p><ul class="why">${[...new Set(p.belege.map((b) => b.grund))].slice(0, 8).map((g) => `<li>${esc(g)}</li>`).join("")}</ul>

@@ -22,6 +22,11 @@ another matter), ``offen`` or ``verschieden``, and whether it is sure. Entries w
 ``widerspruch``. Everything is a machine's proposal, unchecked. The cases themselves stay as they are;
 register/verfahren.jsonl names those that are one proceeding, which the charts count once.
 
+**Review.** All joined proceedings were read through once more, regest by regest, in doubt with the page text
+(26.12.2026, by Claude, not by a person): register/verfahren_pruefung.jsonl, one line per proceeding {"faelle",
+"getrennt": {case: {"urteil": "offen" | "eigenes", "grund"}}}. A case named under ``getrennt`` is not joined with the
+others of its line: ``offen`` = perhaps the same proceeding, ``eigenes`` = a proceeding of its own. When in doubt, apart.
+
 register/mehrfach_antworten.jsonl: {"id": pair, "digest", "model", "urteil", "sicher", "grund"}; the latest per id wins.
 """
 
@@ -43,6 +48,7 @@ from ner_opus import digest
 ROOT = Path(__file__).resolve().parent.parent
 ANSWERS, OUT = ROOT / "register" / "mehrfach_antworten.jsonl", ROOT / "register" / "mehrfach.json"
 JOINED = ROOT / "register" / "verfahren.jsonl"
+REVIEW = ROOT / "register" / "verfahren_pruefung.jsonl"
 YEARS, BATCH = 40, 12
 URTEILE = ("fall", "person", "offen", "verschieden")
 sim = Levenshtein.normalized_similarity
@@ -224,11 +230,22 @@ def proceedings(same: list[tuple[dict, dict]]) -> list[list[str]]:
     return out
 
 
+def reviewed() -> dict[frozenset, dict]:
+    """Pairs of cases that the review took apart, with its judgement."""
+    out = {}
+    for v in E.jsonl(REVIEW) if REVIEW.exists() else []:
+        for c, x in v["getrennt"].items():
+            for d in v["faelle"]:
+                if d != c:
+                    out[frozenset((c, d))] = x
+    return out
+
+
 def build() -> None:
     said = {r["id"]: r for r in E.jsonl(ANSWERS)} if ANSWERS.exists() else {}
     register = json.loads((ROOT / "register" / "personen_register.json").read_text(encoding="utf-8"))["persons"]
     tb = {(i, f): k for k, p in register.items() for i in p["entries"] for f in p["forms"]}
-    node, root, links = {}, {}, []
+    node, root, links, apart = {}, {}, [], reviewed()
 
     def find(k):
         while root[k] != k:
@@ -245,6 +262,9 @@ def build() -> None:
             ks.append(k)
         r = said.get(x["id"])
         assert r and r["digest"] == digest(message(x)), f"not asked yet: {x['id']}"
+        x = apart.get(frozenset((ks[0][0], ks[1][0])))
+        if x and r["urteil"] == "fall":     # the same person, but not (surely) the same proceeding
+            r = r | {"urteil": "person", "grund": x["grund"], "offen": x["urteil"] == "offen"}
         links.append((ks[0], ks[1], r))
     for a, b, r in links:
         if r["sicher"] and r["urteil"] in ("fall", "person"):
@@ -266,7 +286,7 @@ def build() -> None:
             continue
         g.sort(key=lambda k: (node[k]["year"], str(node[k]["home"][0].get("datum") or ""), k))
         at = {k: i for i, k in enumerate(g)}
-        ls = [{"a": at[a], "b": at[b], "urteil": r["urteil"], "sicher": r["sicher"], "grund": r["grund"]}
+        ls = [{"a": at[a], "b": at[b], "urteil": r["urteil"], "sicher": r["sicher"], "grund": r["grund"]} | ({"offen": True} if r.get("offen") else {})
               for a, b, r in links if a in at and b in at]
         out.append({"grad": "sicher", "auftritte": [stop(k) for k in g], "belege": [x for x in ls if x["urteil"] in ("fall", "person")],
                     "widerspruch": [x["grund"] for x in ls if x["urteil"] == "verschieden"]})
@@ -274,15 +294,20 @@ def build() -> None:
         if r["urteil"] in ("fall", "person") and not r["sicher"] and find(a) != find(b):
             x, y = sorted((a, b), key=lambda k: (node[k]["year"], str(node[k]["home"][0].get("datum") or ""), k))
             out.append({"grad": "wahrscheinlich", "auftritte": [stop(x), stop(y)],
-                        "belege": [{"a": 0, "b": 1, "urteil": r["urteil"], "sicher": False, "grund": r["grund"]}], "widerspruch": []})
+                        "belege": [{"a": 0, "b": 1, "urteil": r["urteil"], "sicher": False, "grund": r["grund"]} | ({"offen": True} if r.get("offen") else {})], "widerspruch": []})
     for p in out:           # proceedings: appearances joined by «fall»
-        f = list(range(len(p["auftritte"])))
-        for x in p["belege"]:
-            if x["urteil"] == "fall":
-                old, new = f[x["b"]], f[x["a"]]
-                f = [new if y == old else y for y in f]
-        p["verfahren"] = [sorted(set(f)).index(y) for y in f]
-        p["angeklagt"] = len({v for v, x in zip(p["verfahren"], p["auftritte"]) if x["rolle"] == "beschuldigt"})
+        def joined(open_too: bool) -> list[int]:
+            f = list(range(len(p["auftritte"])))
+            for x in p["belege"]:
+                if x["urteil"] == "fall" or (open_too and x.get("offen")):
+                    old, new = f[x["b"]], f[x["a"]]
+                    f = [new if y == old else y for y in f]
+            return [sorted(set(f)).index(y) for y in f]
+
+        p["verfahren"], loose = joined(False), joined(True)
+        if loose != p["verfahren"]:
+            p["vielleicht"] = loose         # with the open ones joined: so many proceedings at least
+        p["angeklagt"] = len({v for v, x in zip(loose, p["auftritte"]) if x["rolle"] == "beschuldigt"})
         p["jahre"] = [p["auftritte"][0]["jahr"], max(x["jahr"] for x in p["auftritte"])]
         p["name"] = Counter(x["name"] for x in p["auftritte"]).most_common(1)[0][0]
     out.sort(key=lambda p: (p["grad"] != "sicher", R.name_key(p["name"])[0].split(" ")[-1], p["name"], p["jahre"]))
@@ -292,7 +317,9 @@ def build() -> None:
     n = Counter(r["urteil"] + (" sicher" if r["sicher"] else "") for *_, r in links)
     sure = [p for p in out if p["grad"] == "sicher"]
     z = {"paare": len(links), "sicher": len(sure), "wahrscheinlich": len(out) - len(sure),
-         "wieder_vor_gericht": sum(p["angeklagt"] > 1 for p in sure), "doppelt": len(double), "doppelt_faelle": sum(map(len, double))}
+         "wieder_vor_gericht": sum(p["angeklagt"] > 1 for p in sure), "doppelt": len(double), "doppelt_faelle": sum(map(len, double)),
+         "geprueft": sum(1 for _ in E.jsonl(REVIEW)) if REVIEW.exists() else 0,
+         "offen": sum(any(x["urteil"] == "offen" for x in v["getrennt"].values()) for v in E.jsonl(REVIEW)) if REVIEW.exists() else 0}
     OUT.write_text(json.dumps({"zaehlung": z, "personen": out, "gleiche_faelle": double}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(z, dict(n), "Widerspruch:", sum(bool(p["widerspruch"]) for p in out))
 
